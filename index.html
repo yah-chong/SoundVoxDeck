@@ -360,7 +360,7 @@
     /* 1. 核心監聽與即時波形卡片 */
     .canvas-wrapper {
       width: 100%;
-      height: 104px;
+      height: 112px;
       background: #060911;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -456,7 +456,7 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #10b981 0%, #84cc16 55%, #f59e0b 80%, #ef4444 100%);
-      transition: width 0.06s linear;
+      transition: width 0.05s linear;
     }
 
     /* 擴音增益大滑桿 */
@@ -820,7 +820,7 @@
       min-width: 0;
     }
 
-    /* 自訂大按鈕音訊播放器（取代容易失效的原生小控制列） */
+    /* 自訂大按鈕音訊播放器 */
     .custom-player {
       background: #0d1526;
       border-radius: var(--radius-sm);
@@ -1073,7 +1073,7 @@
 
       <div class="canvas-wrapper">
         <canvas id="waveformCanvas"></canvas>
-        <div id="canvasOverlayTip" class="canvas-overlay-tip">點下方「開啟擴音」或「開始錄音」啟動</div>
+        <div id="canvasOverlayTip" class="canvas-overlay-tip">點右上「測試收音」或下方按鈕啟動</div>
       </div>
 
       <div class="vu-section">
@@ -1127,10 +1127,21 @@
     <!-- 3. 設備與音質設定（可摺疊） -->
     <details class="collapsible-card">
       <summary>
-        <span>🎛️ 麥克風、音質與防回授設定</span>
+        <span>🎛️ 麥克風、靈敏度與音質設定</span>
         <span class="summary-arrow">▼</span>
       </summary>
       <div class="collapsible-body">
+        <div class="form-group">
+          <label class="field-label" for="micSensitivitySelect">🎙️ 麥克風收音靈敏度（手機建議 3.5x）</label>
+          <select id="micSensitivitySelect">
+            <option value="1.0">1.0x（電腦強訊號麥克風）</option>
+            <option value="2.0">2.0x（中度放大）</option>
+            <option value="3.5" selected>3.5x（手機內建麥克風推薦）</option>
+            <option value="5.0">5.0x（遠距離超強收音）</option>
+          </select>
+          <div class="helper-text">若手機聲波幅度太小，調高靈敏度即可明顯跳動，且不會產生海潮聲。</div>
+        </div>
+
         <div class="toggle-row">
           <div class="toggle-info">
             <span class="toggle-title">🎧 擴音防回授（僅在開啟擴音時建議）</span>
@@ -1394,16 +1405,23 @@
 
     /**
      * 3. AudioEngine Module
+     * 修正重點：
+     * - 加入 micPreampNode（固定倍數前級增益，預設 3.5x），解決手機原生麥克風訊號微弱導致聲波不動問題
+     * - 加入微弱防休眠保持迴路（keepAliveGain = 0.00001），防止手機瀏覽器把未擴音的 AnalyserNode 休眠
+     * - 維持關閉 autoGainControl / noiseSuppression，避免海潮聲抽吸
      */
     const AudioEngine = {
       audioCtx: null,
       stream: null,
       sourceNode: null,
+      micPreampNode: null,
       analyserNode: null,
       monitorGainNode: null,
       recordDestNode: null,
+      keepAliveNode: null,
       isMonitoring: false,
       gainPercent: 100,
+      micSensitivity: 3.5,
       selectedMicId: '',
       selectedOutputId: '',
       antiFeedback: false,
@@ -1453,22 +1471,44 @@
 
         this.sourceNode = this.audioCtx.createMediaStreamSource(this.stream);
 
+        // 前級增益節點：解決手機收音電平過低（畫面沒動靜、錄音太小聲）
+        this.micPreampNode = this.audioCtx.createGain();
+        this.micPreampNode.gain.value = this.micSensitivity;
+
+        // 路徑 A：波形分析（接在 preamp 之後，手機聲波能清晰反應）
         this.analyserNode = this.audioCtx.createAnalyser();
         this.analyserNode.fftSize = 2048;
-        this.analyserNode.smoothingTimeConstant = 0.8;
+        this.analyserNode.smoothingTimeConstant = 0.72;
 
+        // 路徑 B：即時監聽擴音
         this.monitorGainNode = this.audioCtx.createGain();
         this.applyMonitorGain();
 
+        // 路徑 C：乾淨錄音訊號出口
         this.recordDestNode = this.audioCtx.createMediaStreamDestination();
 
-        this.sourceNode.connect(this.analyserNode);
-        this.sourceNode.connect(this.monitorGainNode);
+        // 路徑 D：極微弱防休眠通道（避免 iOS/Android 在擴音靜音時把整個音訊圖暫停）
+        this.keepAliveNode = this.audioCtx.createGain();
+        this.keepAliveNode.gain.value = 0.00001;
+
+        this.sourceNode.connect(this.micPreampNode);
+        this.micPreampNode.connect(this.analyserNode);
+        this.micPreampNode.connect(this.monitorGainNode);
         this.monitorGainNode.connect(this.audioCtx.destination);
-        this.sourceNode.connect(this.recordDestNode);
+        this.micPreampNode.connect(this.recordDestNode);
+
+        this.analyserNode.connect(this.keepAliveNode);
+        this.keepAliveNode.connect(this.audioCtx.destination);
 
         if (this.selectedOutputId) {
           await this.setOutputDevice(this.selectedOutputId);
+        }
+      },
+
+      setMicSensitivity(multiplier) {
+        this.micSensitivity = Number(multiplier) || 3.5;
+        if (this.micPreampNode && this.audioCtx) {
+          this.micPreampNode.gain.setTargetAtTime(this.micSensitivity, this.audioCtx.currentTime, 0.02);
         }
       },
 
@@ -1480,23 +1520,30 @@
       },
 
       releaseStreamOnly() {
-        if (this.sourceNode) {
-          try { this.sourceNode.disconnect(); } catch (_) {}
-          this.sourceNode = null;
-        }
-        if (this.monitorGainNode) {
-          try { this.monitorGainNode.disconnect(); } catch (_) {}
-          this.monitorGainNode = null;
-        }
-        if (this.recordDestNode) {
-          try { this.recordDestNode.disconnect(); } catch (_) {}
-          this.recordDestNode = null;
-        }
+        const nodes = [
+          this.sourceNode,
+          this.micPreampNode,
+          this.analyserNode,
+          this.monitorGainNode,
+          this.recordDestNode,
+          this.keepAliveNode
+        ];
+        nodes.forEach((n) => {
+          if (n) {
+            try { n.disconnect(); } catch (_) {}
+          }
+        });
+        this.sourceNode = null;
+        this.micPreampNode = null;
+        this.analyserNode = null;
+        this.monitorGainNode = null;
+        this.recordDestNode = null;
+        this.keepAliveNode = null;
+
         if (this.stream) {
           this.stream.getTracks().forEach((t) => t.stop());
           this.stream = null;
         }
-        this.analyserNode = null;
       },
 
       setMonitoring(enabled) {
@@ -1626,6 +1673,11 @@
         const analyser = AudioEngine.analyserNode;
         if (!analyser || !this.ctx) return;
 
+        // 若手機在背景恢復後 AudioContext 處於 suspended，主動喚醒
+        if (AudioEngine.audioCtx && AudioEngine.audioCtx.state === 'suspended') {
+          AudioEngine.audioCtx.resume().catch(() => {});
+        }
+
         const bufferLength = analyser.frequencyBinCount;
         const { width, height } = this.canvas;
 
@@ -1666,7 +1718,7 @@
         this.ctx.lineTo(width, height / 2);
         this.ctx.stroke();
 
-        this.ctx.lineWidth = 2.6;
+        this.ctx.lineWidth = 2.8;
         this.ctx.strokeStyle = RecorderManager.state === 'recording' ? '#ef4444' : '#38bdf8';
         this.ctx.beginPath();
 
@@ -1676,7 +1728,9 @@
           const val = this.timeDomainFloat
             ? this.timeDomainFloat[i]
             : (this.timeDomainByte[i] - 128) / 128;
-          const y = (height / 2) + val * (height * 0.45);
+          // 視覺放大 1.35 倍讓手機細微語音波形更清晰可見
+          const clampedVal = Math.max(-1, Math.min(1, val * 1.35));
+          const y = (height / 2) + clampedVal * (height * 0.46);
           if (i === 0) {
             this.ctx.moveTo(x, y);
           } else {
@@ -1871,6 +1925,7 @@
           vuBarFill: document.getElementById('vuBarFill'),
           dbReadout: document.getElementById('dbReadout'),
           overloadBadge: document.getElementById('overloadBadge'),
+          micSensitivitySelect: document.getElementById('micSensitivitySelect'),
           micSelect: document.getElementById('micSelect'),
           outputSelect: document.getElementById('outputSelect'),
           outputHelper: document.getElementById('outputHelper'),
@@ -2094,8 +2149,17 @@
           if (e.target === this.el.installModal) closeInstallModal();
         });
 
-        this.el.btnPreviewMic.addEventListener('click', () => {
-          this.ensureAudioReadyAndRefreshDevices();
+        this.el.btnPreviewMic.addEventListener('click', async () => {
+          const ok = await this.ensureAudioReadyAndRefreshDevices();
+          if (ok) {
+            this.showToast('麥克風已啟動，請對手機說話測試波形', 'success');
+          }
+        });
+
+        // 麥克風收音靈敏度調整
+        this.el.micSensitivitySelect.addEventListener('change', (e) => {
+          AudioEngine.setMicSensitivity(e.target.value);
+          this.showToast(`麥克風靈敏度已設為 ${e.target.value}x`, 'info');
         });
 
         // 擴音開關
