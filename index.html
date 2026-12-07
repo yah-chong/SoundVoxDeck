@@ -106,7 +106,7 @@
         const manifest = {
           name: '天籟聲控台 Pro',
           short_name: '天籟聲控台',
-          description: '專業即時擴音 × 即時語音轉字 × 同步字幕錄音工作站',
+          description: '專業即時擴音 × 即時語音轉字 × 同步字幕 × 片段裁切錄音工作站',
           start_url: window.location.href.split('#')[0],
           display: 'standalone',
           orientation: 'portrait-primary',
@@ -535,7 +535,6 @@
 
     .rec-meta-bar select { min-height: 40px; padding: 6px 10px; font-size: 0.96rem; }
 
-    /* 錄音中即時逐字稿預覽 */
     .live-transcript-box {
       margin-top: 9px;
       background: var(--bg-input);
@@ -680,7 +679,7 @@
       color: var(--text-fixed-label);
     }
 
-    select, input[type="text"], input[type="search"], textarea.edit-transcript-area {
+    select, input[type="text"], input[type="search"], input[type="number"], textarea.edit-transcript-area {
       width: 100%;
       min-height: 44px;
       padding: 7px 11px;
@@ -708,7 +707,7 @@
       font-weight: 600;
     }
 
-    select:focus, input[type="text"]:focus, input[type="search"]:focus, textarea.edit-transcript-area:focus {
+    select:focus, input[type="text"]:focus, input[type="search"]:focus, input[type="number"]:focus, textarea.edit-transcript-area:focus {
       border-color: var(--accent-blue);
     }
     select:disabled { opacity: 0.55; }
@@ -799,13 +798,14 @@
     .btn-green { background: var(--accent-green); color: #ffffff; }
     .btn-red { background: var(--accent-red); color: #ffffff; }
     .btn-amber { background: var(--accent-amber); color: #090d16; }
+    .btn-purple { background: var(--accent-purple); color: #ffffff; }
     .btn-ghost {
       background: #233558;
       border: 1px solid rgba(148, 163, 184, 0.38);
       color: #f8fafc;
     }
 
-    /* 5. 已存錄音庫、波形縮圖與同步字幕 */
+    /* 5. 已存錄音庫、波形縮圖、A-B 循環、裁切與同步字幕 */
     .count-pill {
       font-size: 0.88rem;
       font-weight: 800;
@@ -977,6 +977,110 @@
       color: var(--text-secondary);
     }
 
+    /* A-B 區間循環播放列 */
+    .ab-loop-bar {
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ab-point-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ab-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-dynamic-val);
+      background: rgba(254, 240, 138, 0.12);
+      border: 1px solid rgba(254, 240, 138, 0.35);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ab-loop-btn.active {
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    /* 片段裁切面板 */
+    .trim-panel {
+      display: none;
+      background: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trim-panel.open { display: flex; }
+
+    .trim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-control-val);
+    }
+
+    .trim-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .trim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trim-field label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-fixed-label);
+    }
+
+    .trim-field-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .trim-field-row input[type="number"] {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: 0.92rem;
+    }
+
+    .trim-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trim-preview-info {
+      font-family: ui-monospace, monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-dynamic-val);
+    }
+
     /* 播放同步字幕區 */
     .sync-lyrics-panel {
       background: #080e1c;
@@ -1004,9 +1108,7 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .lyric-line:hover {
-      background: rgba(56, 189, 248, 0.12);
-    }
+    .lyric-line:hover { background: rgba(56, 189, 248, 0.12); }
 
     .lyric-line.active {
       background: rgba(250, 204, 21, 0.18);
@@ -1023,19 +1125,17 @@
       flex-shrink: 0;
     }
 
-    .lyric-line.active .lyric-time {
-      color: #fef08a;
-    }
+    .lyric-line.active .lyric-time { color: #fef08a; }
 
     .record-bookmarks { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .record-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
-    .record-actions .btn { min-height: 40px; padding: 6px; font-size: 0.92rem; }
+    .record-actions .btn { min-height: 38px; padding: 5px 4px; font-size: 0.86rem; }
 
     /* 底部固定雙主鍵操作列 */
     .bottom-dock {
@@ -1251,7 +1351,6 @@
         <button id="btnAddBookmark" class="btn btn-amber btn-sm" disabled>⭐ 標記重點</button>
       </div>
 
-      <!-- 錄音中即時逐字稿顯示 -->
       <div id="liveTranscriptBox" class="live-transcript-box">
         <div class="live-transcript-header">
           <span>📝 即時語音轉字（自動標記時間戳）</span>
@@ -1490,6 +1589,10 @@
         const secs = String(s % 60).padStart(2, '0');
         return `${mins}:${secs}`;
       },
+      formatPreciseSec(sec) {
+        if (!isFinite(sec) || sec < 0) return '0.0s';
+        return `${Number(sec).toFixed(1)}s`;
+      },
       formatBytes(bytes) {
         if (bytes < 1024) return `${bytes} B`;
         if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -1562,7 +1665,7 @@
         voxSilenceSec: 0,
         liveBookmarks: [],
         liveWaveformPeaks: [],
-        liveTranscript: [], // [{ startSec, endSec, text }]
+        liveTranscript: [],
         interimTranscript: ''
       },
 
@@ -1676,7 +1779,131 @@
       }
     };
 
-    /* ==================== /js/speech-transcriber.js（即時語音轉字與時間戳） ==================== */
+    /* ==================== /js/audio-trimmer.js（片段裁切與 WAV 編碼） ==================== */
+    const AudioTrimmer = {
+      async decodeBlob(blob) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContextClass();
+        try {
+          const arrBuf = await blob.arrayBuffer();
+          const audioBuffer = await new Promise((resolve, reject) => {
+            const p = ctx.decodeAudioData(arrBuf, resolve, reject);
+            if (p && typeof p.then === 'function') p.then(resolve).catch(reject);
+          });
+          return audioBuffer;
+        } finally {
+          try { await ctx.close(); } catch (_) {}
+        }
+      },
+
+      sliceBuffer(audioBuffer, startSec, endSec) {
+        const sampleRate = audioBuffer.sampleRate;
+        const numChannels = audioBuffer.numberOfChannels;
+        const totalSamples = audioBuffer.length;
+
+        const startSample = Math.max(0, Math.min(totalSamples - 1, Math.floor(startSec * sampleRate)));
+        const endSample = Math.max(startSample + 1, Math.min(totalSamples, Math.ceil(endSec * sampleRate)));
+        const newLength = endSample - startSample;
+
+        const slicedChannels = [];
+        const peaks = [];
+        const bucketSize = Math.max(1, Math.floor(newLength / 64));
+
+        for (let ch = 0; ch < numChannels; ch++) {
+          const src = audioBuffer.getChannelData(ch);
+          const dst = new Float32Array(newLength);
+          dst.set(src.subarray(startSample, endSample));
+          slicedChannels.push(dst);
+        }
+
+        for (let i = 0; i < newLength; i += bucketSize) {
+          let maxVal = 0;
+          const endB = Math.min(newLength, i + bucketSize);
+          for (let ch = 0; ch < numChannels; ch++) {
+            const data = slicedChannels[ch];
+            for (let j = i; j < endB; j++) {
+              const abs = Math.abs(data[j]);
+              if (abs > maxVal) maxVal = abs;
+            }
+          }
+          peaks.push(Number(Math.max(0.06, Math.min(1, maxVal * 1.4)).toFixed(2)));
+        }
+
+        const wavBlob = this.encodeWav(slicedChannels, sampleRate);
+        return {
+          blob: wavBlob,
+          durationSec: newLength / sampleRate,
+          peaks
+        };
+      },
+
+      encodeWav(channels, sampleRate) {
+        const numChannels = channels.length;
+        const numSamples = channels[0].length;
+        const bytesPerSample = 2; // 16-bit PCM
+        const blockAlign = numChannels * bytesPerSample;
+        const dataByteLength = numSamples * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataByteLength);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataByteLength, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * blockAlign, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataByteLength, true);
+
+        let offset = 44;
+        for (let i = 0; i < numSamples; i++) {
+          for (let ch = 0; ch < numChannels; ch++) {
+            const s = Math.max(-1, Math.min(1, channels[ch][i]));
+            const int16 = s < 0 ? s * 0x8000 : s * 0x7fff;
+            view.setInt16(offset, int16, true);
+            offset += 2;
+          }
+        }
+
+        return new Blob([buffer], { type: 'audio/wav' });
+      },
+
+      sliceTranscript(transcript, startSec, endSec) {
+        if (!Array.isArray(transcript) || transcript.length === 0) return [];
+        return transcript
+          .filter((seg) => seg.endSec >= startSec && seg.startSec <= endSec)
+          .map((seg) => {
+            const adjStart = Math.max(0, Number((seg.startSec - startSec).toFixed(1)));
+            const adjEnd = Math.max(adjStart, Number((Math.min(endSec, seg.endSec) - startSec).toFixed(1)));
+            return { startSec: adjStart, endSec: adjEnd, text: seg.text };
+          });
+      },
+
+      sliceBookmarks(bookmarks, startSec, endSec) {
+        if (!Array.isArray(bookmarks) || bookmarks.length === 0) return [];
+        return bookmarks
+          .filter((bm) => bm.timeSec >= startSec && bm.timeSec <= endSec)
+          .map((bm) => {
+            const adjSec = Math.max(0, Math.floor(bm.timeSec - startSec));
+            return {
+              timeSec: adjSec,
+              timeStr: Utils.formatDuration(adjSec * 1000),
+              label: bm.label
+            };
+          });
+      }
+    };
+
+    /* ==================== /js/speech-transcriber.js ==================== */
     const SpeechTranscriber = {
       recognition: null,
       isRunning: false,
@@ -2283,9 +2510,11 @@
     /* ==================== /js/ui.js ==================== */
     const UIManager = {
       objectUrlMap: new Map(),
+      abLoopStateMap: new Map(), // id -> { pointA: number|null, pointB: number|null, enabled: boolean }
       activeAudio: null,
       activePlayBtn: null,
       activeLyricSyncHandler: null,
+      activeAbLoopHandler: null,
       el: {},
 
       init() {
@@ -2392,6 +2621,13 @@
         this.syncRuntimeUI();
       },
 
+      getAbState(id) {
+        if (!this.abLoopStateMap.has(id)) {
+          this.abLoopStateMap.set(id, { pointA: null, pointB: null, enabled: false });
+        }
+        return this.abLoopStateMap.get(id);
+      },
+
       applySavedSettingsToUI() {
         const s = AppState.settings;
         this.el.gainSlider.value = s.gainPercent;
@@ -2478,6 +2714,10 @@
           if (this.activeLyricSyncHandler) {
             this.activeAudio.removeEventListener('timeupdate', this.activeLyricSyncHandler);
             this.activeLyricSyncHandler = null;
+          }
+          if (this.activeAbLoopHandler) {
+            this.activeAudio.removeEventListener('timeupdate', this.activeAbLoopHandler);
+            this.activeAbLoopHandler = null;
           }
           this.activeAudio.pause();
           this.activeAudio.currentTime = 0;
@@ -2812,11 +3052,26 @@
           const action = btn.dataset.action;
 
           if (action === 'toggle-play') this.togglePlayRecording(card, btn, id);
+          else if (action === 'set-a') this.setLoopPoint(card, id, 'A');
+          else if (action === 'set-b') this.setLoopPoint(card, id, 'B');
+          else if (action === 'toggle-ab') this.toggleAbLoop(card, id);
+          else if (action === 'clear-ab') this.clearAbLoop(card, id);
+          else if (action === 'toggle-trim') this.toggleTrimPanel(card, id);
+          else if (action === 'grab-trim-start') this.grabTrimTime(card, 'start');
+          else if (action === 'grab-trim-end') this.grabTrimTime(card, 'end');
+          else if (action === 'apply-trim') this.applyTrimAndSave(card, id, btn);
           else if (action === 'download') this.downloadRecording(id);
           else if (action === 'delete') this.deleteRecording(id);
           else if (action === 'rename') this.enterRenameMode(card, id);
           else if (action === 'save-rename') this.commitRename(card, id);
           else if (action === 'cancel-rename') this.cancelRename(card);
+        });
+
+        this.el.recordingList.addEventListener('input', (e) => {
+          if (e.target.classList.contains('trim-start-input') || e.target.classList.contains('trim-end-input')) {
+            const card = e.target.closest('.record-item');
+            if (card) this.updateTrimPreviewLabel(card);
+          }
         });
 
         this.el.recordingList.addEventListener('keydown', (e) => {
@@ -2838,6 +3093,182 @@
           this.objectUrlMap.set(record.id, URL.createObjectURL(typedBlob));
         }
         return this.objectUrlMap.get(record.id);
+      },
+
+      getAudioDurationSec(card, rec) {
+        const audio = card.querySelector('audio');
+        if (audio && isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+        if (rec && rec.durationMs) return rec.durationMs / 1000;
+        return 0;
+      },
+
+      setLoopPoint(card, id, point) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const audio = card.querySelector('audio');
+        const totalSec = this.getAudioDurationSec(card, rec);
+        const curSec = audio ? Number(audio.currentTime || 0) : 0;
+        const ab = this.getAbState(id);
+
+        if (point === 'A') {
+          ab.pointA = Number(Math.max(0, Math.min(curSec, totalSec || curSec)).toFixed(1));
+          if (ab.pointB !== null && ab.pointA > ab.pointB) {
+            const tmp = ab.pointA;
+            ab.pointA = ab.pointB;
+            ab.pointB = tmp;
+          }
+          this.showToast(`設定 A 點：${Utils.formatPreciseSec(ab.pointA)}`, 'info');
+        } else {
+          ab.pointB = Number(Math.max(0, Math.min(curSec, totalSec || curSec)).toFixed(1));
+          if (ab.pointA !== null && ab.pointB < ab.pointA) {
+            const tmp = ab.pointA;
+            ab.pointA = ab.pointB;
+            ab.pointB = tmp;
+          }
+          if (ab.pointA !== null && ab.pointB > ab.pointA) {
+            ab.enabled = true;
+            this.showToast(`已設定 A-B 區間（${Utils.formatPreciseSec(ab.pointA)} ~ ${Utils.formatPreciseSec(ab.pointB)}）並啟用循環`, 'success');
+          } else {
+            this.showToast(`設定 B 點：${Utils.formatPreciseSec(ab.pointB)}`, 'info');
+          }
+        }
+
+        this.syncAbLoopUI(card, id);
+      },
+
+      toggleAbLoop(card, id) {
+        const ab = this.getAbState(id);
+        if (ab.pointA === null || ab.pointB === null || ab.pointB <= ab.pointA) {
+          this.showToast('請先設定起點 A 與終點 B（B 需大於 A）', 'warning');
+          return;
+        }
+        ab.enabled = !ab.enabled;
+        this.syncAbLoopUI(card, id);
+        this.showToast(ab.enabled ? '已開啟 A-B 區間循環播放' : '已關閉 A-B 區間循環', 'info');
+      },
+
+      clearAbLoop(card, id) {
+        const ab = this.getAbState(id);
+        ab.pointA = null;
+        ab.pointB = null;
+        ab.enabled = false;
+        this.syncAbLoopUI(card, id);
+        this.showToast('已清除 A-B 循環區間', 'info');
+      },
+
+      syncAbLoopUI(card, id) {
+        const ab = this.getAbState(id);
+        const labelA = card.querySelector('.ab-val-a');
+        const labelB = card.querySelector('.ab-val-b');
+        const loopBtn = card.querySelector('.ab-loop-btn');
+        if (labelA) labelA.textContent = ab.pointA !== null ? Utils.formatPreciseSec(ab.pointA) : '--';
+        if (labelB) labelB.textContent = ab.pointB !== null ? Utils.formatPreciseSec(ab.pointB) : '--';
+        if (loopBtn) {
+          loopBtn.classList.toggle('active', Boolean(ab.enabled));
+          loopBtn.textContent = ab.enabled ? '🔁 循環中' : '🔁 A-B 循環';
+        }
+      },
+
+      toggleTrimPanel(card, id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const panel = card.querySelector('.trim-panel');
+        if (!panel) return;
+        const nextOpen = !panel.classList.contains('open');
+        panel.classList.toggle('open', nextOpen);
+
+        if (nextOpen) {
+          const totalSec = Number(this.getAudioDurationSec(card, rec).toFixed(1));
+          const ab = this.getAbState(id);
+          const startInput = card.querySelector('.trim-start-input');
+          const endInput = card.querySelector('.trim-end-input');
+
+          const sVal = (ab.pointA !== null) ? ab.pointA : 0;
+          const eVal = (ab.pointB !== null && ab.pointB > sVal) ? ab.pointB : totalSec;
+          if (startInput) startInput.value = sVal;
+          if (endInput) endInput.value = eVal;
+          this.updateTrimPreviewLabel(card);
+        }
+      },
+
+      grabTrimTime(card, which) {
+        const audio = card.querySelector('audio');
+        const cur = Number(((audio && audio.currentTime) || 0).toFixed(1));
+        const input = card.querySelector(which === 'start' ? '.trim-start-input' : '.trim-end-input');
+        if (input) {
+          input.value = cur;
+          this.updateTrimPreviewLabel(card);
+          this.showToast(`已填入目前秒數 ${Utils.formatPreciseSec(cur)}`, 'info');
+        }
+      },
+
+      updateTrimPreviewLabel(card) {
+        const s = Number(card.querySelector('.trim-start-input')?.value || 0);
+        const e = Number(card.querySelector('.trim-end-input')?.value || 0);
+        const info = card.querySelector('.trim-preview-info');
+        if (!info) return;
+        if (e > s && s >= 0) {
+          info.textContent = `裁切長度：${Utils.formatPreciseSec(e - s)}（${Utils.formatPreciseSec(s)} → ${Utils.formatPreciseSec(e)}）`;
+        } else {
+          info.textContent = '請確認結束秒數大於開始秒數';
+        }
+      },
+
+      async applyTrimAndSave(card, id, btn) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+
+        const startSec = Number(card.querySelector('.trim-start-input')?.value);
+        const endSec = Number(card.querySelector('.trim-end-input')?.value);
+        const totalSec = this.getAudioDurationSec(card, rec);
+
+        if (!isFinite(startSec) || !isFinite(endSec) || startSec < 0 || endSec <= startSec) {
+          this.showToast('裁切範圍無效：結束秒數必須大於開始秒數', 'warning');
+          return;
+        }
+        if (totalSec > 0 && endSec > totalSec + 0.5) {
+          this.showToast(`結束秒數不可超過錄音總長（約 ${Utils.formatPreciseSec(totalSec)}）`, 'warning');
+          return;
+        }
+
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '裁切中...';
+
+        try {
+          this.stopActivePlayback();
+          const audioBuffer = await AudioTrimmer.decodeBlob(rec.blob);
+          const safeEnd = Math.min(endSec, audioBuffer.duration);
+          const safeStart = Math.max(0, Math.min(startSec, safeEnd - 0.1));
+          const sliced = AudioTrimmer.sliceBuffer(audioBuffer, safeStart, safeEnd);
+
+          const now = Date.now();
+          const durationMs = Math.round(sliced.durationSec * 1000);
+          const newRecord = {
+            id: now,
+            title: `${rec.title}（裁切 ${Utils.formatPreciseSec(safeStart)}-${Utils.formatPreciseSec(safeEnd)}）`,
+            category: rec.category || '備忘錄',
+            blob: sliced.blob,
+            mimeType: 'audio/wav',
+            ext: 'wav',
+            durationMs,
+            durationStr: Utils.formatDuration(durationMs),
+            sizeBytes: sliced.blob.size,
+            createdAt: now,
+            bookmarks: AudioTrimmer.sliceBookmarks(rec.bookmarks, safeStart, safeEnd),
+            waveformPeaks: sliced.peaks,
+            transcript: AudioTrimmer.sliceTranscript(rec.transcript, safeStart, safeEnd)
+          };
+
+          try { await StorageManager.add(newRecord); } catch (_) {}
+          AppState.patchLibrary({ recordings: [newRecord, ...AppState.library.recordings] });
+          this.showToast('已裁切並另存為新錄音檔！', 'success');
+        } catch (err) {
+          this.showToast('片段裁切失敗：' + (err.message || '不支援解碼此音訊格式'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
       },
 
       attachLyricSync(card, audio, rec) {
@@ -2873,6 +3304,19 @@
         return syncFn;
       },
 
+      attachAbLoopSync(audio, id) {
+        const loopFn = () => {
+          const ab = this.getAbState(id);
+          if (!ab.enabled || ab.pointA === null || ab.pointB === null || ab.pointB <= ab.pointA) return;
+          if (audio.currentTime >= ab.pointB) {
+            audio.currentTime = ab.pointA;
+            if (audio.paused) audio.play().catch(() => {});
+          }
+        };
+        audio.addEventListener('timeupdate', loopFn);
+        return loopFn;
+      },
+
       async togglePlayRecording(card, btn, id) {
         const rec = AppState.library.recordings.find((r) => r.id === id);
         if (!rec) return;
@@ -2891,12 +3335,20 @@
         this.suspendMicForPlayback();
         if (!audio.src) { audio.src = this.getObjectUrl(rec); audio.load(); }
 
+        const ab = this.getAbState(id);
+        if (ab.enabled && ab.pointA !== null && ab.pointB !== null && ab.pointB > ab.pointA) {
+          if (audio.currentTime < ab.pointA || audio.currentTime >= ab.pointB) {
+            audio.currentTime = ab.pointA;
+          }
+        }
+
         try {
           audio.volume = 1.0;
           await audio.play();
           this.activeAudio = audio;
           this.activePlayBtn = btn;
           this.activeLyricSyncHandler = this.attachLyricSync(card, audio, rec);
+          this.activeAbLoopHandler = this.attachAbLoopSync(audio, id);
           AppState.runtime.playbackId = id;
           btn.classList.add('playing');
           btn.textContent = '⏸ 暫停';
@@ -3102,6 +3554,7 @@
               this.activeAudio = null;
               this.activePlayBtn = null;
               this.activeLyricSyncHandler = null;
+              this.activeAbLoopHandler = null;
             }
           });
 
@@ -3125,10 +3578,58 @@
           playerWrap.appendChild(progressWrap);
           playerWrap.appendChild(audio);
 
+          // A-B 區間循環列
+          const ab = this.getAbState(rec.id);
+          const abBar = document.createElement('div');
+          abBar.className = 'ab-loop-bar';
+          abBar.innerHTML = `
+            <div class="ab-point-group">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="set-a">設 A</button>
+              <span class="ab-badge">A: <span class="ab-val-a">${ab.pointA !== null ? Utils.formatPreciseSec(ab.pointA) : '--'}</span></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="set-b">設 B</button>
+              <span class="ab-badge">B: <span class="ab-val-b">${ab.pointB !== null ? Utils.formatPreciseSec(ab.pointB) : '--'}</span></span>
+            </div>
+            <div class="ab-point-group">
+              <button type="button" class="btn btn-purple btn-sm ab-loop-btn ${ab.enabled ? 'active' : ''}" data-action="toggle-ab">${ab.enabled ? '🔁 循環中' : '🔁 A-B 循環'}</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="clear-ab">清除</button>
+            </div>
+          `;
+
+          // 錄音片段裁切面板
+          const trimPanel = document.createElement('div');
+          trimPanel.className = 'trim-panel';
+          trimPanel.innerHTML = `
+            <div class="trim-header">
+              <span>✂ 錄音片段裁切（去頭去尾另存新檔）</span>
+            </div>
+            <div class="trim-inputs-grid">
+              <div class="trim-field">
+                <label>開始秒數（起點）</label>
+                <div class="trim-field-row">
+                  <input type="number" class="trim-start-input" min="0" step="0.5" value="0" />
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="grab-trim-start">抓當下</button>
+                </div>
+              </div>
+              <div class="trim-field">
+                <label>結束秒數（終點）</label>
+                <div class="trim-field-row">
+                  <input type="number" class="trim-end-input" min="0" step="0.5" value="0" />
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="grab-trim-end">抓當下</button>
+                </div>
+              </div>
+            </div>
+            <div class="trim-actions-row">
+              <span class="trim-preview-info">裁切長度：--</span>
+              <button type="button" class="btn btn-green btn-sm" data-action="apply-trim">💾 裁切另存新檔</button>
+            </div>
+          `;
+
           item.appendChild(topRow);
           item.appendChild(metaEl);
           item.appendChild(thumbBox);
           item.appendChild(playerWrap);
+          item.appendChild(abBar);
+          item.appendChild(trimPanel);
 
           // 播放同步字幕面板
           if (rec.transcript && rec.transcript.length > 0) {
@@ -3171,7 +3672,7 @@
 
           const actions = document.createElement('div');
           actions.className = 'record-actions';
-          actions.innerHTML = `<button class="btn btn-ghost" data-action="rename">✏ 改名/文稿</button><button class="btn btn-primary" data-action="download">📥 下載</button><button class="btn btn-red" data-action="delete">🗑 刪除</button>`;
+          actions.innerHTML = `<button class="btn btn-ghost" data-action="toggle-trim">✂ 裁切另存</button><button class="btn btn-ghost" data-action="rename">✏ 改名/文稿</button><button class="btn btn-primary" data-action="download">📥 下載</button><button class="btn btn-red" data-action="delete">🗑 刪除</button>`;
           item.appendChild(actions);
 
           frag.appendChild(item);
@@ -3293,6 +3794,7 @@
         const rec = AppState.library.recordings.find((r) => r.id === id);
         if (!rec || !confirm(`確定要刪除「${rec.title}」嗎？`)) return;
         this.stopActivePlayback();
+        this.abLoopStateMap.delete(id);
         if (this.objectUrlMap.has(id)) { URL.revokeObjectURL(this.objectUrlMap.get(id)); this.objectUrlMap.delete(id); }
         const remaining = AppState.library.recordings.filter((r) => r.id !== id);
         try { await StorageManager.delete(id); } catch (_) {}
