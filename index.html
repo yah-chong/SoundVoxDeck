@@ -1,4 +1,4 @@
-html_code = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -1211,7 +1211,7 @@ html_code = '''<!DOCTYPE html>
       },
 
       sanitizeFilename(name) {
-        return name.replace(/[\\/:*?"<>|]/g, '_').trim() || '天籟聲控台_錄音';
+        return name.replace(/[\/:*?"<>|]/g, '_').trim() || '天籟聲控台_錄音';
       },
 
       getSupportedAudioFormat() {
@@ -2352,9 +2352,3 @@ html_code = '''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-with open('index_2.html', 'w', encoding='utf-8') as f:
-    f.write(html_code.strip())
-
-print("Saved index_2.html successfully")
