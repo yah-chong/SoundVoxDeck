@@ -170,6 +170,7 @@
       --border-subtle: rgba(148, 163, 184, 0.25);
 
       /* 固定標題／靜態標籤色：冷銀灰與冰藍，不與變動數值搶眼 */
+      --text-primary: #f8fafc;
       --text-fixed-title: #cbd5e1;
       --text-fixed-label: #93c5fd;
       --text-secondary: #cbd5e1;
@@ -224,14 +225,14 @@
       gap: 16px;
     }
 
-    /* 單行精簡頂部標頭 */
+    /* 頂部標頭（手機窄螢幕自動換行不溢位） */
     .app-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       padding: 4px 2px;
-      white-space: nowrap;
     }
 
     .brand {
@@ -268,13 +269,17 @@
       color: var(--text-fixed-title);
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .header-right {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 8px;
-      flex-shrink: 0;
+      margin-left: auto;
+      white-space: nowrap;
     }
 
     .engine-badge {
@@ -1050,12 +1055,166 @@
       from { transform: translateY(-12px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
+
+    /* =========================================
+       V3 Silver Edition：長者友善高對比超大模式
+       ========================================= */
+    body.senior-mode {
+      background: #000000;
+      padding-bottom: calc(195px + env(safe-area-inset-bottom));
+    }
+
+    body.senior-mode .card,
+    body.senior-mode details.collapsible-card {
+      background: #0b1220;
+      border: 2px solid #60a5fa;
+    }
+
+    body.senior-mode .card-title,
+    body.senior-mode details.collapsible-card summary {
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .brand-title {
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .db-readout {
+      font-size: 1.35rem;
+      color: #fde047;
+      border-color: #fde047;
+    }
+
+    body.senior-mode .gain-title {
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .gain-value {
+      font-size: 1.7rem;
+      color: #38bdf8;
+      border-width: 2px;
+    }
+
+    body.senior-mode .preset-chip {
+      min-height: 52px;
+      font-size: 1.15rem;
+      border: 1.5px solid #475569;
+      color: #ffffff;
+    }
+
+    body.senior-mode .stat-box {
+      border: 1.5px solid #475569;
+      padding: 18px 12px;
+    }
+
+    body.senior-mode .stat-label {
+      font-size: 1.2rem;
+      color: #e2e8f0;
+    }
+
+    body.senior-mode .stat-value {
+      font-size: 2.35rem;
+      color: #ff6b6b;
+    }
+
+    body.senior-mode .stat-value.size-val {
+      font-size: 1.85rem;
+      color: #fde047;
+    }
+
+    body.senior-mode select,
+    body.senior-mode input[type="text"] {
+      min-height: 60px;
+      font-size: 1.25rem;
+      border: 2px solid #38bdf8;
+      background: #050a14;
+      color: #ffffff;
+    }
+
+    body.senior-mode label.field-label,
+    body.senior-mode .toggle-title {
+      font-size: 1.22rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .btn-sm {
+      min-height: 46px;
+      font-size: 1.05rem;
+      padding: 8px 14px;
+    }
+
+    body.senior-mode .record-item {
+      border: 2px solid #475569;
+      background: #111c33;
+      padding: 18px;
+    }
+
+    body.senior-mode .record-title {
+      font-size: 1.4rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .record-meta {
+      font-size: 1.15rem;
+      color: #fde047;
+    }
+
+    body.senior-mode .custom-player {
+      padding: 12px;
+      border: 1.5px solid #334155;
+    }
+
+    body.senior-mode .player-play-btn {
+      min-width: 118px;
+      min-height: 62px;
+      font-size: 1.3rem;
+      border-radius: 12px;
+    }
+
+    body.senior-mode .player-time-row {
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    body.senior-mode .record-actions .btn {
+      min-height: 56px;
+      font-size: 1.12rem;
+    }
+
+    body.senior-mode .bottom-dock {
+      background: #050811;
+      border-top: 2px solid #60a5fa;
+      padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+    }
+
+    body.senior-mode .bottom-dock-inner {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    body.senior-mode #btnMonitorToggle {
+      min-height: 56px;
+      font-size: 1.35rem;
+    }
+
+    body.senior-mode .dock-rec-group .btn {
+      min-height: 92px;
+      font-size: 1.75rem;
+      border-radius: 16px;
+    }
+
+    body.senior-mode #btnRecordStart {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
   </style>
 </head>
 <body>
 
   <div class="app-container">
-    <!-- 單行精簡頂部標頭 -->
+    <!-- 頂部標頭 -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon" id="brandIconContainer">🎙️</div>
@@ -1063,6 +1222,7 @@
       </div>
 
       <div class="header-right">
+        <button id="seniorModeBtn" class="btn btn-amber btn-sm" type="button">👴 長者模式</button>
         <button id="btnInstallGuide" class="btn btn-ghost btn-sm" aria-label="加到桌面">📲 安裝</button>
         <div class="engine-badge">
           <span id="engineDot" class="engine-dot"></span>
@@ -1137,7 +1297,7 @@
     </section>
 
     <!-- 3. 設備與音質設定（可摺疊） -->
-    <details class="collapsible-card">
+    <details id="advancedSettings" class="collapsible-card">
       <summary>
         <span>🎛️ 麥克風、靈敏度與音質設定</span>
         <span class="summary-arrow">▼</span>
@@ -1417,10 +1577,6 @@
 
     /**
      * 3. AudioEngine Module
-     * 修正重點：
-     * - 加入 micPreampNode（固定倍數前級增益，預設 3.5x），解決手機原生麥克風訊號微弱導致聲波不動問題
-     * - 加入微弱防休眠保持迴路（keepAliveGain = 0.00001），防止手機瀏覽器把未擴音的 AnalyserNode 休眠
-     * - 維持關閉 autoGainControl / noiseSuppression，避免海潮聲抽吸
      */
     const AudioEngine = {
       audioCtx: null,
@@ -1483,23 +1639,18 @@
 
         this.sourceNode = this.audioCtx.createMediaStreamSource(this.stream);
 
-        // 前級增益節點：解決手機收音電平過低（畫面沒動靜、錄音太小聲）
         this.micPreampNode = this.audioCtx.createGain();
         this.micPreampNode.gain.value = this.micSensitivity;
 
-        // 路徑 A：波形分析（接在 preamp 之後，手機聲波能清晰反應）
         this.analyserNode = this.audioCtx.createAnalyser();
         this.analyserNode.fftSize = 2048;
         this.analyserNode.smoothingTimeConstant = 0.72;
 
-        // 路徑 B：即時監聽擴音
         this.monitorGainNode = this.audioCtx.createGain();
         this.applyMonitorGain();
 
-        // 路徑 C：乾淨錄音訊號出口
         this.recordDestNode = this.audioCtx.createMediaStreamDestination();
 
-        // 路徑 D：極微弱防休眠通道（避免 iOS/Android 在擴音靜音時把整個音訊圖暫停）
         this.keepAliveNode = this.audioCtx.createGain();
         this.keepAliveNode.gain.value = 0.00001;
 
@@ -1685,7 +1836,6 @@
         const analyser = AudioEngine.analyserNode;
         if (!analyser || !this.ctx) return;
 
-        // 若手機在背景恢復後 AudioContext 處於 suspended，主動喚醒
         if (AudioEngine.audioCtx && AudioEngine.audioCtx.state === 'suspended') {
           AudioEngine.audioCtx.resume().catch(() => {});
         }
@@ -1740,7 +1890,6 @@
           const val = this.timeDomainFloat
             ? this.timeDomainFloat[i]
             : (this.timeDomainByte[i] - 128) / 128;
-          // 視覺放大 1.35 倍讓手機細微語音波形更清晰可見
           const clampedVal = Math.max(-1, Math.min(1, val * 1.35));
           const y = (height / 2) + clampedVal * (height * 0.46);
           if (i === 0) {
@@ -1910,6 +2059,66 @@
     };
 
     /**
+     * 5.5 SeniorModeManager Module (V3 Silver Edition)
+     */
+    const SeniorModeManager = {
+      STORAGE_KEY: 'soundIndex_seniorMode',
+
+      isEnabled() {
+        try {
+          return localStorage.getItem(this.STORAGE_KEY) === 'true';
+        } catch (_) {
+          return false;
+        }
+      },
+
+      enable() {
+        document.body.classList.add('senior-mode');
+        try { localStorage.setItem(this.STORAGE_KEY, 'true'); } catch (_) {}
+        this.applyUI(true);
+      },
+
+      disable() {
+        document.body.classList.remove('senior-mode');
+        try { localStorage.setItem(this.STORAGE_KEY, 'false'); } catch (_) {}
+        this.applyUI(false);
+      },
+
+      toggle() {
+        if (this.isEnabled()) {
+          this.disable();
+        } else {
+          this.enable();
+        }
+      },
+
+      restore() {
+        const enabled = this.isEnabled();
+        document.body.classList.toggle('senior-mode', enabled);
+        this.applyUI(enabled);
+      },
+
+      applyUI(enabled) {
+        const btn = document.getElementById('seniorModeBtn');
+        if (btn) {
+          btn.classList.toggle('btn-green', enabled);
+          btn.classList.toggle('btn-amber', !enabled);
+          btn.textContent = enabled ? '✅ 長者模式' : '👴 長者模式';
+        }
+
+        const recStartBtn = document.getElementById('btnRecordStart');
+        if (recStartBtn) {
+          recStartBtn.textContent = enabled ? '🔴 開始錄音' : '⏺ 開始錄音';
+        }
+
+        const settingsPanel = document.getElementById('advancedSettings');
+        if (settingsPanel && enabled) {
+          settingsPanel.removeAttribute('open');
+        }
+      }
+    };
+
+    /**
      * 6. UIManager Module
      */
     const UIManager = {
@@ -1922,6 +2131,7 @@
       init() {
         this.el = {
           brandIconContainer: document.getElementById('brandIconContainer'),
+          seniorModeBtn: document.getElementById('seniorModeBtn'),
           btnInstallGuide: document.getElementById('btnInstallGuide'),
           installModal: document.getElementById('installModal'),
           btnCloseInstallModal: document.getElementById('btnCloseInstallModal'),
@@ -1986,6 +2196,7 @@
           this.el.outputHelper.textContent = '手機瀏覽器由系統統一控制藍牙／喇叭輸出。';
         }
 
+        SeniorModeManager.restore();
         this.bindEvents();
         this.checkEnvironment();
         this.updateStatusUI();
@@ -2152,6 +2363,16 @@
 
       bindEvents() {
         const closeInstallModal = () => this.el.installModal.classList.remove('open');
+
+        this.el.seniorModeBtn?.addEventListener('click', () => {
+          SeniorModeManager.toggle();
+          const enabled = SeniorModeManager.isEnabled();
+          this.showToast(
+            enabled ? '已開啟長者模式（超大字體與按鍵）' : '已切換回標準模式',
+            'success'
+          );
+        });
+
         this.el.btnInstallGuide.addEventListener('click', () => {
           this.el.installModal.classList.add('open');
         });
@@ -2168,13 +2389,11 @@
           }
         });
 
-        // 麥克風收音靈敏度調整
         this.el.micSensitivitySelect.addEventListener('change', (e) => {
           AudioEngine.setMicSensitivity(e.target.value);
           this.showToast(`麥克風靈敏度已設為 ${e.target.value}x`, 'info');
         });
 
-        // 擴音開關
         this.el.btnMonitorToggle.addEventListener('click', async () => {
           const ok = await this.ensureAudioReadyAndRefreshDevices();
           if (!ok) return;
@@ -2194,7 +2413,6 @@
           this.updateStatusUI();
         });
 
-        // 增益滑桿與快捷倍率按鈕
         this.el.gainSlider.addEventListener('input', (e) => {
           this.setGain(e.target.value);
         });
@@ -2205,7 +2423,6 @@
           });
         });
 
-        // 切換麥克風
         this.el.micSelect.addEventListener('change', async (e) => {
           AudioEngine.selectedMicId = e.target.value;
           if (AudioEngine.stream) {
@@ -2218,7 +2435,6 @@
           }
         });
 
-        // 切換輸出裝置
         this.el.outputSelect.addEventListener('change', async (e) => {
           const success = await AudioEngine.setOutputDevice(e.target.value);
           if (success) {
@@ -2226,7 +2442,6 @@
           }
         });
 
-        // 防回授開關
         this.el.antiFeedbackToggle.addEventListener('change', async (e) => {
           AudioEngine.antiFeedback = e.target.checked;
           if (e.target.checked) {
@@ -2243,7 +2458,6 @@
           }
         });
 
-        // 錄音控制
         this.el.btnRecordStart.addEventListener('click', async () => {
           const ok = await this.ensureAudioReadyAndRefreshDevices();
           if (!ok) return;
@@ -2312,9 +2526,13 @@
             this.renderRecordingList();
             this.showToast('錄音完成（永久寫入失敗）', 'warning');
           }
+
+          if (SeniorModeManager.isEnabled()) {
+            const recCard = this.el.recordingList.closest('.card');
+            recCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         };
 
-        // 錄音清單事件
         this.el.recordingList.addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-action]');
           if (!btn) return;
@@ -2643,6 +2861,7 @@
      */
     (async function bootstrap() {
       UIManager.init();
+      console.log('天籟聲控台 V3 Silver Edition');
 
       try {
         await StorageManager.init();
