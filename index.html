@@ -164,13 +164,22 @@
 
   <style>
     :root {
-      --bg-base: #090d16;
-      --bg-card: #131c2e;
-      --bg-elevated: #1b263b;
-      --border-subtle: rgba(148, 163, 184, 0.22);
-      --text-primary: #ffffff;
+      --bg-base: #070b14;
+      --bg-card: #111a2e;
+      --bg-elevated: #19253e;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+
+      /* 固定標題／靜態標籤色：冷銀灰與冰藍，不與變動數值搶眼 */
+      --text-fixed-title: #cbd5e1;
+      --text-fixed-label: #93c5fd;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
+
+      /* 可調整／變動欄位專屬高對比色 */
+      --text-dynamic-val: #fef08a;     /* 明亮暖黃：即時變動讀數 */
+      --text-control-val: #38bdf8;     /* 亮天藍：可調整數值／增益 */
+      --text-rec-active: #ff7575;      /* 亮珊瑚紅：錄音計時與警示 */
+      --text-saved-title: #f8fafc;     /* 亮白：已存錄音檔名 */
 
       --accent-blue: #3b82f6;
       --accent-blue-hover: #2563eb;
@@ -253,10 +262,10 @@
     }
 
     .brand-title {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.45rem;
+      font-weight: 900;
       letter-spacing: 0.01em;
-      color: var(--text-primary);
+      color: var(--text-fixed-title);
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -349,12 +358,12 @@
     }
 
     .card-title {
-      font-size: 1.18rem;
+      font-size: 1.25rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--text-primary);
+      color: var(--text-fixed-title);
     }
 
     /* 1. 核心監聽與即時波形卡片 */
@@ -416,13 +425,14 @@
 
     .db-readout {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-      padding: 3px 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-dynamic-val);
+      background: #0b1324;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 11px;
       border-radius: 8px;
-      min-width: 82px;
+      min-width: 94px;
       text-align: center;
     }
 
@@ -474,18 +484,19 @@
     }
 
     .gain-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-fixed-label);
     }
 
     .gain-value {
       font-family: ui-monospace, monospace;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #60a5fa;
-      background: rgba(59, 130, 246, 0.16);
-      padding: 2px 12px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text-control-val);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 3px 14px;
       border-radius: 8px;
     }
 
@@ -538,22 +549,23 @@
     }
 
     .stat-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-fixed-label);
+      margin-bottom: 6px;
     }
 
     .stat-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--text-primary);
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--text-rec-active);
       letter-spacing: 0.02em;
     }
 
     .stat-value.size-val {
-      font-size: 1.35rem;
+      font-size: 1.55rem;
+      color: var(--text-dynamic-val);
     }
 
     /* 3. 可摺疊設定面板 */
@@ -561,19 +573,6 @@
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       overflow: hidden;
-    }
-
-    details.collapsible-card summary {
-      list-style: none;
-      padding: 16px 18px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
     }
 
     details.collapsible-card summary::-webkit-details-marker {
@@ -604,22 +603,35 @@
       gap: 8px;
     }
 
+    details.collapsible-card summary {
+      list-style: none;
+      padding: 16px 18px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-fixed-title);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
     label.field-label {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-secondary);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-fixed-label);
     }
 
     select, input[type="text"] {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: 1rem;
-      font-weight: 600;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: #0d1629;
+      color: var(--text-control-val);
+      font-size: 1.1rem;
+      font-weight: 800;
       outline: none;
     }
 
@@ -655,9 +667,9 @@
     }
 
     .toggle-title {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--text-primary);
+      color: var(--text-fixed-title);
     }
 
     .toggle-desc {
@@ -794,16 +806,16 @@
     }
 
     .record-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text-primary);
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text-saved-title);
       word-break: break-word;
     }
 
     .record-meta {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dynamic-val);
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
