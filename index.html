@@ -4,16 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!-- 品牌標題與手機桌面 App 專用設定 (iOS & Android) -->
   <title>天籟聲控台</title>
   <meta name="application-name" content="天籟聲控台" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#070b14" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="天籟聲控台" />
 
-  <!-- 動態生成專屬 PNG App Icon 與 Web Manifest（單一 HTML 免外部圖檔） -->
   <script>
     (function setupAppIconAndManifest() {
       function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -39,15 +37,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, size, size);
 
-        const glow = ctx.createRadialGradient(
-          size * 0.5, size * 0.45, size * 0.04,
-          size * 0.5, size * 0.45, size * 0.48
-        );
-        glow.addColorStop(0, 'rgba(56, 189, 248, 0.38)');
-        glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, size, size);
-
         const cx = size / 2;
         const cy = size / 2;
 
@@ -55,12 +44,6 @@
         ctx.lineWidth = size * 0.024;
         ctx.beginPath();
         ctx.arc(cx, cy * 0.92, size * 0.33, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(196, 181, 253, 0.22)';
-        ctx.lineWidth = size * 0.016;
-        ctx.beginPath();
-        ctx.arc(cx, cy * 0.92, size * 0.42, 0, Math.PI * 2);
         ctx.stroke();
 
         const micW = size * 0.20;
@@ -99,22 +82,6 @@
         ctx.lineTo(cx + size * 0.11, cradleBottom + size * 0.085);
         ctx.stroke();
 
-        ctx.fillStyle = '#34d399';
-        const barW = size * 0.028;
-        const bars = [
-          { dx: -0.27, h: 0.10 },
-          { dx: -0.34, h: 0.17 },
-          { dx: 0.242, h: 0.10 },
-          { dx: 0.312, h: 0.17 }
-        ];
-        bars.forEach((b) => {
-          const bx = cx + size * b.dx;
-          const bh = size * b.h;
-          const by = cy * 0.90 - bh / 2;
-          drawRoundedRect(ctx, bx, by, barW, bh, barW / 2);
-          ctx.fill();
-        });
-
         return canvas.toDataURL('image/png');
       }
 
@@ -122,7 +89,6 @@
         const icon180 = generateIconPng(180);
         const icon192 = generateIconPng(192);
         const icon512 = generateIconPng(512);
-
         window.__APP_ICON_PREVIEW__ = icon192;
 
         const favicon = document.createElement('link');
@@ -144,8 +110,8 @@
           start_url: window.location.href.split('#')[0],
           display: 'standalone',
           orientation: 'portrait-primary',
-          background_color: '#090d16',
-          theme_color: '#090d16',
+          background_color: '#070b14',
+          theme_color: '#070b14',
           icons: [
             { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
             { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -156,9 +122,7 @@
         manifestLink.rel = 'manifest';
         manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
         document.head.appendChild(manifestLink);
-      } catch (e) {
-        console.warn('動態生成 App Icon 時發生錯誤:', e);
-      }
+      } catch (_) {}
     })();
   </script>
 
@@ -166,34 +130,30 @@
     :root {
       --bg-base: #070b14;
       --bg-card: #111a2e;
-      --bg-elevated: #19253e;
-      --border-subtle: rgba(148, 163, 184, 0.25);
+      --bg-elevated: #1b2844;
+      --border-subtle: rgba(148, 163, 184, 0.26);
 
-      /* 固定標題／靜態標籤色：冷銀灰與冰藍，不與變動數值搶眼 */
-      --text-fixed-title: #cbd5e1;
+      /* 固定標題／靜態標籤：冷銀灰與冰藍 */
+      --text-fixed-title: #e2e8f0;
       --text-fixed-label: #93c5fd;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
 
       /* 可調整／變動欄位專屬高對比色 */
-      --text-dynamic-val: #fef08a;     /* 明亮暖黃：即時變動讀數 */
-      --text-control-val: #38bdf8;     /* 亮天藍：可調整數值／增益 */
-      --text-rec-active: #ff7575;      /* 亮珊瑚紅：錄音計時與警示 */
+      --text-dynamic-val: #fef08a;     /* 亮暖黃：即時變動數值 */
+      --text-control-val: #38bdf8;     /* 亮天藍：可調整數值／選單 */
+      --text-rec-active: #ff7575;      /* 亮珊瑚紅：錄音計時 */
       --text-saved-title: #f8fafc;     /* 亮白：已存錄音檔名 */
 
       --accent-blue: #3b82f6;
-      --accent-blue-hover: #2563eb;
       --accent-green: #10b981;
-      --accent-green-hover: #059669;
       --accent-red: #ef4444;
-      --accent-red-hover: #dc2626;
       --accent-amber: #f59e0b;
-      --accent-amber-hover: #d97706;
       --accent-purple: #8b5cf6;
 
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
     }
 
     * {
@@ -210,10 +170,10 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg-base);
-      color: var(--text-primary);
+      color: var(--text-fixed-title);
       min-height: 100vh;
-      line-height: 1.45;
-      padding: max(12px, env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+      line-height: 1.4;
+      padding: max(10px, env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
     }
 
     .app-container {
@@ -221,7 +181,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
     }
 
     /* 單行精簡頂部標頭 */
@@ -229,29 +189,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 4px 2px;
+      gap: 8px;
+      padding: 2px;
       white-space: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       overflow: hidden;
       flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
     }
 
     .brand-icon img {
@@ -262,9 +222,8 @@
     }
 
     .brand-title {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      letter-spacing: 0.01em;
       color: var(--text-fixed-title);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -273,45 +232,45 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .engine-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: #1b2844;
+      border: 1px solid rgba(148, 163, 184, 0.35);
       font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-weight: 800;
+      color: #f8fafc;
     }
 
     .engine-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--text-muted);
+      background: #94a3b8;
       flex-shrink: 0;
     }
 
     .engine-dot.active {
       background: var(--accent-green);
-      box-shadow: 0 0 10px var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
     }
 
     .engine-dot.recording {
       background: var(--accent-red);
-      box-shadow: 0 0 12px var(--accent-red);
+      box-shadow: 0 0 10px var(--accent-red);
       animation: pulse 1.1s infinite;
     }
 
     .engine-dot.paused {
       background: var(--accent-amber);
-      box-shadow: 0 0 10px var(--accent-amber);
+      box-shadow: 0 0 8px var(--accent-amber);
     }
 
     @keyframes pulse {
@@ -319,57 +278,52 @@
       50% { opacity: 0.45; transform: scale(1.25); }
     }
 
-    /* Alert Banner */
     .alert-banner {
       display: none;
-      padding: 14px 16px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(239, 68, 68, 0.2);
       border: 1px solid rgba(239, 68, 68, 0.55);
       color: #fecaca;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
-    .alert-banner.show {
-      display: block;
-    }
-
+    .alert-banner.show { display: block; }
     .alert-banner.warning {
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(245, 158, 11, 0.2);
       border-color: rgba(245, 158, 11, 0.55);
       color: #fde68a;
     }
 
-    /* 清爽卡片 */
+    /* 緊湊卡片 */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 14px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       color: var(--text-fixed-title);
     }
 
-    /* 1. 核心監聽與即時波形卡片 */
+    /* 1. 即時聲波與擴音 */
     .canvas-wrapper {
       width: 100%;
-      height: 112px;
+      height: 88px;
       background: #060911;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -388,63 +342,62 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 16px;
+      padding: 0 12px;
       text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
+      color: #cbd5e1;
+      font-size: 0.92rem;
       font-weight: 600;
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
 
-    .canvas-overlay-tip.hidden {
-      opacity: 0;
-    }
+    .canvas-overlay-tip.hidden { opacity: 0; }
 
     .vu-section {
-      margin-top: 12px;
+      margin-top: 9px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .vu-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-fixed-label);
     }
 
     .vu-stats {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .db-readout {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 900;
       color: var(--text-dynamic-val);
       background: #0b1324;
       border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 8px;
-      min-width: 94px;
+      min-width: 88px;
       text-align: center;
+      white-space: nowrap;
     }
 
     .overload-badge {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       opacity: 0.25;
-      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .overload-badge.active {
@@ -455,7 +408,7 @@
 
     .vu-bar-bg {
       width: 100%;
-      height: 14px;
+      height: 12px;
       background: #060911;
       border-radius: 999px;
       overflow: hidden;
@@ -469,10 +422,9 @@
       transition: width 0.05s linear;
     }
 
-    /* 擴音增益大滑桿 */
     .gain-section {
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 11px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -480,29 +432,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     .gain-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-fixed-label);
     }
 
     .gain-value {
       font-family: ui-monospace, monospace;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--text-control-val);
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 3px 14px;
+      padding: 2px 12px;
       border-radius: 8px;
+      white-space: nowrap;
     }
 
     input[type="range"] {
       width: 100%;
-      height: 32px;
+      height: 28px;
       accent-color: var(--accent-blue);
       cursor: pointer;
     }
@@ -510,20 +463,21 @@
     .gain-presets {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 4px;
     }
 
     .preset-chip {
       background: var(--bg-elevated);
-      color: var(--text-secondary);
-      border: none;
+      color: var(--text-control-val);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 8px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-align: center;
+      white-space: nowrap;
     }
 
     .preset-chip:active {
@@ -531,41 +485,45 @@
       color: #ffffff;
     }
 
-    /* 2. 錄音狀態儀表板 */
+    /* 2. 錄音狀態儀表板（單行防斷行） */
     .rec-dashboard {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
     }
 
     .stat-box {
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      padding: 14px 12px;
+      padding: 11px 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      min-width: 0;
     }
 
     .stat-label {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-fixed-label);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .stat-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.9rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--text-rec-active);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
     }
 
     .stat-value.size-val {
-      font-size: 1.55rem;
+      font-size: 1.32rem;
       color: var(--text-dynamic-val);
+      white-space: nowrap;
     }
 
     /* 3. 可摺疊設定面板 */
@@ -575,38 +533,10 @@
       overflow: hidden;
     }
 
-    details.collapsible-card summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .summary-arrow {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      transition: transform 0.2s ease;
-    }
-
-    details.collapsible-card[open] .summary-arrow {
-      transform: rotate(180deg);
-    }
-
-    .collapsible-body {
-      padding: 4px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Form Controls */
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
     details.collapsible-card summary {
       list-style: none;
-      padding: 16px 18px;
-      font-size: 1.2rem;
+      padding: 13px 14px;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text-fixed-title);
       display: flex;
@@ -616,21 +546,48 @@
       user-select: none;
     }
 
+    details.collapsible-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-arrow {
+      font-size: 0.9rem;
+      color: var(--text-fixed-label);
+      transition: transform 0.2s ease;
+    }
+
+    details.collapsible-card[open] .summary-arrow {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-body {
+      padding: 2px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     label.field-label {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-fixed-label);
     }
 
     select, input[type="text"] {
       width: 100%;
-      min-height: 50px;
-      padding: 10px 14px;
+      min-height: 46px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1.5px solid rgba(56, 189, 248, 0.35);
-      background: #0d1629;
+      background: #0b1324;
       color: var(--text-control-val);
-      font-size: 1.1rem;
+      font-size: 1.04rem;
       font-weight: 800;
       outline: none;
     }
@@ -640,22 +597,21 @@
     }
 
     select:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
     }
 
     .helper-text {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
-    /* Toggle Switch */
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 14px;
+      gap: 12px;
+      padding: 11px 12px;
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
     }
@@ -663,34 +619,30 @@
     .toggle-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .toggle-title {
-      font-size: 1.12rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-fixed-title);
     }
 
     .toggle-desc {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .switch {
       position: relative;
       display: inline-block;
-      width: 54px;
-      height: 30px;
+      width: 50px;
+      height: 28px;
       flex-shrink: 0;
     }
 
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .switch input { opacity: 0; width: 0; height: 0; }
 
     .slider-switch {
       position: absolute;
@@ -704,8 +656,8 @@
     .slider-switch:before {
       position: absolute;
       content: "";
-      height: 24px;
-      width: 24px;
+      height: 22px;
+      width: 22px;
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
@@ -718,145 +670,135 @@
     }
 
     .switch input:checked + .slider-switch:before {
-      transform: translateX(24px);
+      transform: translateX(22px);
     }
 
-    /* Buttons */
+    /* 按鈕樣式（確保高對比清楚可辨認） */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 48px;
+      gap: 6px;
+      min-height: 46px;
       border: none;
       border-radius: var(--radius-md);
-      padding: 10px 16px;
-      font-size: 1.05rem;
+      padding: 8px 14px;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       color: #ffffff;
       transition: transform 0.12s ease, opacity 0.15s ease;
       user-select: none;
+      white-space: nowrap;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-sm {
-      min-height: 40px;
-      padding: 6px 12px;
-      font-size: 0.92rem;
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.9rem;
       border-radius: var(--radius-sm);
     }
 
-    .btn-primary { background: var(--accent-blue); }
-    .btn-green { background: var(--accent-green); }
-    .btn-red { background: var(--accent-red); }
+    .btn-primary { background: var(--accent-blue); color: #ffffff; }
+    .btn-green { background: var(--accent-green); color: #ffffff; }
+    .btn-red { background: var(--accent-red); color: #ffffff; }
     .btn-amber { background: var(--accent-amber); color: #090d16; }
     .btn-ghost {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
+      background: #233558;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #f8fafc;
     }
 
-    /* 4. 錄音清單（自訂手機友善大按鈕播放器） */
+    /* 4. 錄音清單 */
     .count-pill {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-control-val);
       background: var(--bg-elevated);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .recording-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 20px 14px;
       color: var(--text-secondary);
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
     }
 
     .record-item {
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .record-header {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .record-title {
-      font-size: 1.24rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--text-saved-title);
       word-break: break-word;
     }
 
     .record-meta {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-dynamic-val);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .rename-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
-    .rename-row input {
-      flex: 1;
-      min-width: 0;
-    }
+    .rename-row input { flex: 1; min-width: 0; }
 
-    /* 自訂大按鈕音訊播放器 */
     .custom-player {
-      background: #0d1526;
+      background: #0b1324;
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .player-play-btn {
-      min-width: 84px;
-      min-height: 44px;
-      border-radius: 10px;
+      min-width: 78px;
+      min-height: 40px;
+      border-radius: 8px;
       border: none;
       background: var(--accent-green);
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      white-space: nowrap;
     }
 
     .player-play-btn.playing {
@@ -868,13 +810,13 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       min-width: 0;
     }
 
     .player-seek {
       width: 100%;
-      height: 24px;
+      height: 22px;
       accent-color: #38bdf8;
       cursor: pointer;
     }
@@ -883,7 +825,7 @@
       display: flex;
       justify-content: space-between;
       font-family: ui-monospace, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -891,13 +833,13 @@
     .record-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .record-actions .btn {
-      min-height: 44px;
-      padding: 8px 6px;
-      font-size: 0.95rem;
+      min-height: 40px;
+      padding: 6px;
+      font-size: 0.92rem;
     }
 
     /* 底部固定雙主鍵操作列 */
@@ -907,11 +849,11 @@
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(13, 20, 34, 0.95);
+      background: rgba(11, 18, 32, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-subtle);
-      padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+      padding: 8px 12px max(10px, env(safe-area-inset-bottom));
     }
 
     .bottom-dock-inner {
@@ -919,40 +861,35 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .dock-rec-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .dock-rec-group .btn {
       flex: 1;
-      padding: 10px 8px;
-      font-size: 1.05rem;
+      padding: 8px 6px;
+      font-size: 1rem;
     }
 
-    .hidden-btn {
-      display: none !important;
-    }
+    .hidden-btn { display: none !important; }
 
-    /* Install Modal */
+    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(4px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: var(--bg-card);
@@ -960,10 +897,10 @@
       border-radius: var(--radius-lg);
       max-width: 440px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .modal-header {
@@ -972,59 +909,41 @@
       align-items: center;
     }
 
-    .modal-header h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
+    .modal-header h3 { font-size: 1.15rem; font-weight: 800; color: #f8fafc; }
 
     .icon-showcase {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg-elevated);
-      padding: 14px;
+      padding: 12px;
       border-radius: var(--radius-md);
     }
 
-    .icon-showcase img {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-    }
+    .icon-showcase img { width: 56px; height: 56px; border-radius: 12px; }
 
     .install-steps {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.98rem;
+      gap: 8px;
+      font-size: 0.94rem;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .step-box {
-      background: var(--bg-elevated);
-      padding: 14px;
-      border-radius: var(--radius-sm);
-    }
+    .step-box { background: var(--bg-elevated); padding: 12px; border-radius: var(--radius-sm); }
+    .step-box strong { color: #f8fafc; display: block; margin-bottom: 3px; }
 
-    .step-box strong {
-      color: var(--text-primary);
-      display: block;
-      margin-bottom: 4px;
-      font-size: 1.02rem;
-    }
-
-    /* Toast */
     .toast-container {
       position: fixed;
-      top: max(14px, env(safe-area-inset-top));
+      top: max(12px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 999;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: calc(100% - 28px);
+      gap: 6px;
+      width: calc(100% - 24px);
       max-width: 420px;
       pointer-events: none;
     }
@@ -1034,28 +953,21 @@
       color: #ffffff;
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-left: 5px solid var(--accent-blue);
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-      animation: slideDown 0.2s ease;
     }
 
     .toast.success { border-left-color: var(--accent-green); }
     .toast.warning { border-left-color: var(--accent-amber); }
     .toast.error { border-left-color: var(--accent-red); }
-
-    @keyframes slideDown {
-      from { transform: translateY(-12px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
   </style>
 </head>
 <body>
 
   <div class="app-container">
-    <!-- 單行精簡頂部標頭 -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon" id="brandIconContainer">🎙️</div>
@@ -1071,7 +983,6 @@
       </div>
     </header>
 
-    <!-- 錯誤 / 權限警告 -->
     <div id="alertBanner" class="alert-banner">
       <span id="alertMessage"></span>
     </div>
@@ -1085,7 +996,7 @@
 
       <div class="canvas-wrapper">
         <canvas id="waveformCanvas"></canvas>
-        <div id="canvasOverlayTip" class="canvas-overlay-tip">點右上「測試收音」或下方按鈕啟動</div>
+        <div id="canvasOverlayTip" class="canvas-overlay-tip">點「測試收音」或下方按鈕啟動</div>
       </div>
 
       <div class="vu-section">
@@ -1101,7 +1012,6 @@
         </div>
       </div>
 
-      <!-- 擴音增益滑桿 + 快捷倍率 -->
       <div class="gain-section">
         <div class="gain-header">
           <span class="gain-title">🔊 擴音增益音量</span>
@@ -1117,7 +1027,7 @@
       </div>
     </section>
 
-    <!-- 2. 錄音時間與檔案大小 -->
+    <!-- 2. 錄音狀態 -->
     <section class="card">
       <div class="card-header">
         <div class="card-title">⏺️ 錄音狀態</div>
@@ -1136,7 +1046,7 @@
       </div>
     </section>
 
-    <!-- 3. 設備與音質設定（可摺疊） -->
+    <!-- 3. 設備與音質設定 -->
     <details class="collapsible-card">
       <summary>
         <span>🎛️ 麥克風、靈敏度與音質設定</span>
@@ -1191,7 +1101,7 @@
       </div>
     </details>
 
-    <!-- 4. 已儲存錄音清單 -->
+    <!-- 4. 已存錄音 -->
     <section class="card">
       <div class="card-header">
         <div class="card-title">📂 已存錄音</div>
@@ -1204,7 +1114,7 @@
     </section>
   </div>
 
-  <!-- 底部固定主操作列 -->
+  <!-- 底部固定雙主鍵操作列 -->
   <div class="bottom-dock">
     <div class="bottom-dock-inner">
       <button id="btnMonitorToggle" class="btn btn-green">🎤 開啟擴音</button>
@@ -1229,15 +1139,15 @@
       <div class="icon-showcase">
         <img id="modalIconPreview" alt="天籟聲控台專屬圖示" />
         <div>
-          <strong style="display: block; font-size: 1.08rem;">天籟聲控台</strong>
-          <span style="font-size: 0.9rem; color: var(--text-secondary);">建立桌面圖示，像原生 App 一樣全螢幕開啟。</span>
+          <strong style="display: block; font-size: 1.05rem; color: #f8fafc;">天籟聲控台</strong>
+          <span style="font-size: 0.88rem; color: var(--text-secondary);">建立桌面圖示，像原生 App 一樣全螢幕開啟。</span>
         </div>
       </div>
 
       <div class="install-steps">
         <div class="step-box">
           <strong>🍎 iPhone / iPad (Safari)</strong>
-          1. 點擊底部中央「<strong>分享</strong>」圖示（方框向上箭頭）。<br />
+          1. 點擊底部中央「<strong>分享</strong>」圖示。<br />
           2. 往下滑選「<strong>加入主畫面</strong>」→ 點「<strong>新增</strong>」。
         </div>
         <div class="step-box">
@@ -1251,13 +1161,9 @@
     </div>
   </div>
 
-  <!-- 頂部通知氣泡 -->
   <div id="toastContainer" class="toast-container"></div>
 
   <script>
-    /**
-     * 1. Utils Module
-     */
     const Utils = {
       formatDuration(ms) {
         const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -1266,7 +1172,6 @@
         const secs = String(totalSec % 60).padStart(2, '0');
         return `${hrs}:${mins}:${secs}`;
       },
-
       formatShortTime(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
         const s = Math.floor(sec);
@@ -1274,34 +1179,28 @@
         const secs = String(s % 60).padStart(2, '0');
         return `${mins}:${secs}`;
       },
-
       formatBytes(bytes) {
         if (bytes < 1024) return `${bytes} B`;
         if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
         return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
       },
-
       formatDateTime(timestamp) {
         const d = new Date(timestamp);
         const pad = (n) => String(n).padStart(2, '0');
         return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
       },
-
       formatFullDateTime(timestamp) {
         const d = new Date(timestamp);
         const pad = (n) => String(n).padStart(2, '0');
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
       },
-
       sanitizeFilename(name) {
         return name.replace(/[\\/:*?"<>|]/g, '_').trim() || '天籟聲控台_錄音';
       },
-
       isIOS() {
         return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       },
-
       getSupportedAudioFormat() {
         const candidates = this.isIOS()
           ? [
@@ -1316,75 +1215,52 @@
               { mime: 'audio/mp4', ext: 'm4a', label: 'M4A' },
               { mime: 'audio/ogg;codecs=opus', ext: 'ogg', label: 'OGG' }
             ];
-
-        if (typeof MediaRecorder === 'undefined') {
-          return { mime: '', ext: 'wav', label: 'WAV' };
-        }
+        if (typeof MediaRecorder === 'undefined') return { mime: '', ext: 'wav', label: 'WAV' };
         for (const item of candidates) {
-          if (MediaRecorder.isTypeSupported(item.mime)) {
-            return item;
-          }
+          if (MediaRecorder.isTypeSupported(item.mime)) return item;
         }
         return { mime: '', ext: 'm4a', label: '預設' };
       }
     };
 
-    /**
-     * 2. StorageManager Module (IndexedDB 永久儲存)
-     */
     const StorageManager = {
       dbName: 'SoundIndexProDB',
       storeName: 'recordings',
       dbVersion: 1,
       db: null,
-
       async init() {
         return new Promise((resolve, reject) => {
-          if (!window.indexedDB) {
-            reject(new Error('此瀏覽器不支援 IndexedDB 本地資料庫'));
-            return;
-          }
-          const request = indexedDB.open(this.dbName, this.dbVersion);
-          request.onupgradeneeded = (e) => {
+          if (!window.indexedDB) { reject(new Error('不支援 IndexedDB')); return; }
+          const req = indexedDB.open(this.dbName, this.dbVersion);
+          req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(this.storeName)) {
               const store = db.createObjectStore(this.storeName, { keyPath: 'id' });
               store.createIndex('createdAt', 'createdAt', { unique: false });
             }
           };
-          request.onsuccess = (e) => {
-            this.db = e.target.result;
-            resolve(this.db);
-          };
-          request.onerror = (e) => reject(e.target.error);
+          req.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+          req.onerror = (e) => reject(e.target.error);
         });
       },
-
       async getAll() {
         if (!this.db) return [];
         return new Promise((resolve, reject) => {
           const tx = this.db.transaction(this.storeName, 'readonly');
-          const store = tx.objectStore(this.storeName);
-          const req = store.getAll();
-          req.onsuccess = () => {
-            const items = req.result.sort((a, b) => b.createdAt - a.createdAt);
-            resolve(items);
-          };
+          const req = tx.objectStore(this.storeName).getAll();
+          req.onsuccess = () => resolve(req.result.sort((a, b) => b.createdAt - a.createdAt));
           req.onerror = () => reject(req.error);
         });
       },
-
       async add(record) {
         if (!this.db) return;
         return new Promise((resolve, reject) => {
           const tx = this.db.transaction(this.storeName, 'readwrite');
-          const store = tx.objectStore(this.storeName);
-          store.put(record);
+          tx.objectStore(this.storeName).put(record);
           tx.oncomplete = () => resolve(record);
           tx.onerror = () => reject(tx.error);
         });
       },
-
       async updateTitle(id, newTitle) {
         if (!this.db) return;
         return new Promise((resolve, reject) => {
@@ -1392,36 +1268,23 @@
           const store = tx.objectStore(this.storeName);
           const req = store.get(id);
           req.onsuccess = () => {
-            const item = req.result;
-            if (item) {
-              item.title = newTitle;
-              store.put(item);
-            }
+            if (req.result) { req.result.title = newTitle; store.put(req.result); }
           };
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       },
-
       async delete(id) {
         if (!this.db) return;
         return new Promise((resolve, reject) => {
           const tx = this.db.transaction(this.storeName, 'readwrite');
-          const store = tx.objectStore(this.storeName);
-          store.delete(id);
+          tx.objectStore(this.storeName).delete(id);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
       }
     };
 
-    /**
-     * 3. AudioEngine Module
-     * 修正重點：
-     * - 加入 micPreampNode（固定倍數前級增益，預設 3.5x），解決手機原生麥克風訊號微弱導致聲波不動問題
-     * - 加入微弱防休眠保持迴路（keepAliveGain = 0.00001），防止手機瀏覽器把未擴音的 AnalyserNode 休眠
-     * - 維持關閉 autoGainControl / noiseSuppression，避免海潮聲抽吸
-     */
     const AudioEngine = {
       audioCtx: null,
       stream: null,
@@ -1442,32 +1305,20 @@
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           throw new Error('無法存取麥克風：請確認在 HTTPS 安全連線下開啟。');
         }
-
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!this.audioCtx) {
-          this.audioCtx = new AudioContextClass();
-        }
-        if (this.audioCtx.state === 'suspended') {
-          await this.audioCtx.resume();
-        }
-
-        if (!this.stream) {
-          await this.initStream();
-        }
+        if (!this.audioCtx) this.audioCtx = new AudioContextClass();
+        if (this.audioCtx.state === 'suspended') await this.audioCtx.resume();
+        if (!this.stream) await this.initStream();
       },
 
       async initStream() {
         this.releaseStreamOnly();
-
         const audioConstraints = {
           echoCancellation: this.antiFeedback,
           noiseSuppression: false,
           autoGainControl: false
         };
-
-        if (this.selectedMicId) {
-          audioConstraints.deviceId = { exact: this.selectedMicId };
-        }
+        if (this.selectedMicId) audioConstraints.deviceId = { exact: this.selectedMicId };
 
         try {
           this.stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints });
@@ -1482,24 +1333,18 @@
         }
 
         this.sourceNode = this.audioCtx.createMediaStreamSource(this.stream);
-
-        // 前級增益節點：解決手機收音電平過低（畫面沒動靜、錄音太小聲）
         this.micPreampNode = this.audioCtx.createGain();
         this.micPreampNode.gain.value = this.micSensitivity;
 
-        // 路徑 A：波形分析（接在 preamp 之後，手機聲波能清晰反應）
         this.analyserNode = this.audioCtx.createAnalyser();
         this.analyserNode.fftSize = 2048;
         this.analyserNode.smoothingTimeConstant = 0.72;
 
-        // 路徑 B：即時監聽擴音
         this.monitorGainNode = this.audioCtx.createGain();
         this.applyMonitorGain();
 
-        // 路徑 C：乾淨錄音訊號出口
         this.recordDestNode = this.audioCtx.createMediaStreamDestination();
 
-        // 路徑 D：極微弱防休眠通道（避免 iOS/Android 在擴音靜音時把整個音訊圖暫停）
         this.keepAliveNode = this.audioCtx.createGain();
         this.keepAliveNode.gain.value = 0.00001;
 
@@ -1512,9 +1357,7 @@
         this.analyserNode.connect(this.keepAliveNode);
         this.keepAliveNode.connect(this.audioCtx.destination);
 
-        if (this.selectedOutputId) {
-          await this.setOutputDevice(this.selectedOutputId);
-        }
+        if (this.selectedOutputId) await this.setOutputDevice(this.selectedOutputId);
       },
 
       setMicSensitivity(multiplier) {
@@ -1525,53 +1368,25 @@
       },
 
       getRecordingStream() {
-        if (this.recordDestNode && this.recordDestNode.stream) {
-          return this.recordDestNode.stream;
-        }
-        return this.stream;
+        return (this.recordDestNode && this.recordDestNode.stream) || this.stream;
       },
 
       releaseStreamOnly() {
-        const nodes = [
-          this.sourceNode,
-          this.micPreampNode,
-          this.analyserNode,
-          this.monitorGainNode,
-          this.recordDestNode,
-          this.keepAliveNode
-        ];
-        nodes.forEach((n) => {
-          if (n) {
-            try { n.disconnect(); } catch (_) {}
-          }
-        });
-        this.sourceNode = null;
-        this.micPreampNode = null;
-        this.analyserNode = null;
-        this.monitorGainNode = null;
-        this.recordDestNode = null;
-        this.keepAliveNode = null;
-
+        [this.sourceNode, this.micPreampNode, this.analyserNode, this.monitorGainNode, this.recordDestNode, this.keepAliveNode]
+          .forEach((n) => { if (n) { try { n.disconnect(); } catch (_) {} } });
+        this.sourceNode = this.micPreampNode = this.analyserNode = this.monitorGainNode = this.recordDestNode = this.keepAliveNode = null;
         if (this.stream) {
           this.stream.getTracks().forEach((t) => t.stop());
           this.stream = null;
         }
       },
 
-      setMonitoring(enabled) {
-        this.isMonitoring = enabled;
-        this.applyMonitorGain();
-      },
-
-      setGainPercent(percent) {
-        this.gainPercent = percent;
-        this.applyMonitorGain();
-      },
-
+      setMonitoring(enabled) { this.isMonitoring = enabled; this.applyMonitorGain(); },
+      setGainPercent(percent) { this.gainPercent = percent; this.applyMonitorGain(); },
       applyMonitorGain() {
         if (!this.monitorGainNode || !this.audioCtx) return;
-        const targetGain = this.isMonitoring ? (this.gainPercent / 100) : 0;
-        this.monitorGainNode.gain.setTargetAtTime(targetGain, this.audioCtx.currentTime, 0.015);
+        const target = this.isMonitoring ? (this.gainPercent / 100) : 0;
+        this.monitorGainNode.gain.setTargetAtTime(target, this.audioCtx.currentTime, 0.015);
       },
 
       supportsOutputSwitching() {
@@ -1581,42 +1396,23 @@
 
       async setOutputDevice(deviceId) {
         this.selectedOutputId = deviceId;
-        if (!this.audioCtx || typeof this.audioCtx.setSinkId !== 'function') {
-          return false;
-        }
-        try {
-          await this.audioCtx.setSinkId(deviceId || '');
-          return true;
-        } catch (err) {
-          console.warn('切換輸出裝置失敗:', err);
-          return false;
-        }
+        if (!this.audioCtx || typeof this.audioCtx.setSinkId !== 'function') return false;
+        try { await this.audioCtx.setSinkId(deviceId || ''); return true; } catch (_) { return false; }
       },
 
       async listDevices() {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
-          return { inputs: [], outputs: [] };
-        }
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const inputs = devices.filter((d) => d.kind === 'audioinput');
-        const outputs = devices.filter((d) => d.kind === 'audiooutput');
-        return { inputs, outputs };
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return { inputs: [], outputs: [] };
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        return {
+          inputs: devs.filter((d) => d.kind === 'audioinput'),
+          outputs: devs.filter((d) => d.kind === 'audiooutput')
+        };
       }
     };
 
-    /**
-     * 4. Visualizer Module
-     */
     const Visualizer = {
-      canvas: null,
-      ctx: null,
-      vuBarFill: null,
-      dbReadout: null,
-      overloadBadge: null,
-      animationId: null,
-      overloadHoldUntil: 0,
-      timeDomainFloat: null,
-      timeDomainByte: null,
+      canvas: null, ctx: null, vuBarFill: null, dbReadout: null, overloadBadge: null,
+      animationId: null, overloadHoldUntil: 0, timeDomainFloat: null, timeDomainByte: null,
 
       init(elements) {
         this.canvas = elements.canvas;
@@ -1624,11 +1420,9 @@
         this.vuBarFill = elements.vuBarFill;
         this.dbReadout = elements.dbReadout;
         this.overloadBadge = elements.overloadBadge;
-
         this.resizeCanvas();
         if (typeof ResizeObserver !== 'undefined') {
-          const ro = new ResizeObserver(() => this.resizeCanvas());
-          ro.observe(this.canvas);
+          new ResizeObserver(() => this.resizeCanvas()).observe(this.canvas);
         } else {
           window.addEventListener('resize', () => this.resizeCanvas());
         }
@@ -1637,15 +1431,9 @@
 
       resizeCanvas() {
         if (!this.canvas) return;
-        const width = this.canvas.offsetWidth;
-        const height = this.canvas.offsetHeight;
-        if (width > 0 && height > 0) {
-          this.canvas.width = width;
-          this.canvas.height = height;
-        }
-        if (!AudioEngine.analyserNode) {
-          this.drawIdleLine();
-        }
+        const w = this.canvas.offsetWidth, h = this.canvas.offsetHeight;
+        if (w > 0 && h > 0) { this.canvas.width = w; this.canvas.height = h; }
+        if (!AudioEngine.analyserNode) this.drawIdleLine();
       },
 
       drawIdleLine() {
@@ -1663,18 +1451,12 @@
 
       start() {
         if (this.animationId) return;
-        const render = () => {
-          this.animationId = requestAnimationFrame(render);
-          this.drawFrame();
-        };
+        const render = () => { this.animationId = requestAnimationFrame(render); this.drawFrame(); };
         render();
       },
 
       stop() {
-        if (this.animationId) {
-          cancelAnimationFrame(this.animationId);
-          this.animationId = null;
-        }
+        if (this.animationId) { cancelAnimationFrame(this.animationId); this.animationId = null; }
         this.drawIdleLine();
         this.vuBarFill.style.width = '0%';
         this.dbReadout.textContent = '-∞ dB';
@@ -1684,45 +1466,33 @@
       drawFrame() {
         const analyser = AudioEngine.analyserNode;
         if (!analyser || !this.ctx) return;
-
-        // 若手機在背景恢復後 AudioContext 處於 suspended，主動喚醒
         if (AudioEngine.audioCtx && AudioEngine.audioCtx.state === 'suspended') {
           AudioEngine.audioCtx.resume().catch(() => {});
         }
-
-        const bufferLength = analyser.frequencyBinCount;
+        const len = analyser.frequencyBinCount;
         const { width, height } = this.canvas;
-
-        let sumSquares = 0;
-        let peak = 0;
+        let sumSquares = 0, peak = 0;
 
         if (typeof analyser.getFloatTimeDomainData === 'function') {
-          if (!this.timeDomainFloat || this.timeDomainFloat.length !== bufferLength) {
-            this.timeDomainFloat = new Float32Array(bufferLength);
-          }
+          if (!this.timeDomainFloat || this.timeDomainFloat.length !== len) this.timeDomainFloat = new Float32Array(len);
           analyser.getFloatTimeDomainData(this.timeDomainFloat);
-          for (let i = 0; i < bufferLength; i++) {
-            const sample = this.timeDomainFloat[i];
-            const abs = Math.abs(sample);
+          for (let i = 0; i < len; i++) {
+            const s = this.timeDomainFloat[i], abs = Math.abs(s);
             if (abs > peak) peak = abs;
-            sumSquares += sample * sample;
+            sumSquares += s * s;
           }
         } else {
-          if (!this.timeDomainByte || this.timeDomainByte.length !== bufferLength) {
-            this.timeDomainByte = new Uint8Array(bufferLength);
-          }
+          if (!this.timeDomainByte || this.timeDomainByte.length !== len) this.timeDomainByte = new Uint8Array(len);
           analyser.getByteTimeDomainData(this.timeDomainByte);
-          for (let i = 0; i < bufferLength; i++) {
-            const sample = (this.timeDomainByte[i] - 128) / 128;
-            const abs = Math.abs(sample);
+          for (let i = 0; i < len; i++) {
+            const s = (this.timeDomainByte[i] - 128) / 128, abs = Math.abs(s);
             if (abs > peak) peak = abs;
-            sumSquares += sample * sample;
+            sumSquares += s * s;
           }
         }
 
         this.ctx.fillStyle = '#060911';
         this.ctx.fillRect(0, 0, width, height);
-
         this.ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)';
         this.ctx.lineWidth = 1;
         this.ctx.beginPath();
@@ -1730,113 +1500,61 @@
         this.ctx.lineTo(width, height / 2);
         this.ctx.stroke();
 
-        this.ctx.lineWidth = 2.8;
+        this.ctx.lineWidth = 2.6;
         this.ctx.strokeStyle = RecorderManager.state === 'recording' ? '#ef4444' : '#38bdf8';
         this.ctx.beginPath();
 
-        const sliceWidth = width / bufferLength;
+        const sliceWidth = width / len;
         let x = 0;
-        for (let i = 0; i < bufferLength; i++) {
-          const val = this.timeDomainFloat
-            ? this.timeDomainFloat[i]
-            : (this.timeDomainByte[i] - 128) / 128;
-          // 視覺放大 1.35 倍讓手機細微語音波形更清晰可見
-          const clampedVal = Math.max(-1, Math.min(1, val * 1.35));
-          const y = (height / 2) + clampedVal * (height * 0.46);
-          if (i === 0) {
-            this.ctx.moveTo(x, y);
-          } else {
-            this.ctx.lineTo(x, y);
-          }
+        for (let i = 0; i < len; i++) {
+          const val = this.timeDomainFloat ? this.timeDomainFloat[i] : (this.timeDomainByte[i] - 128) / 128;
+          const y = (height / 2) + Math.max(-1, Math.min(1, val * 1.35)) * (height * 0.45);
+          if (i === 0) this.ctx.moveTo(x, y); else this.ctx.lineTo(x, y);
           x += sliceWidth;
         }
         this.ctx.stroke();
 
-        const rms = Math.sqrt(sumSquares / bufferLength);
+        const rms = Math.sqrt(sumSquares / len);
         const db = rms > 0.00001 ? 20 * Math.log10(rms) : -60;
         const clampedDb = Math.max(-60, Math.min(0, db));
-        const percent = ((clampedDb + 60) / 60) * 100;
-
-        this.vuBarFill.style.width = `${percent.toFixed(1)}%`;
+        this.vuBarFill.style.width = `${(((clampedDb + 60) / 60) * 100).toFixed(1)}%`;
         this.dbReadout.textContent = db <= -59 ? '-∞ dB' : `${clampedDb.toFixed(1)} dB`;
 
         const now = performance.now();
-        if (peak >= 0.94) {
-          this.overloadHoldUntil = now + 900;
-        }
-        if (now < this.overloadHoldUntil) {
-          this.overloadBadge.classList.add('active');
-        } else {
-          this.overloadBadge.classList.remove('active');
-        }
+        if (peak >= 0.94) this.overloadHoldUntil = now + 900;
+        this.overloadBadge.classList.toggle('active', now < this.overloadHoldUntil);
       }
     };
 
-    /**
-     * 5. RecorderManager Module
-     */
     const RecorderManager = {
-      mediaRecorder: null,
-      chunks: [],
-      totalBytes: 0,
-      state: 'idle',
+      mediaRecorder: null, chunks: [], totalBytes: 0, state: 'idle',
       formatInfo: Utils.getSupportedAudioFormat(),
-      accumulatedMs: 0,
-      segmentStartTime: 0,
-      timerInterval: null,
-      onProgress: null,
-      onComplete: null,
+      accumulatedMs: 0, segmentStartTime: 0, timerInterval: null,
+      onProgress: null, onComplete: null,
 
       start(bitrate) {
         const targetStream = AudioEngine.getRecordingStream();
-        if (!targetStream) {
-          throw new Error('音訊串流尚未就緒');
-        }
-        if (typeof MediaRecorder === 'undefined') {
-          throw new Error('此瀏覽器不支援錄音功能');
-        }
-
-        this.chunks = [];
-        this.totalBytes = 0;
-        this.accumulatedMs = 0;
-
+        if (!targetStream) throw new Error('音訊串流尚未就緒');
+        if (typeof MediaRecorder === 'undefined') throw new Error('此瀏覽器不支援錄音功能');
+        this.chunks = []; this.totalBytes = 0; this.accumulatedMs = 0;
         const options = { audioBitsPerSecond: Number(bitrate) };
-        if (this.formatInfo.mime) {
-          options.mimeType = this.formatInfo.mime;
-        }
-
-        try {
-          this.mediaRecorder = new MediaRecorder(targetStream, options);
-        } catch (err) {
-          this.mediaRecorder = new MediaRecorder(targetStream);
-        }
+        if (this.formatInfo.mime) options.mimeType = this.formatInfo.mime;
+        try { this.mediaRecorder = new MediaRecorder(targetStream, options); }
+        catch (_) { this.mediaRecorder = new MediaRecorder(targetStream); }
 
         this.mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) {
-            this.chunks.push(e.data);
-            this.totalBytes += e.data.size;
-            this.emitProgress();
-          }
+          if (e.data && e.data.size > 0) { this.chunks.push(e.data); this.totalBytes += e.data.size; this.emitProgress(); }
         };
-
         this.mediaRecorder.onstop = () => {
           this.stopTimer();
           const finalDurationMs = this.getCurrentDurationMs();
           const mimeType = this.mediaRecorder.mimeType || this.formatInfo.mime || 'audio/mp4';
           const blob = new Blob(this.chunks, { type: mimeType });
-
           this.state = 'idle';
           if (this.onComplete) {
-            this.onComplete({
-              blob,
-              mimeType,
-              ext: this.resolveExtension(mimeType),
-              durationMs: finalDurationMs,
-              sizeBytes: blob.size
-            });
+            this.onComplete({ blob, mimeType, ext: this.resolveExtension(mimeType), durationMs: finalDurationMs, sizeBytes: blob.size });
           }
         };
-
         this.mediaRecorder.start(1000);
         this.state = 'recording';
         this.segmentStartTime = Date.now();
@@ -1866,41 +1584,18 @@
 
       stop() {
         if (this.mediaRecorder && (this.state === 'recording' || this.state === 'paused')) {
-          if (this.state === 'recording') {
-            this.accumulatedMs += Date.now() - this.segmentStartTime;
-          }
+          if (this.state === 'recording') this.accumulatedMs += Date.now() - this.segmentStartTime;
           this.mediaRecorder.stop();
         }
       },
 
       getCurrentDurationMs() {
-        if (this.state === 'recording') {
-          return this.accumulatedMs + (Date.now() - this.segmentStartTime);
-        }
-        return this.accumulatedMs;
+        return this.state === 'recording' ? this.accumulatedMs + (Date.now() - this.segmentStartTime) : this.accumulatedMs;
       },
 
-      startTimer() {
-        this.stopTimer();
-        this.timerInterval = setInterval(() => this.emitProgress(), 250);
-      },
-
-      stopTimer() {
-        if (this.timerInterval) {
-          clearInterval(this.timerInterval);
-          this.timerInterval = null;
-        }
-      },
-
-      emitProgress() {
-        if (this.onProgress) {
-          this.onProgress({
-            durationMs: this.getCurrentDurationMs(),
-            totalBytes: this.totalBytes
-          });
-        }
-      },
-
+      startTimer() { this.stopTimer(); this.timerInterval = setInterval(() => this.emitProgress(), 250); },
+      stopTimer() { if (this.timerInterval) { clearInterval(this.timerInterval); this.timerInterval = null; } },
+      emitProgress() { if (this.onProgress) this.onProgress({ durationMs: this.getCurrentDurationMs(), totalBytes: this.totalBytes }); },
       resolveExtension(mime) {
         if (mime.includes('mp4') || mime.includes('aac')) return 'm4a';
         if (mime.includes('ogg')) return 'ogg';
@@ -1909,15 +1604,8 @@
       }
     };
 
-    /**
-     * 6. UIManager Module
-     */
     const UIManager = {
-      recordings: [],
-      objectUrlMap: new Map(),
-      activeAudio: null,
-      activePlayBtn: null,
-      el: {},
+      recordings: [], objectUrlMap: new Map(), activeAudio: null, activePlayBtn: null, el: {},
 
       init() {
         this.el = {
@@ -1959,16 +1647,15 @@
         };
 
         if (window.__APP_ICON_PREVIEW__) {
-          const brandImg = document.createElement('img');
-          brandImg.src = window.__APP_ICON_PREVIEW__;
-          brandImg.alt = '天籟聲控台';
+          const img = document.createElement('img');
+          img.src = window.__APP_ICON_PREVIEW__;
+          img.alt = '天籟聲控台';
           this.el.brandIconContainer.innerHTML = '';
-          this.el.brandIconContainer.appendChild(brandImg);
+          this.el.brandIconContainer.appendChild(img);
           this.el.modalIconPreview.src = window.__APP_ICON_PREVIEW__;
         }
 
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        if (isStandalone) {
+        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
           this.el.btnInstallGuide.style.display = 'none';
         }
 
@@ -1980,7 +1667,6 @@
         });
 
         this.el.recFormat.textContent = RecorderManager.formatInfo.label;
-
         if (!AudioEngine.supportsOutputSwitching()) {
           this.el.outputSelect.disabled = true;
           this.el.outputHelper.textContent = '手機瀏覽器由系統統一控制藍牙／喇叭輸出。';
@@ -2004,20 +1690,14 @@
         this.el.alertBanner.className = `alert-banner show ${type === 'warning' ? 'warning' : ''}`;
       },
 
-      hideAlert() {
-        this.el.alertBanner.classList.remove('show');
-      },
+      hideAlert() { this.el.alertBanner.classList.remove('show'); },
 
       showToast(msg, type = 'info') {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.textContent = msg;
-        this.el.toastContainer.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 2800);
+        const t = document.createElement('div');
+        t.className = `toast ${type}`;
+        t.textContent = msg;
+        this.el.toastContainer.appendChild(t);
+        setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 250); }, 2500);
       },
 
       suspendMicForPlayback() {
@@ -2038,16 +1718,8 @@
       },
 
       stopActivePlayback() {
-        if (this.activeAudio) {
-          this.activeAudio.pause();
-          this.activeAudio.currentTime = 0;
-          this.activeAudio = null;
-        }
-        if (this.activePlayBtn) {
-          this.activePlayBtn.classList.remove('playing');
-          this.activePlayBtn.textContent = '▶ 播放';
-          this.activePlayBtn = null;
-        }
+        if (this.activeAudio) { this.activeAudio.pause(); this.activeAudio.currentTime = 0; this.activeAudio = null; }
+        if (this.activePlayBtn) { this.activePlayBtn.classList.remove('playing'); this.activePlayBtn.textContent = '▶ 播放'; this.activePlayBtn = null; }
       },
 
       async ensureAudioReadyAndRefreshDevices() {
@@ -2069,78 +1741,52 @@
       },
 
       handleAudioError(err) {
-        console.error(err);
         let msg = err.message || '無法啟動麥克風';
-        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-          msg = '麥克風權限被拒絕，請在瀏覽器設定中允許麥克風存取。';
-        } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-          msg = '找不到可用的麥克風裝置。';
-        }
+        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') msg = '麥克風權限被拒絕，請在瀏覽器設定中允許麥克風存取。';
+        else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') msg = '找不到可用的麥克風裝置。';
         this.showAlert(msg, 'error');
         this.showToast(msg, 'error');
       },
 
       async refreshDeviceLists() {
         const { inputs, outputs } = await AudioEngine.listDevices();
-
         const prevMic = AudioEngine.selectedMicId || this.el.micSelect.value;
         this.el.micSelect.innerHTML = '';
         if (inputs.length === 0) {
           this.el.micSelect.add(new Option('找不到麥克風', ''));
         } else {
-          inputs.forEach((dev, idx) => {
-            const label = dev.label || `麥克風 ${idx + 1}`;
-            this.el.micSelect.add(new Option(label, dev.deviceId));
-          });
-          if (prevMic && inputs.some((d) => d.deviceId === prevMic)) {
-            this.el.micSelect.value = prevMic;
-          }
+          inputs.forEach((d, idx) => this.el.micSelect.add(new Option(d.label || `麥克風 ${idx + 1}`, d.deviceId)));
+          if (prevMic && inputs.some((d) => d.deviceId === prevMic)) this.el.micSelect.value = prevMic;
         }
-
         if (AudioEngine.supportsOutputSwitching()) {
           const prevOut = AudioEngine.selectedOutputId || this.el.outputSelect.value;
           this.el.outputSelect.innerHTML = '';
           this.el.outputSelect.add(new Option('系統預設輸出裝置', ''));
-          outputs.forEach((dev, idx) => {
-            if (dev.deviceId === 'default') return;
-            const label = dev.label || `輸出裝置 ${idx + 1}`;
-            this.el.outputSelect.add(new Option(label, dev.deviceId));
+          outputs.forEach((d, idx) => {
+            if (d.deviceId !== 'default') this.el.outputSelect.add(new Option(d.label || `輸出裝置 ${idx + 1}`, d.deviceId));
           });
-          if (prevOut) {
-            this.el.outputSelect.value = prevOut;
-          }
+          if (prevOut) this.el.outputSelect.value = prevOut;
         }
       },
 
       updateStatusUI() {
-        const dot = this.el.engineDot;
-        const txt = this.el.engineStatusText;
+        const dot = this.el.engineDot, txt = this.el.engineStatusText;
         dot.className = 'engine-dot';
-
         const recState = RecorderManager.state;
-
-        if (recState === 'recording') {
-          dot.classList.add('recording');
-          txt.textContent = AudioEngine.isMonitoring ? '錄音+擴音' : '錄音中';
-        } else if (recState === 'paused') {
-          dot.classList.add('paused');
-          txt.textContent = '已暫停';
-        } else if (AudioEngine.stream) {
-          dot.classList.add('active');
-          txt.textContent = AudioEngine.isMonitoring ? '擴音中' : '收音就緒';
-        } else {
-          txt.textContent = '待機中';
-        }
+        if (recState === 'recording') { dot.classList.add('recording'); txt.textContent = AudioEngine.isMonitoring ? '錄音+擴音' : '錄音中'; }
+        else if (recState === 'paused') { dot.classList.add('paused'); txt.textContent = '已暫停'; }
+        else if (AudioEngine.stream) { dot.classList.add('active'); txt.textContent = AudioEngine.isMonitoring ? '擴音中' : '收音就緒'; }
+        else { txt.textContent = '待機中'; }
 
         this.el.btnRecordStart.classList.toggle('hidden-btn', recState !== 'idle');
         this.el.btnRecordPause.classList.toggle('hidden-btn', recState !== 'recording');
         this.el.btnRecordResume.classList.toggle('hidden-btn', recState !== 'paused');
         this.el.btnRecordStop.classList.toggle('hidden-btn', recState === 'idle');
 
-        const lockAudioSettings = recState !== 'idle';
-        this.el.micSelect.disabled = lockAudioSettings;
-        this.el.antiFeedbackToggle.disabled = lockAudioSettings;
-        this.el.qualitySelect.disabled = lockAudioSettings;
+        const lock = recState !== 'idle';
+        this.el.micSelect.disabled = lock;
+        this.el.antiFeedbackToggle.disabled = lock;
+        this.el.qualitySelect.disabled = lock;
       },
 
       setGain(val) {
@@ -2151,37 +1797,25 @@
       },
 
       bindEvents() {
-        const closeInstallModal = () => this.el.installModal.classList.remove('open');
-        this.el.btnInstallGuide.addEventListener('click', () => {
-          this.el.installModal.classList.add('open');
-        });
-        this.el.btnCloseInstallModal.addEventListener('click', closeInstallModal);
-        this.el.btnConfirmCloseModal.addEventListener('click', closeInstallModal);
-        this.el.installModal.addEventListener('click', (e) => {
-          if (e.target === this.el.installModal) closeInstallModal();
-        });
+        const closeModal = () => this.el.installModal.classList.remove('open');
+        this.el.btnInstallGuide.addEventListener('click', () => this.el.installModal.classList.add('open'));
+        this.el.btnCloseInstallModal.addEventListener('click', closeModal);
+        this.el.btnConfirmCloseModal.addEventListener('click', closeModal);
+        this.el.installModal.addEventListener('click', (e) => { if (e.target === this.el.installModal) closeModal(); });
 
         this.el.btnPreviewMic.addEventListener('click', async () => {
-          const ok = await this.ensureAudioReadyAndRefreshDevices();
-          if (ok) {
-            this.showToast('麥克風已啟動，請對手機說話測試波形', 'success');
-          }
+          if (await this.ensureAudioReadyAndRefreshDevices()) this.showToast('麥克風已啟動，請說話測試波形', 'success');
         });
 
-        // 麥克風收音靈敏度調整
         this.el.micSensitivitySelect.addEventListener('change', (e) => {
           AudioEngine.setMicSensitivity(e.target.value);
           this.showToast(`麥克風靈敏度已設為 ${e.target.value}x`, 'info');
         });
 
-        // 擴音開關
         this.el.btnMonitorToggle.addEventListener('click', async () => {
-          const ok = await this.ensureAudioReadyAndRefreshDevices();
-          if (!ok) return;
-
+          if (!(await this.ensureAudioReadyAndRefreshDevices())) return;
           const nextState = !AudioEngine.isMonitoring;
           AudioEngine.setMonitoring(nextState);
-
           if (nextState) {
             this.el.btnMonitorToggle.className = 'btn btn-amber';
             this.el.btnMonitorToggle.textContent = '🔇 關閉擴音';
@@ -2194,84 +1828,38 @@
           this.updateStatusUI();
         });
 
-        // 增益滑桿與快捷倍率按鈕
-        this.el.gainSlider.addEventListener('input', (e) => {
-          this.setGain(e.target.value);
-        });
+        this.el.gainSlider.addEventListener('input', (e) => this.setGain(e.target.value));
+        document.querySelectorAll('.preset-chip').forEach((chip) => chip.addEventListener('click', () => this.setGain(chip.dataset.gain)));
 
-        document.querySelectorAll('.preset-chip').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            this.setGain(chip.dataset.gain);
-          });
-        });
-
-        // 切換麥克風
         this.el.micSelect.addEventListener('change', async (e) => {
           AudioEngine.selectedMicId = e.target.value;
           if (AudioEngine.stream) {
-            try {
-              await AudioEngine.initStream();
-              this.showToast('已切換麥克風', 'success');
-            } catch (err) {
-              this.handleAudioError(err);
-            }
+            try { await AudioEngine.initStream(); this.showToast('已切換麥克風', 'success'); }
+            catch (err) { this.handleAudioError(err); }
           }
         });
 
-        // 切換輸出裝置
         this.el.outputSelect.addEventListener('change', async (e) => {
-          const success = await AudioEngine.setOutputDevice(e.target.value);
-          if (success) {
-            this.showToast('已切換輸出裝置', 'success');
-          }
+          if (await AudioEngine.setOutputDevice(e.target.value)) this.showToast('已切換輸出裝置', 'success');
         });
 
-        // 防回授開關
         this.el.antiFeedbackToggle.addEventListener('change', async (e) => {
           AudioEngine.antiFeedback = e.target.checked;
-          if (e.target.checked) {
-            this.showToast('已開啟擴音防回授保護', 'success');
-          } else {
-            this.showToast('已關閉防回授（錄音音質更穩定）', 'info');
-          }
+          this.showToast(e.target.checked ? '已開啟擴音防回授保護' : '已關閉防回授', e.target.checked ? 'success' : 'info');
           if (AudioEngine.stream) {
-            try {
-              await AudioEngine.initStream();
-            } catch (err) {
-              this.handleAudioError(err);
-            }
+            try { await AudioEngine.initStream(); } catch (err) { this.handleAudioError(err); }
           }
         });
 
-        // 錄音控制
         this.el.btnRecordStart.addEventListener('click', async () => {
-          const ok = await this.ensureAudioReadyAndRefreshDevices();
-          if (!ok) return;
-
-          try {
-            RecorderManager.start(this.el.qualitySelect.value);
-            this.updateStatusUI();
-            this.showToast('開始錄音', 'success');
-          } catch (err) {
-            this.showToast('啟動錄音失敗：' + err.message, 'error');
-          }
+          if (!(await this.ensureAudioReadyAndRefreshDevices())) return;
+          try { RecorderManager.start(this.el.qualitySelect.value); this.updateStatusUI(); this.showToast('開始錄音', 'success'); }
+          catch (err) { this.showToast('啟動錄音失敗：' + err.message, 'error'); }
         });
 
-        this.el.btnRecordPause.addEventListener('click', () => {
-          RecorderManager.pause();
-          this.updateStatusUI();
-          this.showToast('錄音已暫停', 'warning');
-        });
-
-        this.el.btnRecordResume.addEventListener('click', () => {
-          RecorderManager.resume();
-          this.updateStatusUI();
-          this.showToast('繼續錄音', 'success');
-        });
-
-        this.el.btnRecordStop.addEventListener('click', () => {
-          RecorderManager.stop();
-        });
+        this.el.btnRecordPause.addEventListener('click', () => { RecorderManager.pause(); this.updateStatusUI(); this.showToast('錄音已暫停', 'warning'); });
+        this.el.btnRecordResume.addEventListener('click', () => { RecorderManager.resume(); this.updateStatusUI(); this.showToast('繼續錄音', 'success'); });
+        this.el.btnRecordStop.addEventListener('click', () => RecorderManager.stop());
 
         RecorderManager.onProgress = ({ durationMs, totalBytes }) => {
           this.el.recDuration.textContent = Utils.formatDuration(durationMs);
@@ -2283,84 +1871,49 @@
           this.updateStatusUI();
           this.el.recDuration.textContent = '00:00:00';
           this.el.recSize.textContent = '0.00 MB';
-
-          if (result.sizeBytes === 0) {
-            this.showToast('錄音時間過短，未產生檔案', 'warning');
-            return;
-          }
-
+          if (result.sizeBytes === 0) { this.showToast('錄音時間過短，未產生檔案', 'warning'); return; }
           const now = Date.now();
           const record = {
-            id: now,
-            title: `天籟錄音 ${Utils.formatFullDateTime(now)}`,
-            blob: result.blob,
-            mimeType: result.mimeType,
-            ext: result.ext,
-            durationStr: Utils.formatDuration(result.durationMs),
-            sizeBytes: result.sizeBytes,
-            createdAt: now
+            id: now, title: `天籟錄音 ${Utils.formatFullDateTime(now)}`, blob: result.blob,
+            mimeType: result.mimeType, ext: result.ext, durationStr: Utils.formatDuration(result.durationMs),
+            sizeBytes: result.sizeBytes, createdAt: now
           };
-
-          try {
-            await StorageManager.add(record);
-            this.recordings.unshift(record);
-            this.renderRecordingList();
-            this.showToast('錄音完成！可直接點下方播放', 'success');
-          } catch (err) {
-            console.error(err);
-            this.recordings.unshift(record);
-            this.renderRecordingList();
-            this.showToast('錄音完成（永久寫入失敗）', 'warning');
-          }
+          try { await StorageManager.add(record); } catch (_) {}
+          this.recordings.unshift(record);
+          this.renderRecordingList();
+          this.showToast('錄音完成！', 'success');
         };
 
-        // 錄音清單事件
         this.el.recordingList.addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-action]');
           if (!btn) return;
-
           const card = btn.closest('.record-item');
           const id = Number(card.dataset.id);
           const action = btn.dataset.action;
-
-          if (action === 'toggle-play') {
-            this.togglePlayRecording(card, btn, id);
-          } else if (action === 'download') {
-            this.downloadRecording(id);
-          } else if (action === 'delete') {
-            this.deleteRecording(id);
-          } else if (action === 'rename') {
-            this.enterRenameMode(card, id);
-          } else if (action === 'save-rename') {
-            this.commitRename(card, id);
-          } else if (action === 'cancel-rename') {
-            this.cancelRename(card);
-          }
+          if (action === 'toggle-play') this.togglePlayRecording(card, btn, id);
+          else if (action === 'download') this.downloadRecording(id);
+          else if (action === 'delete') this.deleteRecording(id);
+          else if (action === 'rename') this.enterRenameMode(card, id);
+          else if (action === 'save-rename') this.commitRename(card, id);
+          else if (action === 'cancel-rename') this.cancelRename(card);
         });
 
         this.el.recordingList.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && e.target.classList.contains('rename-input')) {
-            const card = e.target.closest('.record-item');
-            const id = Number(card.dataset.id);
-            this.commitRename(card, id);
-          } else if (e.key === 'Escape' && e.target.classList.contains('rename-input')) {
-            const card = e.target.closest('.record-item');
-            this.cancelRename(card);
-          }
+          if (!e.target.classList.contains('rename-input')) return;
+          const card = e.target.closest('.record-item');
+          const id = Number(card.dataset.id);
+          if (e.key === 'Enter') this.commitRename(card, id);
+          else if (e.key === 'Escape') this.cancelRename(card);
         });
 
         if (navigator.mediaDevices && 'ondevicechange' in navigator.mediaDevices) {
-          navigator.mediaDevices.ondevicechange = () => {
-            this.refreshDeviceLists();
-          };
+          navigator.mediaDevices.ondevicechange = () => this.refreshDeviceLists();
         }
       },
 
       getObjectUrl(record) {
         if (!this.objectUrlMap.has(record.id)) {
-          const typedBlob = record.blob.type
-            ? record.blob
-            : new Blob([record.blob], { type: record.mimeType || 'audio/mp4' });
+          const typedBlob = record.blob.type ? record.blob : new Blob([record.blob], { type: record.mimeType || 'audio/mp4' });
           this.objectUrlMap.set(record.id, URL.createObjectURL(typedBlob));
         }
         return this.objectUrlMap.get(record.id);
@@ -2369,34 +1922,20 @@
       async togglePlayRecording(card, btn, id) {
         const rec = this.recordings.find((r) => r.id === id);
         if (!rec) return;
-
         const audio = card.querySelector('audio');
         if (!audio) return;
-
         if (this.activeAudio === audio && !audio.paused) {
-          audio.pause();
-          btn.classList.remove('playing');
-          btn.textContent = '▶ 播放';
-          return;
+          audio.pause(); btn.classList.remove('playing'); btn.textContent = '▶ 播放'; return;
         }
-
         this.stopActivePlayback();
         this.suspendMicForPlayback();
-
-        if (!audio.src) {
-          audio.src = this.getObjectUrl(rec);
-          audio.load();
-        }
-
+        if (!audio.src) { audio.src = this.getObjectUrl(rec); audio.load(); }
         try {
           audio.volume = 1.0;
           await audio.play();
-          this.activeAudio = audio;
-          this.activePlayBtn = btn;
-          btn.classList.add('playing');
-          btn.textContent = '⏸ 暫停';
-        } catch (err) {
-          console.error('手機播放失敗:', err);
+          this.activeAudio = audio; this.activePlayBtn = btn;
+          btn.classList.add('playing'); btn.textContent = '⏸ 暫停';
+        } catch (_) {
           this.showToast('播放失敗：請確認手機未靜音，或點「下載」開啟', 'error');
         }
       },
@@ -2405,7 +1944,6 @@
         const container = this.el.recordingList;
         this.el.recordingCountBadge.textContent = `${this.recordings.length} 筆`;
         container.innerHTML = '';
-
         if (this.recordings.length === 0) {
           const empty = document.createElement('div');
           empty.className = 'empty-state';
@@ -2413,9 +1951,7 @@
           container.appendChild(empty);
           return;
         }
-
-        const fragment = document.createDocumentFragment();
-
+        const frag = document.createDocumentFragment();
         this.recordings.forEach((rec) => {
           const item = document.createElement('div');
           item.className = 'record-item';
@@ -2423,109 +1959,53 @@
 
           const header = document.createElement('div');
           header.className = 'record-header';
-
           const titleEl = document.createElement('div');
           titleEl.className = 'record-title';
           titleEl.textContent = rec.title;
-
           const metaEl = document.createElement('div');
           metaEl.className = 'record-meta';
-          metaEl.innerHTML = `
-            <span>⏱ ${rec.durationStr}</span>
-            <span>💾 ${Utils.formatBytes(rec.sizeBytes)}</span>
-            <span>📅 ${Utils.formatDateTime(rec.createdAt)}</span>
-          `;
-
-          header.appendChild(titleEl);
-          header.appendChild(metaEl);
+          metaEl.innerHTML = `<span>⏱ ${rec.durationStr}</span><span>💾 ${Utils.formatBytes(rec.sizeBytes)}</span><span>📅 ${Utils.formatDateTime(rec.createdAt)}</span>`;
+          header.appendChild(titleEl); header.appendChild(metaEl);
 
           const playerWrap = document.createElement('div');
           playerWrap.className = 'custom-player';
-
           const playBtn = document.createElement('button');
-          playBtn.type = 'button';
-          playBtn.className = 'player-play-btn';
-          playBtn.dataset.action = 'toggle-play';
-          playBtn.textContent = '▶ 播放';
+          playBtn.type = 'button'; playBtn.className = 'player-play-btn'; playBtn.dataset.action = 'toggle-play'; playBtn.textContent = '▶ 播放';
 
           const progressWrap = document.createElement('div');
           progressWrap.className = 'player-progress-wrap';
-
           const seekSlider = document.createElement('input');
-          seekSlider.type = 'range';
-          seekSlider.className = 'player-seek';
-          seekSlider.min = 0;
-          seekSlider.max = 100;
-          seekSlider.value = 0;
-          seekSlider.step = 0.1;
-          seekSlider.setAttribute('aria-label', '播放進度');
-
+          seekSlider.type = 'range'; seekSlider.className = 'player-seek'; seekSlider.min = 0; seekSlider.max = 100; seekSlider.value = 0; seekSlider.step = 0.1;
           const timeRow = document.createElement('div');
           timeRow.className = 'player-time-row';
-          const curTimeSpan = document.createElement('span');
-          curTimeSpan.textContent = '00:00';
-          const totTimeSpan = document.createElement('span');
-          totTimeSpan.textContent = rec.durationStr.replace(/^00:/, '');
-
-          timeRow.appendChild(curTimeSpan);
-          timeRow.appendChild(totTimeSpan);
-          progressWrap.appendChild(seekSlider);
-          progressWrap.appendChild(timeRow);
+          const curTimeSpan = document.createElement('span'); curTimeSpan.textContent = '00:00';
+          const totTimeSpan = document.createElement('span'); totTimeSpan.textContent = rec.durationStr.replace(/^00:/, '');
+          timeRow.appendChild(curTimeSpan); timeRow.appendChild(totTimeSpan);
+          progressWrap.appendChild(seekSlider); progressWrap.appendChild(timeRow);
 
           const audio = document.createElement('audio');
-          audio.preload = 'metadata';
-          audio.setAttribute('playsinline', '');
-          audio.src = this.getObjectUrl(rec);
-
-          audio.addEventListener('loadedmetadata', () => {
-            if (isFinite(audio.duration) && audio.duration > 0) {
-              totTimeSpan.textContent = Utils.formatShortTime(audio.duration);
-            }
-          });
-
+          audio.preload = 'metadata'; audio.setAttribute('playsinline', ''); audio.src = this.getObjectUrl(rec);
+          audio.addEventListener('loadedmetadata', () => { if (isFinite(audio.duration) && audio.duration > 0) totTimeSpan.textContent = Utils.formatShortTime(audio.duration); });
           audio.addEventListener('timeupdate', () => {
             curTimeSpan.textContent = Utils.formatShortTime(audio.currentTime);
-            if (isFinite(audio.duration) && audio.duration > 0) {
-              seekSlider.value = (audio.currentTime / audio.duration) * 100;
-            }
+            if (isFinite(audio.duration) && audio.duration > 0) seekSlider.value = (audio.currentTime / audio.duration) * 100;
           });
-
           audio.addEventListener('ended', () => {
-            playBtn.classList.remove('playing');
-            playBtn.textContent = '▶ 播放';
-            seekSlider.value = 0;
-            curTimeSpan.textContent = '00:00';
-            if (this.activeAudio === audio) {
-              this.activeAudio = null;
-              this.activePlayBtn = null;
-            }
+            playBtn.classList.remove('playing'); playBtn.textContent = '▶ 播放'; seekSlider.value = 0; curTimeSpan.textContent = '00:00';
+            if (this.activeAudio === audio) { this.activeAudio = null; this.activePlayBtn = null; }
           });
+          seekSlider.addEventListener('input', () => { if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seekSlider.value) / 100) * audio.duration; });
 
-          seekSlider.addEventListener('input', () => {
-            if (isFinite(audio.duration) && audio.duration > 0) {
-              audio.currentTime = (Number(seekSlider.value) / 100) * audio.duration;
-            }
-          });
-
-          playerWrap.appendChild(playBtn);
-          playerWrap.appendChild(progressWrap);
-          playerWrap.appendChild(audio);
+          playerWrap.appendChild(playBtn); playerWrap.appendChild(progressWrap); playerWrap.appendChild(audio);
 
           const actions = document.createElement('div');
           actions.className = 'record-actions';
-          actions.innerHTML = `
-            <button class="btn btn-ghost" data-action="rename">✏ 改名</button>
-            <button class="btn btn-primary" data-action="download">📥 下載</button>
-            <button class="btn btn-red" data-action="delete">🗑 刪除</button>
-          `;
+          actions.innerHTML = `<button class="btn btn-ghost" data-action="rename">✏ 改名</button><button class="btn btn-primary" data-action="download">📥 下載</button><button class="btn btn-red" data-action="delete">🗑 刪除</button>`;
 
-          item.appendChild(header);
-          item.appendChild(playerWrap);
-          item.appendChild(actions);
-          fragment.appendChild(item);
+          item.appendChild(header); item.appendChild(playerWrap); item.appendChild(actions);
+          frag.appendChild(item);
         });
-
-        container.appendChild(fragment);
+        container.appendChild(frag);
       },
 
       enterRenameMode(card, id) {
@@ -2533,62 +2013,29 @@
         if (!rec) return;
         const header = card.querySelector('.record-header');
         if (header.querySelector('.rename-row')) return;
-
         const titleEl = header.querySelector('.record-title');
         titleEl.style.display = 'none';
-
-        const row = document.createElement('div');
-        row.className = 'rename-row';
-
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.className = 'rename-input';
-        input.value = rec.title;
-        input.maxLength = 80;
-
-        const saveBtn = document.createElement('button');
-        saveBtn.className = 'btn btn-green btn-sm';
-        saveBtn.dataset.action = 'save-rename';
-        saveBtn.textContent = '儲存';
-
-        const cancelBtn = document.createElement('button');
-        cancelBtn.className = 'btn btn-ghost btn-sm';
-        cancelBtn.dataset.action = 'cancel-rename';
-        cancelBtn.textContent = '取消';
-
-        row.appendChild(input);
-        row.appendChild(saveBtn);
-        row.appendChild(cancelBtn);
-
+        const row = document.createElement('div'); row.className = 'rename-row';
+        const input = document.createElement('input'); input.type = 'text'; input.className = 'rename-input'; input.value = rec.title; input.maxLength = 80;
+        const saveBtn = document.createElement('button'); saveBtn.className = 'btn btn-green btn-sm'; saveBtn.dataset.action = 'save-rename'; saveBtn.textContent = '儲存';
+        const cancelBtn = document.createElement('button'); cancelBtn.className = 'btn btn-ghost btn-sm'; cancelBtn.dataset.action = 'cancel-rename'; cancelBtn.textContent = '取消';
+        row.appendChild(input); row.appendChild(saveBtn); row.appendChild(cancelBtn);
         header.insertBefore(row, titleEl);
-        input.focus();
-        input.select();
+        input.focus(); input.select();
       },
 
       async commitRename(card, id) {
         const rec = this.recordings.find((r) => r.id === id);
         const input = card.querySelector('.rename-input');
         if (!rec || !input) return;
-
         const newTitle = input.value.trim();
-        if (!newTitle) {
-          this.showToast('檔案名稱不可空白', 'warning');
-          input.focus();
-          return;
-        }
-
+        if (!newTitle) { this.showToast('檔案名稱不可空白', 'warning'); input.focus(); return; }
         rec.title = newTitle;
-        try {
-          await StorageManager.updateTitle(id, newTitle);
-          this.showToast('已更新名稱', 'success');
-        } catch (err) {
-          console.error(err);
-          this.showToast('名稱已更新（永久寫入失敗）', 'warning');
-        }
-
+        try { await StorageManager.updateTitle(id, newTitle); } catch (_) {}
         const titleEl = card.querySelector('.record-title');
         titleEl.textContent = newTitle;
         this.cancelRename(card);
+        this.showToast('已更新名稱', 'success');
       },
 
       cancelRename(card) {
@@ -2601,61 +2048,33 @@
       downloadRecording(id) {
         const rec = this.recordings.find((r) => r.id === id);
         if (!rec) return;
-
-        const url = this.getObjectUrl(rec);
         const a = document.createElement('a');
-        a.href = url;
+        a.href = this.getObjectUrl(rec);
         a.download = `${Utils.sanitizeFilename(rec.title)}.${rec.ext || 'm4a'}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        document.body.appendChild(a); a.click(); a.remove();
         this.showToast(`開始下載「${rec.title}」`, 'success');
       },
 
       async deleteRecording(id) {
         const rec = this.recordings.find((r) => r.id === id);
-        if (!rec) return;
-
-        if (!confirm(`確定要刪除「${rec.title}」嗎？`)) {
-          return;
-        }
-
+        if (!rec || !confirm(`確定要刪除「${rec.title}」嗎？`)) return;
         this.stopActivePlayback();
-
-        if (this.objectUrlMap.has(id)) {
-          URL.revokeObjectURL(this.objectUrlMap.get(id));
-          this.objectUrlMap.delete(id);
-        }
-
+        if (this.objectUrlMap.has(id)) { URL.revokeObjectURL(this.objectUrlMap.get(id)); this.objectUrlMap.delete(id); }
         this.recordings = this.recordings.filter((r) => r.id !== id);
-        try {
-          await StorageManager.delete(id);
-        } catch (err) {
-          console.error('從 IndexedDB 刪除失敗:', err);
-        }
+        try { await StorageManager.delete(id); } catch (_) {}
         this.renderRecordingList();
         this.showToast('已刪除該筆錄音', 'info');
       }
     };
 
-    /**
-     * 7. App Bootstrap
-     */
     (async function bootstrap() {
       UIManager.init();
-
       try {
         await StorageManager.init();
         UIManager.recordings = await StorageManager.getAll();
         UIManager.renderRecordingList();
-      } catch (err) {
-        console.error('IndexedDB 初始化失敗:', err);
-        UIManager.showToast('本地資料庫初始化失敗，錄音僅暫存於本次頁面', 'warning');
-      }
-
-      try {
-        await UIManager.refreshDeviceLists();
       } catch (_) {}
+      try { await UIManager.refreshDeviceLists(); } catch (_) {}
     })();
   </script>
 </body>
