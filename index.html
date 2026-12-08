@@ -33,9 +33,9 @@
       --accent-amber: #f59e0b;
       --accent-purple: #8b5cf6;
 
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -52,23 +52,23 @@
       background: var(--bg-base);
       color: var(--text-fixed-title);
       min-height: 100vh;
-      line-height: 1.4;
-      padding: max(10px, env(safe-area-inset-top)) 12px calc(94px + env(safe-area-inset-bottom));
+      line-height: 1.38;
+      padding: max(8px, env(safe-area-inset-top)) 6px calc(88px + env(safe-area-inset-bottom));
     }
 
     .app-container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 9px;
     }
 
     .app-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 2px;
       white-space: nowrap;
     }
@@ -76,27 +76,24 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
     .brand-title {
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       font-weight: 900;
       color: var(--text-fixed-title);
       overflow: hidden;
@@ -106,7 +103,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -114,11 +111,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: #1e2d4a;
       border: 1px solid rgba(148, 163, 184, 0.38);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: #f8fafc;
     }
@@ -143,12 +140,12 @@
 
     .alert-banner {
       display: none;
-      padding: 10px 13px;
+      padding: 9px 11px;
       border-radius: var(--radius-md);
       background: rgba(239, 68, 68, 0.2);
       border: 1px solid rgba(239, 68, 68, 0.55);
       color: #fecaca;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       word-break: break-word;
     }
@@ -163,30 +160,30 @@
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 10px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
+      margin-bottom: 8px;
+      gap: 6px;
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       color: var(--text-fixed-title);
       white-space: nowrap;
     }
 
     .canvas-wrapper {
       width: 100%;
-      height: 84px;
+      height: 80px;
       background: #060911;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -201,10 +198,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 12px;
+      padding: 0 10px;
       text-align: center;
       color: #cbd5e1;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -213,24 +210,24 @@
     .canvas-overlay-tip.hidden { opacity: 0; }
 
     .vu-section {
-      margin-top: 9px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .meter-grid {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
-      gap: 7px;
+      gap: 6px;
       align-items: center;
     }
 
     .meter-pill {
       background: var(--bg-input);
       border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 9px;
-      padding: 5px 9px;
+      border-radius: 8px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -239,14 +236,14 @@
     }
 
     .meter-pill-label {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-fixed-label);
     }
 
     .meter-pill-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--text-dynamic-val);
     }
@@ -255,7 +252,7 @@
 
     .vu-bar-bg {
       width: 100%;
-      height: 12px;
+      height: 11px;
       background: #060911;
       border-radius: 999px;
       overflow: hidden;
@@ -281,8 +278,8 @@
     }
 
     .gain-section {
-      margin-top: 11px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -290,17 +287,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
-      gap: 8px;
+      margin-bottom: 4px;
+      gap: 6px;
     }
 
-    .gain-title-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .gain-title { font-size: 1.05rem; font-weight: 800; color: var(--text-fixed-label); }
+    .gain-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .gain-title { font-size: 1rem; font-weight: 800; color: var(--text-fixed-label); }
 
     .agc-pill {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.18);
       border: 1px solid rgba(16, 185, 129, 0.45);
@@ -312,12 +309,12 @@
 
     .gain-value {
       font-family: ui-monospace, monospace;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--text-control-val);
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 2px 11px;
+      padding: 2px 10px;
       border-radius: 8px;
       white-space: nowrap;
     }
@@ -332,8 +329,8 @@
     .gain-presets {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 3px;
+      gap: 6px;
+      margin-top: 2px;
     }
 
     .preset-chip {
@@ -342,7 +339,7 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 8px;
       padding: 7px 4px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -354,9 +351,9 @@
     .rec-header-tools { display: flex; align-items: center; gap: 6px; }
 
     .vox-status-chip {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.2);
       border: 1px solid rgba(139, 92, 246, 0.5);
@@ -369,14 +366,14 @@
 
     .rec-dashboard {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 9px;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
     }
 
     .stat-box {
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      padding: 10px 9px;
+      padding: 9px 8px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -385,43 +382,43 @@
     }
 
     .stat-label {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text-fixed-label);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       white-space: nowrap;
     }
 
     .stat-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.62rem;
+      font-size: 1.54rem;
       font-weight: 900;
       color: var(--text-rec-active);
       white-space: nowrap;
     }
 
     .stat-value.size-val {
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       color: var(--text-dynamic-val);
       white-space: nowrap;
     }
 
     .rec-meta-bar {
-      margin-top: 9px;
+      margin-top: 8px;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
-    .rec-meta-bar select { min-height: 40px; padding: 6px 10px; font-size: 0.96rem; }
+    .rec-meta-bar select { min-height: 40px; padding: 6px 8px; font-size: 0.94rem; }
 
     .live-transcript-box {
-      margin-top: 9px;
+      margin-top: 8px;
       background: var(--bg-input);
       border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      padding: 8px 9px;
       display: none;
       flex-direction: column;
       gap: 4px;
@@ -440,24 +437,16 @@
       color: var(--text-control-val);
     }
 
-    .live-transcript-lines {
-      font-size: 0.96rem;
-      line-height: 1.45;
-      color: #f8fafc;
-    }
-
-    .live-interim-text {
-      color: #fef08a;
-      font-weight: 700;
-    }
+    .live-transcript-lines { font-size: 0.94rem; line-height: 1.42; color: #f8fafc; }
+    .live-interim-text { color: #fef08a; font-weight: 700; }
 
     .live-bookmarks-strip {
-      margin-top: 8px;
+      margin-top: 7px;
       display: none;
       flex-wrap: wrap;
       gap: 6px;
       background: var(--bg-input);
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: var(--radius-sm);
     }
 
@@ -467,33 +456,31 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       background: rgba(250, 204, 21, 0.16);
       border: 1px solid rgba(250, 204, 21, 0.45);
       color: #fef08a;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .bm-tag:active { background: var(--accent-amber); color: #090d16; }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
     .mini-stat {
       background: var(--bg-elevated);
       border-radius: var(--radius-sm);
-      padding: 8px 6px;
+      padding: 8px 4px;
       text-align: center;
     }
 
     .mini-stat-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-fixed-label);
       margin-bottom: 2px;
@@ -502,7 +489,7 @@
 
     .mini-stat-val {
       font-family: ui-monospace, monospace;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--text-dynamic-val);
       white-space: nowrap;
@@ -516,8 +503,8 @@
 
     details.collapsible-card summary {
       list-style: none;
-      padding: 13px 14px;
-      font-size: 1.1rem;
+      padding: 11px 12px;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--text-fixed-title);
       display: flex;
@@ -530,7 +517,7 @@
     details.collapsible-card summary::-webkit-details-marker { display: none; }
 
     .summary-arrow {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-fixed-label);
       transition: transform 0.2s ease;
     }
@@ -538,46 +525,46 @@
     details.collapsible-card[open] .summary-arrow { transform: rotate(180deg); }
 
     .collapsible-body {
-      padding: 2px 14px 14px;
+      padding: 2px 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 9px;
     }
 
     .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
 
     label.field-label {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text-fixed-label);
     }
 
     select, input[type="text"], input[type="search"], input[type="number"], textarea.edit-transcript-area {
       width: 100%;
-      min-height: 44px;
-      padding: 7px 11px;
+      min-height: 42px;
+      padding: 6px 9px;
       border-radius: var(--radius-sm);
       border: 1.5px solid rgba(56, 189, 248, 0.35);
       background: var(--bg-input);
       color: var(--text-control-val);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       outline: none;
       font-family: inherit;
     }
 
     textarea.edit-transcript-area {
-      min-height: 86px;
-      font-size: 0.94rem;
+      min-height: 82px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: #f8fafc;
-      line-height: 1.45;
+      line-height: 1.42;
       resize: vertical;
     }
 
@@ -591,31 +578,27 @@
     }
     select:disabled { opacity: 0.55; }
 
-    .helper-text {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
+    .helper-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.32; }
 
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 8px;
+      padding: 9px 10px;
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
     }
 
     .toggle-info { display: flex; flex-direction: column; gap: 2px; }
-    .toggle-title { font-size: 0.98rem; font-weight: 800; color: var(--text-fixed-title); }
-    .toggle-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.32; }
+    .toggle-title { font-size: 0.95rem; font-weight: 800; color: var(--text-fixed-title); }
+    .toggle-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.3; }
 
     .switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 26px;
+      width: 46px;
+      height: 25px;
       flex-shrink: 0;
     }
 
@@ -633,8 +616,8 @@
     .slider-switch:before {
       position: absolute;
       content: "";
-      height: 20px;
-      width: 20px;
+      height: 19px;
+      width: 19px;
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
@@ -643,18 +626,18 @@
     }
 
     .switch input:checked + .slider-switch { background-color: var(--accent-green); }
-    .switch input:checked + .slider-switch:before { transform: translateX(22px); }
+    .switch input:checked + .slider-switch:before { transform: translateX(21px); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 46px;
+      gap: 4px;
+      min-height: 44px;
       border: none;
       border-radius: var(--radius-md);
-      padding: 8px 13px;
-      font-size: 1rem;
+      padding: 7px 10px;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
       color: #ffffff;
@@ -667,9 +650,9 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-sm {
-      min-height: 36px;
-      padding: 5px 10px;
-      font-size: 0.9rem;
+      min-height: 34px;
+      padding: 4px 8px;
+      font-size: 0.86rem;
       border-radius: var(--radius-sm);
     }
 
@@ -685,11 +668,11 @@
     }
 
     .count-pill {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--text-control-val);
       background: var(--bg-elevated);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -697,19 +680,19 @@
     .library-toolbar {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 7px;
+      margin-bottom: 8px;
     }
 
     .search-sort-row {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 6px;
     }
 
     .category-chips {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       padding-bottom: 2px;
       scrollbar-width: none;
@@ -718,12 +701,12 @@
     .category-chips::-webkit-scrollbar { display: none; }
 
     .cat-chip {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--bg-elevated);
       border: 1px solid rgba(148, 163, 184, 0.25);
       color: var(--text-secondary);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -736,60 +719,60 @@
       color: #ffffff;
     }
 
-    .recording-list { display: flex; flex-direction: column; gap: 10px; }
+    .recording-list { display: flex; flex-direction: column; gap: 9px; }
 
     .empty-state {
       text-align: center;
-      padding: 20px 14px;
+      padding: 18px 12px;
       color: var(--text-secondary);
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
     }
 
     .record-item {
       background: var(--bg-elevated);
       border-radius: var(--radius-md);
-      padding: 13px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
     }
 
     .record-top-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
 
     .record-title {
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       font-weight: 900;
       color: var(--text-saved-title);
       word-break: break-word;
     }
 
     .record-cat-badge {
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #38bdf8;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .record-meta {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-dynamic-val);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .rename-row {
@@ -799,35 +782,35 @@
       align-items: center;
     }
 
-    .rename-row input { flex: 1 1 180px; min-width: 0; }
-    .rename-row select { flex: 0 0 105px; }
+    .rename-row input { flex: 1 1 160px; min-width: 0; }
+    .rename-row select { flex: 0 0 96px; }
 
     .wave-thumb-box {
       background: #080e1c;
-      border-radius: 8px;
-      padding: 6px 8px;
+      border-radius: 7px;
+      padding: 5px 6px;
       cursor: pointer;
     }
 
-    canvas.wave-thumb-canvas { width: 100%; height: 36px; display: block; }
+    canvas.wave-thumb-canvas { width: 100%; height: 34px; display: block; }
 
     .custom-player {
       background: var(--bg-input);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 8px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .player-play-btn {
-      min-width: 76px;
-      min-height: 40px;
+      min-width: 72px;
+      min-height: 38px;
       border-radius: 8px;
       border: none;
       background: var(--accent-green);
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
@@ -850,7 +833,7 @@
       display: flex;
       justify-content: space-between;
       font-family: ui-monospace, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -859,7 +842,7 @@
       background: var(--bg-input);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -867,96 +850,44 @@
       gap: 6px;
     }
 
-    .ab-point-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .ab-point-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 
     .ab-badge {
       font-family: ui-monospace, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--text-dynamic-val);
       background: rgba(254, 240, 138, 0.12);
       border: 1px solid rgba(254, 240, 138, 0.35);
-      padding: 3px 7px;
+      padding: 3px 6px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
-    .ab-loop-btn.active {
-      background: var(--accent-green);
-      color: #ffffff;
-    }
+    .ab-loop-btn.active { background: var(--accent-green); color: #ffffff; }
 
     .trim-panel {
       display: none;
       background: var(--bg-input);
       border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: var(--radius-sm);
-      padding: 10px;
+      padding: 8px;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .trim-panel.open { display: flex; }
 
-    .trim-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text-control-val);
-    }
+    .trim-header { font-size: 0.88rem; font-weight: 800; color: var(--text-control-val); }
+    .trim-inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .trim-field { display: flex; flex-direction: column; gap: 3px; }
+    .trim-field label { font-size: 0.8rem; font-weight: 800; color: var(--text-fixed-label); }
+    .trim-field-row { display: flex; gap: 4px; align-items: center; }
+    .trim-field-row input[type="number"] { min-height: 34px; padding: 3px 6px; font-size: 0.88rem; }
+    .trim-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .trim-preview-info { font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 800; color: var(--text-dynamic-val); }
 
-    .trim-inputs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .trim-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .trim-field label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-fixed-label);
-    }
-
-    .trim-field-row {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .trim-field-row input[type="number"] {
-      min-height: 36px;
-      padding: 4px 8px;
-      font-size: 0.92rem;
-    }
-
-    .trim-actions-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .trim-preview-info {
-      font-family: ui-monospace, monospace;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-dynamic-val);
-    }
-
+    /* 逐字稿語言列：固定 4 欄不跳行、改用顏色標記快取與選中狀態 */
     .transcript-section {
       display: flex;
       flex-direction: column;
@@ -964,46 +895,61 @@
     }
 
     .translate-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
       background: var(--bg-input);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: var(--radius-sm);
-      padding: 6px 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .translate-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px;
     }
 
     .translate-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--text-fixed-label);
-      white-space: nowrap;
     }
 
-    .lang-btn-group {
-      display: flex;
+    .lang-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 5px;
-      flex-wrap: wrap;
     }
 
     .lang-chip {
-      min-height: 34px;
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
+      min-height: 36px;
+      padding: 4px 2px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
       background: var(--bg-elevated);
       color: var(--text-secondary);
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
+    /* 已翻譯快取狀態：改用琥珀/青綠邊框與文字色區分，不加打勾符號 */
+    .lang-chip.cached {
+      background: #172a45;
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+
+    /* 目前選中語言：高對比實心藍底白字 */
     .lang-chip.active {
       background: var(--accent-blue);
-      border-color: var(--accent-blue);
+      border-color: #93c5fd;
       color: #ffffff;
     }
 
@@ -1016,8 +962,8 @@
       background: #080e1c;
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      max-height: 152px;
+      padding: 6px;
+      max-height: 164px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1027,29 +973,37 @@
 
     .lyric-line {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      font-size: 0.96rem;
-      line-height: 1.4;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      background: rgba(27, 40, 68, 0.45);
+      font-size: 0.94rem;
+      line-height: 1.38;
       color: var(--text-secondary);
-      cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .lyric-line:hover { background: rgba(56, 189, 248, 0.12); }
-
     .lyric-line.active {
-      background: rgba(250, 204, 21, 0.18);
+      background: rgba(250, 204, 21, 0.2);
       border-left: 3px solid #fef08a;
       color: #ffffff;
       font-weight: 800;
     }
 
+    .lyric-jump-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
     .lyric-time {
       font-family: ui-monospace, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--text-control-val);
       flex-shrink: 0;
@@ -1057,15 +1011,37 @@
 
     .lyric-line.active .lyric-time { color: #fef08a; }
 
-    .record-bookmarks { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lyric-speak-btn {
+      flex-shrink: 0;
+      min-width: 34px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #1b2844;
+      color: #38bdf8;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lyric-speak-btn.speaking {
+      background: var(--accent-green);
+      border-color: #6ee7b7;
+      color: #ffffff;
+    }
+
+    .record-bookmarks { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .record-actions {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
-    .record-actions .btn { min-height: 38px; padding: 5px 4px; font-size: 0.86rem; }
+    .record-actions .btn { min-height: 38px; padding: 5px 2px; font-size: 0.84rem; }
 
     .bottom-dock {
       position: fixed;
@@ -1077,83 +1053,32 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-subtle);
-      padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+      padding: 7px 6px max(9px, env(safe-area-inset-bottom));
     }
 
     .bottom-dock-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1.3fr;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .dock-rec-group { display: flex; gap: 6px; }
-    .dock-rec-group .btn { flex: 1; padding: 8px 6px; font-size: 0.98rem; }
+    .dock-rec-group { display: flex; gap: 5px; }
+    .dock-rec-group .btn { flex: 1; padding: 7px 4px; font-size: 0.94rem; }
 
     .hidden-btn { display: none !important; }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      max-width: 440px;
-      width: 100%;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .modal-header { display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h3 { font-size: 1.12rem; font-weight: 800; color: #f8fafc; }
-
-    .icon-showcase {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-elevated);
-      padding: 12px;
-      border-radius: var(--radius-md);
-    }
-
-    .icon-showcase img { width: 54px; height: 54px; border-radius: 12px; }
-
-    .install-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .step-box { background: var(--bg-elevated); padding: 11px; border-radius: var(--radius-sm); }
-    .step-box strong { color: #f8fafc; display: block; margin-bottom: 2px; }
-
     .toast-container {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
+      top: max(10px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 999;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      width: calc(100% - 24px);
+      width: calc(100% - 16px);
       max-width: 420px;
       pointer-events: none;
     }
@@ -1163,9 +1088,9 @@
       color: #ffffff;
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-left: 5px solid var(--accent-blue);
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
@@ -1180,12 +1105,11 @@
   <div class="app-container">
     <header class="app-header">
       <div class="brand">
-        <div class="brand-icon" id="brandIconContainer">🎙️</div>
+        <div class="brand-icon">🎙️</div>
         <h1 class="brand-title">天籟聲控台 Pro</h1>
       </div>
 
       <div class="header-right">
-        <button type="button" id="btnInstallGuide" class="btn btn-ghost btn-sm" aria-label="加到桌面">📲 安裝</button>
         <div class="engine-badge">
           <span id="engineDot" class="engine-dot"></span>
           <span id="engineStatusText">待機中</span>
@@ -1459,38 +1383,6 @@
     </div>
   </div>
 
-  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="installModalTitle">📲 加到手機主畫面</h3>
-        <button type="button" id="btnCloseInstallModal" class="btn btn-ghost btn-sm">✕</button>
-      </div>
-
-      <div class="icon-showcase">
-        <img id="modalIconPreview" alt="天籟聲控台專屬圖示" />
-        <div>
-          <strong style="display: block; font-size: 1.05rem; color: #f8fafc;">天籟聲控台 Pro</strong>
-          <span style="font-size: 0.88rem; color: var(--text-secondary);">建立桌面圖示，像原生 App 一樣全螢幕開啟。</span>
-        </div>
-      </div>
-
-      <div class="install-steps">
-        <div class="step-box">
-          <strong>🍎 iPhone / iPad (Safari)</strong>
-          1. 點擊底部中央「<strong>分享</strong>」圖示。<br />
-          2. 往下滑選「<strong>加入主畫面</strong>」→ 點「<strong>新增</strong>」。
-        </div>
-        <div class="step-box">
-          <strong>🤖 Android 手機 (Chrome)</strong>
-          1. 點擊右上角「<strong>⋮</strong>」選單。<br />
-          2. 選「<strong>加到主畫面</strong>」或「<strong>安裝應用程式</strong>」。
-        </div>
-      </div>
-
-      <button type="button" id="btnConfirmCloseModal" class="btn btn-primary" style="width: 100%;">我知道了</button>
-    </div>
-  </div>
-
   <div id="toastContainer" class="toast-container"></div>
 
   <script>
@@ -1567,27 +1459,58 @@
       }
     };
 
+    /* ==================== 逐字稿翻譯與語音朗讀（繁體中文 / 英文 / 日文 / 德文） ==================== */
     const TranscriptTranslator = {
       supportedLangs: [
-        { key: 'zh-TW', label: '繁體中文', apiCode: 'zh-TW' },
-        { key: 'en', label: '英文', apiCode: 'en' },
-        { key: 'ja', label: '日文', apiCode: 'ja' },
-        { key: 'de', label: '德文', apiCode: 'de' }
+        { key: 'zh-TW', label: '繁中', fullName: '繁體中文', apiCode: 'zh-TW', ttsLang: 'zh-TW' },
+        { key: 'en', label: '英文', fullName: '英文', apiCode: 'en', ttsLang: 'en-US' },
+        { key: 'ja', label: '日文', fullName: '日文', apiCode: 'ja', ttsLang: 'ja-JP' },
+        { key: 'de', label: '德文', fullName: '德文', apiCode: 'de', ttsLang: 'de-DE' }
       ],
 
-      async translateSingleText(text, targetApiCode) {
+      detectLikelyLang(text) {
+        const s = String(text || '').trim();
+        if (!s) return 'zh-TW';
+        if (/[\u3040-\u309F\u30A0-\u30FF]/.test(s)) return 'ja';
+        if (/[äöüßÄÖÜ]/.test(s)) return 'de';
+        const asciiLetters = (s.match(/[A-Za-z]/g) || []).length;
+        const cjkChars = (s.match(/[\u4E00-\u9FFF]/g) || []).length;
+        if (asciiLetters > cjkChars * 1.5 && asciiLetters >= 2) return 'en';
+        return 'zh-TW';
+      },
+
+      isErrorBannerText(str) {
+        const t = String(str || '').trim().toLowerCase();
+        return t.includes('please select two distinct languages') ||
+               t.includes('mymemory warning') ||
+               t.includes('invalid language pair');
+      },
+
+      async translateSingleText(text, targetKey, targetApiCode) {
         const clean = (text || '').trim();
         if (!clean) return '';
-        const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=autodetect|' + encodeURIComponent(targetApiCode);
+
+        const detected = this.detectLikelyLang(clean);
+        if (detected === targetKey) {
+          return clean;
+        }
+
+        const sourceCode = detected === 'en' ? 'en' : (detected === 'ja' ? 'ja' : (detected === 'de' ? 'de' : 'zh-TW'));
+        const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=' + encodeURIComponent(sourceCode) + '|' + encodeURIComponent(targetApiCode);
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
+
         try {
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
-          const translated = data && data.responseData && data.responseData.translatedText;
-          if (!translated) throw new Error('無翻譯結果');
-          return translated.trim();
+          const rawTranslated = data && data.responseData && data.responseData.translatedText;
+          if (!rawTranslated || this.isErrorBannerText(rawTranslated)) {
+            return clean;
+          }
+          return rawTranslated.trim();
+        } catch (_) {
+          return clean;
         } finally {
           clearTimeout(timer);
         }
@@ -1598,9 +1521,10 @@
         if (!langObj) throw new Error('不支援的語言');
         const list = Array.isArray(segments) ? segments : [];
         const results = [];
+
         for (let i = 0; i < list.length; i++) {
           const seg = list[i];
-          const translatedText = await this.translateSingleText(seg.text, langObj.apiCode);
+          const translatedText = await this.translateSingleText(seg.text, targetKey, langObj.apiCode);
           results.push({
             startSec: seg.startSec,
             endSec: seg.endSec,
@@ -1608,6 +1532,66 @@
           });
         }
         return results;
+      }
+    };
+
+    const VoiceSpeaker = {
+      currentBtn: null,
+
+      stop() {
+        if (typeof window.speechSynthesis !== 'undefined') {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        if (this.currentBtn) {
+          this.currentBtn.classList.remove('speaking');
+          this.currentBtn.textContent = '🔊';
+          this.currentBtn = null;
+        }
+      },
+
+      speak(text, langKey, btnEl) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+
+        if (typeof window.speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+          UIManager.showToast('此瀏覽器不支援語音朗讀功能', 'warning');
+          return;
+        }
+
+        const wasSame = this.currentBtn === btnEl && window.speechSynthesis.speaking;
+        this.stop();
+        if (wasSame) return;
+
+        const langObj = TranscriptTranslator.supportedLangs.find((l) => l.key === langKey) || TranscriptTranslator.supportedLangs[0];
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = langObj.ttsLang;
+        utter.rate = 1.0;
+
+        if (btnEl) {
+          btnEl.classList.add('speaking');
+          btnEl.textContent = '⏹';
+          this.currentBtn = btnEl;
+        }
+
+        utter.onend = () => {
+          if (this.currentBtn === btnEl) {
+            btnEl.classList.remove('speaking');
+            btnEl.textContent = '🔊';
+            this.currentBtn = null;
+          }
+        };
+
+        utter.onerror = () => {
+          this.stop();
+          UIManager.showToast('無法朗讀該語言，請確認手機語音合成設定', 'warning');
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+          UIManager.showToast('正在以「' + langObj.fullName + '」朗讀...', 'info');
+        } catch (_) {
+          this.stop();
+        }
       }
     };
 
@@ -2460,12 +2444,6 @@
 
       init() {
         this.el = {
-          brandIconContainer: document.getElementById('brandIconContainer'),
-          btnInstallGuide: document.getElementById('btnInstallGuide'),
-          installModal: document.getElementById('installModal'),
-          btnCloseInstallModal: document.getElementById('btnCloseInstallModal'),
-          btnConfirmCloseModal: document.getElementById('btnConfirmCloseModal'),
-          modalIconPreview: document.getElementById('modalIconPreview'),
           engineDot: document.getElementById('engineDot'),
           engineStatusText: document.getElementById('engineStatusText'),
           alertBanner: document.getElementById('alertBanner'),
@@ -2519,10 +2497,6 @@
           toastContainer: document.getElementById('toastContainer')
         };
 
-        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-          this.el.btnInstallGuide.style.display = 'none';
-        }
-
         Visualizer.init({
           canvas: this.el.canvas,
           vuBarFill: this.el.vuBarFill,
@@ -2560,15 +2534,24 @@
         return this.abLoopStateMap.get(id);
       },
 
-      getActiveLang(id) {
-        return this.activeLangMap.get(id) || 'zh-TW';
+      getActiveLang(id, rec) {
+        if (this.activeLangMap.has(id)) return this.activeLangMap.get(id);
+        const firstText = rec && Array.isArray(rec.transcript) && rec.transcript[0] ? rec.transcript[0].text : '';
+        const detected = TranscriptTranslator.detectLikelyLang(firstText);
+        return detected;
       },
 
       getDisplayedSegments(rec, langKey) {
         const base = Array.isArray(rec.transcript) ? rec.transcript : [];
         if (langKey === 'zh-TW') return base;
+        const firstText = base[0] ? base[0].text : '';
+        if (TranscriptTranslator.detectLikelyLang(firstText) === langKey) return base;
         if (rec.translations && Array.isArray(rec.translations[langKey]) && rec.translations[langKey].length === base.length) {
-          return rec.translations[langKey];
+          return rec.translations[langKey].map((seg, idx) => ({
+            startSec: seg.startSec,
+            endSec: seg.endSec,
+            text: TranscriptTranslator.isErrorBannerText(seg.text) && base[idx] ? base[idx].text : seg.text
+          }));
         }
         return base;
       },
@@ -2578,7 +2561,10 @@
         if (!rec || !Array.isArray(rec.transcript) || rec.transcript.length === 0) return;
         if (!rec.translations || typeof rec.translations !== 'object') rec.translations = {};
 
-        if (langKey === 'zh-TW' || (Array.isArray(rec.translations[langKey]) && rec.translations[langKey].length === rec.transcript.length)) {
+        const sampleText = rec.transcript[0] ? rec.transcript[0].text : '';
+        const detectedSourceLang = TranscriptTranslator.detectLikelyLang(sampleText);
+
+        if (langKey === 'zh-TW' || langKey === detectedSourceLang || (Array.isArray(rec.translations[langKey]) && rec.translations[langKey].length === rec.transcript.length)) {
           this.activeLangMap.set(id, langKey);
           this.renderRecordingList();
           return;
@@ -2591,16 +2577,16 @@
         this.renderRecordingList();
 
         const langObj = TranscriptTranslator.supportedLangs.find((l) => l.key === langKey);
-        this.showToast('正在翻譯成' + (langObj ? langObj.label : langKey) + '...', 'info');
+        this.showToast('正在翻譯成' + (langObj ? langObj.fullName : langKey) + '...', 'info');
 
         try {
           const translatedSegs = await TranscriptTranslator.translateSegments(rec.transcript, langKey);
           rec.translations[langKey] = translatedSegs;
           this.activeLangMap.set(id, langKey);
           try { await StorageManager.updateRecord(rec); } catch (_) {}
-          this.showToast('已完成' + (langObj ? langObj.label : langKey) + '逐字稿翻譯', 'success');
+          this.showToast('已完成' + (langObj ? langObj.fullName : langKey) + '逐字稿，點字幕旁 🔊 可朗讀', 'success');
         } catch (_) {
-          this.showToast('翻譯服務暫時無法連線，已保留原逐字稿', 'warning');
+          this.showToast('翻譯暫時無法連線，已保留原逐字稿', 'warning');
         } finally {
           this.translatingSet.delete(taskKey);
           this.renderRecordingList();
@@ -2689,6 +2675,7 @@
       },
 
       stopActivePlayback() {
+        VoiceSpeaker.stop();
         if (this.activeAudio) {
           if (this.activeLyricSyncHandler) {
             this.activeAudio.removeEventListener('timeupdate', this.activeLyricSyncHandler);
@@ -2849,12 +2836,6 @@
       },
 
       bindEvents() {
-        const closeModal = () => this.el.installModal.classList.remove('open');
-        this.el.btnInstallGuide.addEventListener('click', () => this.el.installModal.classList.add('open'));
-        this.el.btnCloseInstallModal.addEventListener('click', closeModal);
-        this.el.btnConfirmCloseModal.addEventListener('click', closeModal);
-        this.el.installModal.addEventListener('click', (e) => { if (e.target === this.el.installModal) closeModal(); });
-
         this.el.btnPreviewMic.addEventListener('click', async () => {
           if (await this.ensureAudioReadyAndRefreshDevices()) {
             this.showToast(AppState.settings.voxEnabled ? '聲控待機中：說話超過 -35dB 自動開錄' : '麥克風已啟動', 'success');
@@ -3016,6 +2997,28 @@
         };
 
         this.el.recordingList.addEventListener('click', (e) => {
+          const speakBtn = e.target.closest('button[data-speak-text]');
+          if (speakBtn) {
+            const card = speakBtn.closest('.record-item');
+            const id = Number(card.dataset.id);
+            const rec = AppState.library.recordings.find((r) => r.id === id);
+            const activeLang = this.getActiveLang(id, rec);
+            VoiceSpeaker.speak(speakBtn.dataset.speakText, activeLang, speakBtn);
+            return;
+          }
+
+          const speakAllBtn = e.target.closest('button[data-action="speak-all"]');
+          if (speakAllBtn) {
+            const card = speakAllBtn.closest('.record-item');
+            const id = Number(card.dataset.id);
+            const rec = AppState.library.recordings.find((r) => r.id === id);
+            if (!rec) return;
+            const activeLang = this.getActiveLang(id, rec);
+            const fullText = this.getDisplayedSegments(rec, activeLang).map((s) => s.text).join('。');
+            VoiceSpeaker.speak(fullText, activeLang, speakAllBtn);
+            return;
+          }
+
           const langBtn = e.target.closest('button[data-translate-lang]');
           if (langBtn) {
             const card = langBtn.closest('.record-item');
@@ -3390,7 +3393,7 @@
       drawWaveformThumbnail(canvas, peaks, progressRatio = 0) {
         const ctx = canvas.getContext('2d');
         const w = canvas.width = canvas.offsetWidth || 300;
-        const h = canvas.height = 36;
+        const h = canvas.height = 34;
         ctx.clearRect(0, 0, w, h);
 
         const bars = (peaks && peaks.length > 0)
@@ -3605,32 +3608,48 @@
             const transcriptSection = document.createElement('div');
             transcriptSection.className = 'transcript-section';
 
-            const activeLang = this.getActiveLang(rec.id);
+            const activeLang = this.getActiveLang(rec.id, rec);
+            const firstText = rec.transcript[0] ? rec.transcript[0].text : '';
+            const detectedSourceLang = TranscriptTranslator.detectLikelyLang(firstText);
+
             const translateBar = document.createElement('div');
             translateBar.className = 'translate-bar';
 
+            const topInfoRow = document.createElement('div');
+            topInfoRow.className = 'translate-top-row';
+
             const tLabel = document.createElement('span');
             tLabel.className = 'translate-label';
-            tLabel.textContent = '🌐 逐字稿語言';
+            tLabel.textContent = '🌐 逐字稿語言（點句旁 🔊 朗讀）';
+
+            const speakAllBtn = document.createElement('button');
+            speakAllBtn.type = 'button';
+            speakAllBtn.className = 'btn btn-ghost btn-sm';
+            speakAllBtn.dataset.action = 'speak-all';
+            speakAllBtn.textContent = '🔊 朗讀全文';
+
+            topInfoRow.appendChild(tLabel);
+            topInfoRow.appendChild(speakAllBtn);
 
             const langGroup = document.createElement('div');
-            langGroup.className = 'lang-btn-group';
+            langGroup.className = 'lang-grid-4';
 
             TranscriptTranslator.supportedLangs.forEach((langObj) => {
               const lBtn = document.createElement('button');
               lBtn.type = 'button';
-              lBtn.className = 'lang-chip ' + (activeLang === langObj.key ? 'active' : '');
-              lBtn.dataset.translateLang = langObj.key;
-
               const isTranslating = this.translatingSet.has(rec.id + '_' + langObj.key);
-              const hasCached = langObj.key === 'zh-TW' || (rec.translations && Array.isArray(rec.translations[langObj.key]));
+              const isCached = langObj.key === detectedSourceLang || (rec.translations && Array.isArray(rec.translations[langObj.key]));
+              const isActive = activeLang === langObj.key;
+
+              lBtn.className = 'lang-chip' + (isCached ? ' cached' : '') + (isActive ? ' active' : '');
+              lBtn.dataset.translateLang = langObj.key;
               lBtn.disabled = isTranslating;
-              lBtn.textContent = isTranslating ? (langObj.label + '...') : (hasCached && langObj.key !== 'zh-TW' ? (langObj.label + ' ✓') : langObj.label);
+              lBtn.textContent = isTranslating ? (langObj.label + '...') : langObj.label;
 
               langGroup.appendChild(lBtn);
             });
 
-            translateBar.appendChild(tLabel);
+            translateBar.appendChild(topInfoRow);
             translateBar.appendChild(langGroup);
             transcriptSection.appendChild(translateBar);
 
@@ -3641,8 +3660,11 @@
             displaySegments.forEach((seg) => {
               const line = document.createElement('div');
               line.className = 'lyric-line';
-              line.dataset.jumpSec = seg.startSec;
-              line.title = '點擊跳轉到此句開頭';
+
+              const jumpMain = document.createElement('div');
+              jumpMain.className = 'lyric-jump-main';
+              jumpMain.dataset.jumpSec = seg.startSec;
+              jumpMain.title = '點擊跳轉到此句開頭';
 
               const timeTag = document.createElement('span');
               timeTag.className = 'lyric-time';
@@ -3651,8 +3673,18 @@
               const textSpan = document.createElement('span');
               textSpan.textContent = seg.text;
 
-              line.appendChild(timeTag);
-              line.appendChild(textSpan);
+              jumpMain.appendChild(timeTag);
+              jumpMain.appendChild(textSpan);
+
+              const speakBtn = document.createElement('button');
+              speakBtn.type = 'button';
+              speakBtn.className = 'lyric-speak-btn';
+              speakBtn.dataset.speakText = seg.text;
+              speakBtn.title = '用目前語言朗讀此句';
+              speakBtn.textContent = '🔊';
+
+              line.appendChild(jumpMain);
+              line.appendChild(speakBtn);
               lyricsPanel.appendChild(line);
             });
 
@@ -3775,7 +3807,7 @@
         rec.category = newCat;
         rec.transcript = newTranscript;
         rec.translations = {};
-        this.activeLangMap.set(id, 'zh-TW');
+        this.activeLangMap.delete(id);
 
         try { await StorageManager.updateMeta(id, newTitle, newCat, newTranscript); } catch (_) {}
 
