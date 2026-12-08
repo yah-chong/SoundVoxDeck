@@ -3,128 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
   <title>天籟聲控台 Pro</title>
-  <meta name="application-name" content="天籟聲控台 Pro" />
   <meta name="theme-color" content="#070b14" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="天籟聲控台" />
-
-  <script>
-    (function setupAppIconAndManifest() {
-      function drawRoundedRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-      }
-
-      function generateIconPng(size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-
-        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-        bgGrad.addColorStop(0, '#0f172a');
-        bgGrad.addColorStop(0.5, '#1d4ed8');
-        bgGrad.addColorStop(1, '#6d28d9');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, size, size);
-
-        const cx = size / 2;
-        const cy = size / 2;
-
-        ctx.strokeStyle = 'rgba(147, 197, 253, 0.36)';
-        ctx.lineWidth = size * 0.024;
-        ctx.beginPath();
-        ctx.arc(cx, cy * 0.92, size * 0.33, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const micW = size * 0.20;
-        const micH = size * 0.32;
-        const micX = cx - micW / 2;
-        const micY = cy * 0.86 - micH / 2 - size * 0.02;
-        const r = micW / 2;
-
-        ctx.fillStyle = '#ffffff';
-        drawRoundedRect(ctx, micX, micY, micW, micH, r);
-        ctx.fill();
-
-        ctx.strokeStyle = '#2563eb';
-        ctx.lineWidth = size * 0.022;
-        ctx.lineCap = 'round';
-        for (let i = -1; i <= 1; i++) {
-          const ly = micY + micH * 0.42 + i * (size * 0.055);
-          ctx.beginPath();
-          ctx.moveTo(cx - micW * 0.25, ly);
-          ctx.lineTo(cx + micW * 0.25, ly);
-          ctx.stroke();
-        }
-
-        ctx.strokeStyle = '#f8fafc';
-        ctx.lineWidth = size * 0.042;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(cx, micY + micH - r, micW * 0.85, 0, Math.PI, false);
-        ctx.stroke();
-
-        const cradleBottom = micY + micH - r + micW * 0.85;
-        ctx.beginPath();
-        ctx.moveTo(cx, cradleBottom);
-        ctx.lineTo(cx, cradleBottom + size * 0.085);
-        ctx.moveTo(cx - size * 0.11, cradleBottom + size * 0.085);
-        ctx.lineTo(cx + size * 0.11, cradleBottom + size * 0.085);
-        ctx.stroke();
-
-        return canvas.toDataURL('image/png');
-      }
-
-      try {
-        const icon180 = generateIconPng(180);
-        const icon192 = generateIconPng(192);
-        const icon512 = generateIconPng(512);
-        window.__APP_ICON_PREVIEW__ = icon192;
-
-        const favicon = document.createElement('link');
-        favicon.rel = 'icon';
-        favicon.type = 'image/png';
-        favicon.href = icon192;
-        document.head.appendChild(favicon);
-
-        const appleIcon = document.createElement('link');
-        appleIcon.rel = 'apple-touch-icon';
-        appleIcon.sizes = '180x180';
-        appleIcon.href = icon180;
-        document.head.appendChild(appleIcon);
-
-        const manifest = {
-          name: '天籟聲控台 Pro',
-          short_name: '天籟聲控台',
-          description: '專業即時擴音 × 即時語音轉字 × 多語翻譯字幕 × 片段裁切錄音工作站',
-          start_url: window.location.href.split('#')[0],
-          display: 'standalone',
-          orientation: 'portrait-primary',
-          background_color: '#070b14',
-          theme_color: '#070b14',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-        document.head.appendChild(manifestLink);
-      } catch (_) {}
-    })();
-  </script>
 
   <style>
     :root {
@@ -267,6 +150,7 @@
       color: #fecaca;
       font-size: 0.94rem;
       font-weight: 700;
+      word-break: break-word;
     }
 
     .alert-banner.show { display: block; }
@@ -1073,7 +957,6 @@
       color: var(--text-dynamic-val);
     }
 
-    /* 翻譯語言切換列 + 播放同步字幕區 */
     .transcript-section {
       display: flex;
       flex-direction: column;
@@ -1107,12 +990,12 @@
 
     .lang-chip {
       min-height: 34px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.35);
       background: var(--bg-elevated);
       color: var(--text-secondary);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -1302,7 +1185,7 @@
       </div>
 
       <div class="header-right">
-        <button id="btnInstallGuide" class="btn btn-ghost btn-sm" aria-label="加到桌面">📲 安裝</button>
+        <button type="button" id="btnInstallGuide" class="btn btn-ghost btn-sm" aria-label="加到桌面">📲 安裝</button>
         <div class="engine-badge">
           <span id="engineDot" class="engine-dot"></span>
           <span id="engineStatusText">待機中</span>
@@ -1317,7 +1200,7 @@
     <section class="card">
       <div class="card-header">
         <div class="card-title">📊 即時聲波與峰值監控</div>
-        <button id="btnPreviewMic" class="btn btn-ghost btn-sm">🎧 測試收音</button>
+        <button type="button" id="btnPreviewMic" class="btn btn-ghost btn-sm">🎧 測試收音</button>
       </div>
 
       <div class="canvas-wrapper">
@@ -1335,7 +1218,7 @@
             <span class="meter-pill-label">Peak</span>
             <span id="peakReadout" class="meter-pill-val">-∞ dB</span>
           </div>
-          <button id="btnResetPeak" class="btn btn-ghost btn-sm" title="歸零峰值">歸零</button>
+          <button type="button" id="btnResetPeak" class="btn btn-ghost btn-sm" title="歸零峰值">歸零</button>
         </div>
 
         <div class="vu-bar-bg">
@@ -1391,7 +1274,7 @@
           <option value="訪談">📁 分類：訪談</option>
           <option value="自訂">📁 分類：自訂</option>
         </select>
-        <button id="btnAddBookmark" class="btn btn-amber btn-sm" disabled>⭐ 標記重點</button>
+        <button type="button" id="btnAddBookmark" class="btn btn-amber btn-sm" disabled>⭐ 標記重點</button>
       </div>
 
       <div id="liveTranscriptBox" class="live-transcript-box">
@@ -1565,13 +1448,13 @@
 
   <div class="bottom-dock">
     <div class="bottom-dock-inner">
-      <button id="btnMonitorToggle" class="btn btn-green">🎤 開啟擴音</button>
+      <button type="button" id="btnMonitorToggle" class="btn btn-green">🎤 開啟擴音</button>
 
       <div class="dock-rec-group">
-        <button id="btnRecordStart" class="btn btn-red">⏺ 開始錄音</button>
-        <button id="btnRecordPause" class="btn btn-amber hidden-btn">⏸ 暫停</button>
-        <button id="btnRecordResume" class="btn btn-primary hidden-btn">▶ 繼續</button>
-        <button id="btnRecordStop" class="btn btn-ghost hidden-btn">⏹ 完成儲存</button>
+        <button type="button" id="btnRecordStart" class="btn btn-red">⏺ 開始錄音</button>
+        <button type="button" id="btnRecordPause" class="btn btn-amber hidden-btn">⏸ 暫停</button>
+        <button type="button" id="btnRecordResume" class="btn btn-primary hidden-btn">▶ 繼續</button>
+        <button type="button" id="btnRecordStop" class="btn btn-ghost hidden-btn">⏹ 完成儲存</button>
       </div>
     </div>
   </div>
@@ -1580,7 +1463,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="installModalTitle">📲 加到手機主畫面</h3>
-        <button id="btnCloseInstallModal" class="btn btn-ghost btn-sm">✕</button>
+        <button type="button" id="btnCloseInstallModal" class="btn btn-ghost btn-sm">✕</button>
       </div>
 
       <div class="icon-showcase">
@@ -1604,47 +1487,56 @@
         </div>
       </div>
 
-      <button id="btnConfirmCloseModal" class="btn btn-primary" style="width: 100%;">我知道了</button>
+      <button type="button" id="btnConfirmCloseModal" class="btn btn-primary" style="width: 100%;">我知道了</button>
     </div>
   </div>
 
   <div id="toastContainer" class="toast-container"></div>
 
   <script>
+    window.addEventListener('error', function (ev) {
+      const banner = document.getElementById('alertBanner');
+      const msg = document.getElementById('alertMessage');
+      if (banner && msg) {
+        msg.textContent = '腳本錯誤：' + (ev.message || '未知錯誤');
+        banner.className = 'alert-banner show';
+      }
+    });
+
     const Utils = {
       formatDuration(ms) {
         const totalSec = Math.max(0, Math.floor(ms / 1000));
         const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
         const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
         const secs = String(totalSec % 60).padStart(2, '0');
-        return `${hrs}:${mins}:${secs}`;
+        return hrs + ':' + mins + ':' + secs;
       },
       formatShortTime(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
         const s = Math.floor(sec);
         const mins = String(Math.floor(s / 60)).padStart(2, '0');
         const secs = String(s % 60).padStart(2, '0');
-        return `${mins}:${secs}`;
+        return mins + ':' + secs;
       },
       formatPreciseSec(sec) {
         if (!isFinite(sec) || sec < 0) return '0.0s';
-        return `${Number(sec).toFixed(1)}s`;
+        return Number(sec).toFixed(1) + 's';
       },
       formatBytes(bytes) {
-        if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
       },
       formatDateTime(timestamp) {
         const d = new Date(timestamp);
         const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       },
       formatFullDateTime(timestamp) {
         const d = new Date(timestamp);
         const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       },
       sanitizeFilename(name) {
         return name.replace(/[\\/:*?"<>|]/g, '_').trim() || '天籟聲控台_錄音';
@@ -1675,11 +1567,10 @@
       }
     };
 
-    /* ==================== 逐字稿翻譯服務（繁體中文 / 日文 / 德文） ==================== */
     const TranscriptTranslator = {
-      // 常用翻譯語言設定：langCode 為 UI 顯示鍵，apiCode 為翻譯 API 語系代碼
       supportedLangs: [
         { key: 'zh-TW', label: '繁體中文', apiCode: 'zh-TW' },
+        { key: 'en', label: '英文', apiCode: 'en' },
         { key: 'ja', label: '日文', apiCode: 'ja' },
         { key: 'de', label: '德文', apiCode: 'de' }
       ],
@@ -1687,11 +1578,9 @@
       async translateSingleText(text, targetApiCode) {
         const clean = (text || '').trim();
         if (!clean) return '';
-
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=autodetect|${encodeURIComponent(targetApiCode)}`;
+        const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=autodetect|' + encodeURIComponent(targetApiCode);
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
-
         try {
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1704,15 +1593,13 @@
         }
       },
 
-      async translateSegments(segments, targetKey, onStepProgress) {
+      async translateSegments(segments, targetKey) {
         const langObj = this.supportedLangs.find((l) => l.key === targetKey);
         if (!langObj) throw new Error('不支援的語言');
         const list = Array.isArray(segments) ? segments : [];
         const results = [];
-
         for (let i = 0; i < list.length; i++) {
           const seg = list[i];
-          if (typeof onStepProgress === 'function') onStepProgress(i + 1, list.length);
           const translatedText = await this.translateSingleText(seg.text, langObj.apiCode);
           results.push({
             startSec: seg.startSec,
@@ -1738,7 +1625,6 @@
         liveSttEnabled: true,
         defaultCategory: '備忘錄'
       },
-
       runtime: {
         streamReady: false,
         monitoring: false,
@@ -1753,38 +1639,30 @@
         liveTranscript: [],
         interimTranscript: ''
       },
-
       library: {
         recordings: [],
         searchQuery: '',
         filterCategory: 'ALL',
         sortBy: 'date-desc'
       },
-
       listeners: [],
-
       subscribe(fn) { this.listeners.push(fn); },
-
       notify(topic = 'all') { this.listeners.forEach((fn) => fn(topic, this)); },
-
       loadSettings() {
         try {
           const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
           if (raw) Object.assign(this.settings, JSON.parse(raw));
         } catch (_) {}
       },
-
       updateSetting(key, value) {
         this.settings[key] = value;
         try { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(this.settings)); } catch (_) {}
         this.notify('settings');
       },
-
       patchRuntime(partial, topic = 'runtime') {
         Object.assign(this.runtime, partial);
         this.notify(topic);
       },
-
       patchLibrary(partial, topic = 'library') {
         Object.assign(this.library, partial);
         this.notify(topic);
@@ -1882,11 +1760,10 @@
         const ctx = new AudioContextClass();
         try {
           const arrBuf = await blob.arrayBuffer();
-          const audioBuffer = await new Promise((resolve, reject) => {
+          return await new Promise((resolve, reject) => {
             const p = ctx.decodeAudioData(arrBuf, resolve, reject);
             if (p && typeof p.then === 'function') p.then(resolve).catch(reject);
           });
-          return audioBuffer;
         } finally {
           try { await ctx.close(); } catch (_) {}
         }
@@ -1896,7 +1773,6 @@
         const sampleRate = audioBuffer.sampleRate;
         const numChannels = audioBuffer.numberOfChannels;
         const totalSamples = audioBuffer.length;
-
         const startSample = Math.max(0, Math.min(totalSamples - 1, Math.floor(startSec * sampleRate)));
         const endSample = Math.max(startSample + 1, Math.min(totalSamples, Math.ceil(endSec * sampleRate)));
         const newLength = endSample - startSample;
@@ -1925,12 +1801,7 @@
           peaks.push(Number(Math.max(0.06, Math.min(1, maxVal * 1.4)).toFixed(2)));
         }
 
-        const wavBlob = this.encodeWav(slicedChannels, sampleRate);
-        return {
-          blob: wavBlob,
-          durationSec: newLength / sampleRate,
-          peaks
-        };
+        return { blob: this.encodeWav(slicedChannels, sampleRate), durationSec: newLength / sampleRate, peaks };
       },
 
       encodeWav(channels, sampleRate) {
@@ -1969,7 +1840,6 @@
             offset += 2;
           }
         }
-
         return new Blob([buffer], { type: 'audio/wav' });
       },
 
@@ -1990,11 +1860,7 @@
           .filter((bm) => bm.timeSec >= startSec && bm.timeSec <= endSec)
           .map((bm) => {
             const adjSec = Math.max(0, Math.floor(bm.timeSec - startSec));
-            return {
-              timeSec: adjSec,
-              timeStr: Utils.formatDuration(adjSec * 1000),
-              label: bm.label
-            };
+            return { timeSec: adjSec, timeStr: Utils.formatDuration(adjSec * 1000), label: bm.label };
           });
       }
     };
@@ -2015,7 +1881,6 @@
           UIManager.updateSttState('瀏覽器不支援即時轉字');
           return false;
         }
-
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         this.shouldStayActive = true;
 
@@ -2035,26 +1900,20 @@
           this.recognition.onresult = (event) => {
             let interim = '';
             const nowSec = Math.floor(RecorderManager.getCurrentDurationMs() / 1000);
-
             for (let i = event.resultIndex; i < event.results.length; i++) {
               const res = event.results[i];
               const phrase = (res[0] && res[0].transcript || '').trim();
               if (!phrase) continue;
-
               if (res.isFinal) {
                 const startSec = Math.min(this.segmentStartSec, nowSec);
                 const endSec = Math.max(startSec, nowSec);
-                const nextList = [
-                  ...AppState.runtime.liveTranscript,
-                  { startSec, endSec, text: phrase }
-                ];
+                const nextList = [...AppState.runtime.liveTranscript, { startSec, endSec, text: phrase }];
                 this.segmentStartSec = endSec;
                 AppState.patchRuntime({ liveTranscript: nextList, interimTranscript: '' }, 'transcript');
               } else {
                 interim += phrase + ' ';
               }
             }
-
             if (interim !== AppState.runtime.interimTranscript) {
               AppState.patchRuntime({ interimTranscript: interim.trim() }, 'transcript');
             }
@@ -2128,22 +1987,14 @@
     };
 
     const AudioEngine = {
-      audioCtx: null,
-      stream: null,
-      sourceNode: null,
-      highpassNode: null,
-      compressorNode: null,
-      micPreampNode: null,
-      analyserNode: null,
-      monitorGainNode: null,
-      recordDestNode: null,
-      keepAliveNode: null,
-      selectedMicId: '',
-      selectedOutputId: '',
+      audioCtx: null, stream: null, sourceNode: null, highpassNode: null,
+      compressorNode: null, micPreampNode: null, analyserNode: null,
+      monitorGainNode: null, recordDestNode: null, keepAliveNode: null,
+      selectedMicId: '', selectedOutputId: '',
 
       async ensureReady() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('無法存取麥克風：請確認在 HTTPS 安全連線下開啟。');
+          throw new Error('無法存取麥克風：請確認在 HTTPS 或 localhost 下開啟。');
         }
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!this.audioCtx) this.audioCtx = new AudioContextClass();
@@ -2154,7 +2005,6 @@
       async initStream() {
         this.releaseStreamOnly();
         const { antiFeedback, noiseMode, micSensitivity } = AppState.settings;
-
         const audioConstraints = {
           echoCancellation: antiFeedback,
           noiseSuppression: noiseMode !== 'off',
@@ -2175,7 +2025,6 @@
         }
 
         this.sourceNode = this.audioCtx.createMediaStreamSource(this.stream);
-
         this.highpassNode = this.audioCtx.createBiquadFilter();
         this.highpassNode.type = 'highpass';
         this.highpassNode.frequency.value = noiseMode === 'strong' ? 115 : 20;
@@ -2206,7 +2055,6 @@
         this.applyMonitorGain();
 
         this.recordDestNode = this.audioCtx.createMediaStreamDestination();
-
         this.keepAliveNode = this.audioCtx.createGain();
         this.keepAliveNode.gain.value = 0.00001;
 
@@ -2415,14 +2263,14 @@
         const clampedDb = Math.max(-60, Math.min(0, rawDb));
         const pct = ((clampedDb + 60) / 60) * 100;
 
-        this.vuBarFill.style.width = `${pct.toFixed(1)}%`;
-        this.dbReadout.textContent = rawDb <= -59 ? '-∞ dB' : `${clampedDb.toFixed(1)} dB`;
+        this.vuBarFill.style.width = pct.toFixed(1) + '%';
+        this.dbReadout.textContent = rawDb <= -59 ? '-∞ dB' : clampedDb.toFixed(1) + ' dB';
 
         if (clampedDb > AppState.runtime.peakDb && rawDb > -59) {
           AppState.runtime.peakDb = clampedDb;
-          this.peakReadout.textContent = `${clampedDb.toFixed(1)} dB`;
+          this.peakReadout.textContent = clampedDb.toFixed(1) + ' dB';
           this.peakReadout.classList.toggle('peak-hot', clampedDb >= -2.5);
-          this.vuPeakMarker.style.left = `calc(${pct.toFixed(1)}% - 2px)`;
+          this.vuPeakMarker.style.left = 'calc(' + pct.toFixed(1) + '% - 2px)';
         }
 
         AudioEngine.processAgcStep(clampedDb);
@@ -2449,7 +2297,7 @@
           if (db < -50) {
             if (!this.voxSilenceStart) this.voxSilenceStart = now;
             const elapsedSec = (now - this.voxSilenceStart) / 1000;
-            UIManager.updateVoxBadge(`靜音 ${Math.min(10, Math.ceil(elapsedSec))}s / 10s`);
+            UIManager.updateVoxBadge('靜音 ' + Math.min(10, Math.ceil(elapsedSec)) + 's / 10s');
             if (elapsedSec >= 10) {
               this.voxSilenceStart = 0;
               UIManager.triggerStopRecording(true);
@@ -2574,7 +2422,7 @@
         const bm = {
           timeSec: sec,
           timeStr: Utils.formatDuration(sec * 1000),
-          label: (label || '').trim() || `重點 #${AppState.runtime.liveBookmarks.length + 1}`
+          label: (label || '').trim() || ('重點 #' + (AppState.runtime.liveBookmarks.length + 1))
         };
         const updated = [...AppState.runtime.liveBookmarks, bm];
         AppState.patchRuntime({ liveBookmarks: updated }, 'bookmarks');
@@ -2602,8 +2450,8 @@
     const UIManager = {
       objectUrlMap: new Map(),
       abLoopStateMap: new Map(),
-      activeLangMap: new Map(), // recordId -> 'zh-TW' | 'ja' | 'de'
-      translatingSet: new Set(), // `${recordId}_${langKey}`
+      activeLangMap: new Map(),
+      translatingSet: new Set(),
       activeAudio: null,
       activePlayBtn: null,
       activeLyricSyncHandler: null,
@@ -2671,15 +2519,6 @@
           toastContainer: document.getElementById('toastContainer')
         };
 
-        if (window.__APP_ICON_PREVIEW__) {
-          const img = document.createElement('img');
-          img.src = window.__APP_ICON_PREVIEW__;
-          img.alt = '天籟聲控台';
-          this.el.brandIconContainer.innerHTML = '';
-          this.el.brandIconContainer.appendChild(img);
-          this.el.modalIconPreview.src = window.__APP_ICON_PREVIEW__;
-        }
-
         if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
           this.el.btnInstallGuide.style.display = 'none';
         }
@@ -2737,33 +2576,29 @@
       async selectTranscriptLang(card, id, langKey) {
         const rec = AppState.library.recordings.find((r) => r.id === id);
         if (!rec || !Array.isArray(rec.transcript) || rec.transcript.length === 0) return;
+        if (!rec.translations || typeof rec.translations !== 'object') rec.translations = {};
 
-        if (!rec.translations || typeof rec.translations !== 'object') {
-          rec.translations = {};
-        }
-
-        // 若是繁體中文或已有該語言翻譯快取，直接切換顯示
         if (langKey === 'zh-TW' || (Array.isArray(rec.translations[langKey]) && rec.translations[langKey].length === rec.transcript.length)) {
           this.activeLangMap.set(id, langKey);
           this.renderRecordingList();
           return;
         }
 
-        const taskKey = `${id}_${langKey}`;
+        const taskKey = id + '_' + langKey;
         if (this.translatingSet.has(taskKey)) return;
 
         this.translatingSet.add(taskKey);
         this.renderRecordingList();
 
         const langObj = TranscriptTranslator.supportedLangs.find((l) => l.key === langKey);
-        this.showToast(`正在翻譯成${langObj ? langObj.label : langKey}...`, 'info');
+        this.showToast('正在翻譯成' + (langObj ? langObj.label : langKey) + '...', 'info');
 
         try {
           const translatedSegs = await TranscriptTranslator.translateSegments(rec.transcript, langKey);
           rec.translations[langKey] = translatedSegs;
           this.activeLangMap.set(id, langKey);
           try { await StorageManager.updateRecord(rec); } catch (_) {}
-          this.showToast(`已完成${langObj ? langObj.label : langKey}逐字稿翻譯`, 'success');
+          this.showToast('已完成' + (langObj ? langObj.label : langKey) + '逐字稿翻譯', 'success');
         } catch (_) {
           this.showToast('翻譯服務暫時無法連線，已保留原逐字稿', 'warning');
         } finally {
@@ -2775,7 +2610,7 @@
       applySavedSettingsToUI() {
         const s = AppState.settings;
         this.el.gainSlider.value = s.gainPercent;
-        this.el.gainValueLabel.textContent = `${s.gainPercent}%`;
+        this.el.gainValueLabel.textContent = s.gainPercent + '%';
         this.el.liveSttToggle.checked = s.liveSttEnabled !== false;
         this.el.micSensitivitySelect.value = String(s.micSensitivity);
         this.el.noiseModeSelect.value = s.noiseMode;
@@ -2791,8 +2626,8 @@
       },
 
       checkEnvironment() {
-        if (!window.isSecureContext) {
-          this.showAlert('非 HTTPS 安全連線，手機瀏覽器可能會封鎖麥克風權限。', 'warning');
+        if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+          this.showAlert('非 HTTPS 安全連線，瀏覽器可能會封鎖麥克風與錄音功能。', 'warning');
         } else if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           this.showAlert('目前瀏覽器不支援麥克風收音，請改用 Safari 或 Chrome。', 'error');
         }
@@ -2800,14 +2635,14 @@
 
       showAlert(msg, type = 'error') {
         this.el.alertMessage.textContent = msg;
-        this.el.alertBanner.className = `alert-banner show ${type === 'warning' ? 'warning' : ''}`;
+        this.el.alertBanner.className = 'alert-banner show ' + (type === 'warning' ? 'warning' : '');
       },
 
       hideAlert() { this.el.alertBanner.classList.remove('show'); },
 
       showToast(msg, type = 'info') {
         const t = document.createElement('div');
-        t.className = `toast ${type}`;
+        t.className = 'toast ' + type;
         t.textContent = msg;
         this.el.toastContainer.appendChild(t);
         setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 250); }, 2500);
@@ -2824,11 +2659,11 @@
 
         const lines = AppState.runtime.liveTranscript;
         this.el.liveTranscriptLines.innerHTML = lines.length
-          ? lines.map((seg) => `<div><span style="color:#38bdf8;font-family:monospace;font-size:0.84rem;">[${Utils.formatShortTime(seg.startSec)}]</span> ${this.escapeHtml(seg.text)}</div>`).join('')
+          ? lines.map((seg) => '<div><span style="color:#38bdf8;font-family:monospace;font-size:0.84rem;">[' + Utils.formatShortTime(seg.startSec) + ']</span> ' + this.escapeHtml(seg.text) + '</div>').join('')
           : '<div style="color:#94a3b8;font-size:0.9rem;">請開始說話，系統將自動轉為帶時間戳的文字...</div>';
 
         this.el.liveInterimText.textContent = AppState.runtime.interimTranscript
-          ? `（辨識中：${AppState.runtime.interimTranscript}）`
+          ? '（辨識中：' + AppState.runtime.interimTranscript + '）'
           : '';
 
         this.el.liveTranscriptBox.scrollTop = this.el.liveTranscriptBox.scrollHeight;
@@ -2909,7 +2744,7 @@
         if (inputs.length === 0) {
           this.el.micSelect.add(new Option('找不到麥克風', ''));
         } else {
-          inputs.forEach((d, idx) => this.el.micSelect.add(new Option(d.label || `麥克風 ${idx + 1}`, d.deviceId)));
+          inputs.forEach((d, idx) => this.el.micSelect.add(new Option(d.label || ('麥克風 ' + (idx + 1)), d.deviceId)));
           if (prevMic && inputs.some((d) => d.deviceId === prevMic)) this.el.micSelect.value = prevMic;
         }
         if (AudioEngine.supportsOutputSwitching()) {
@@ -2917,7 +2752,7 @@
           this.el.outputSelect.innerHTML = '';
           this.el.outputSelect.add(new Option('系統預設輸出裝置', ''));
           outputs.forEach((d, idx) => {
-            if (d.deviceId !== 'default') this.el.outputSelect.add(new Option(d.label || `輸出裝置 ${idx + 1}`, d.deviceId));
+            if (d.deviceId !== 'default') this.el.outputSelect.add(new Option(d.label || ('輸出裝置 ' + (idx + 1)), d.deviceId));
           });
           if (prevOut) this.el.outputSelect.value = prevOut;
         }
@@ -2982,7 +2817,7 @@
         list.forEach((bm) => {
           const span = document.createElement('span');
           span.className = 'bm-tag';
-          span.textContent = `⭐ ${bm.timeStr} ${bm.label}`;
+          span.textContent = '⭐ ' + bm.timeStr + ' ' + bm.label;
           strip.appendChild(span);
         });
       },
@@ -3009,7 +2844,7 @@
       setGain(val) {
         const clamped = Math.max(0, Math.min(200, Number(val)));
         this.el.gainSlider.value = clamped;
-        this.el.gainValueLabel.textContent = `${clamped}%`;
+        this.el.gainValueLabel.textContent = clamped + '%';
         AudioEngine.setGainPercent(clamped);
       },
 
@@ -3038,7 +2873,7 @@
 
         this.el.micSensitivitySelect.addEventListener('change', (e) => {
           AudioEngine.setMicSensitivity(e.target.value);
-          this.showToast(`靈敏度已記憶為 ${e.target.value}x`, 'info');
+          this.showToast('靈敏度已記憶為 ' + e.target.value + 'x', 'info');
         });
 
         this.el.noiseModeSelect.addEventListener('change', async (e) => {
@@ -3095,7 +2930,7 @@
           const note = prompt('輸入重點書籤備註（留空則自動編號）：', '');
           if (note === null) return;
           const bm = RecorderManager.addBookmark(note);
-          if (bm) this.showToast(`⭐ 已標記 ${bm.timeStr} ${bm.label}`, 'success');
+          if (bm) this.showToast('⭐ 已標記 ' + bm.timeStr + ' ' + bm.label, 'success');
         });
 
         this.el.btnMonitorToggle.addEventListener('click', async () => {
@@ -3160,7 +2995,7 @@
           const category = this.el.recordCategorySelect.value || '備忘錄';
           const record = {
             id: now,
-            title: `${category}錄音 ${Utils.formatFullDateTime(now)}`,
+            title: category + '錄音 ' + Utils.formatFullDateTime(now),
             category,
             blob: result.blob,
             mimeType: result.mimeType,
@@ -3271,7 +3106,7 @@
             ab.pointA = ab.pointB;
             ab.pointB = tmp;
           }
-          this.showToast(`設定 A 點：${Utils.formatPreciseSec(ab.pointA)}`, 'info');
+          this.showToast('設定 A 點：' + Utils.formatPreciseSec(ab.pointA), 'info');
         } else {
           ab.pointB = Number(Math.max(0, Math.min(curSec, totalSec || curSec)).toFixed(1));
           if (ab.pointA !== null && ab.pointB < ab.pointA) {
@@ -3281,12 +3116,11 @@
           }
           if (ab.pointA !== null && ab.pointB > ab.pointA) {
             ab.enabled = true;
-            this.showToast(`已設定 A-B 區間（${Utils.formatPreciseSec(ab.pointA)} ~ ${Utils.formatPreciseSec(ab.pointB)}）並啟用循環`, 'success');
+            this.showToast('已設定 A-B 區間（' + Utils.formatPreciseSec(ab.pointA) + ' ~ ' + Utils.formatPreciseSec(ab.pointB) + '）並啟用循環', 'success');
           } else {
-            this.showToast(`設定 B 點：${Utils.formatPreciseSec(ab.pointB)}`, 'info');
+            this.showToast('設定 B 點：' + Utils.formatPreciseSec(ab.pointB), 'info');
           }
         }
-
         this.syncAbLoopUI(card, id);
       },
 
@@ -3336,7 +3170,6 @@
           const ab = this.getAbState(id);
           const startInput = card.querySelector('.trim-start-input');
           const endInput = card.querySelector('.trim-end-input');
-
           const sVal = (ab.pointA !== null) ? ab.pointA : 0;
           const eVal = (ab.pointB !== null && ab.pointB > sVal) ? ab.pointB : totalSec;
           if (startInput) startInput.value = sVal;
@@ -3352,7 +3185,7 @@
         if (input) {
           input.value = cur;
           this.updateTrimPreviewLabel(card);
-          this.showToast(`已填入目前秒數 ${Utils.formatPreciseSec(cur)}`, 'info');
+          this.showToast('已填入目前秒數 ' + Utils.formatPreciseSec(cur), 'info');
         }
       },
 
@@ -3362,7 +3195,7 @@
         const info = card.querySelector('.trim-preview-info');
         if (!info) return;
         if (e > s && s >= 0) {
-          info.textContent = `裁切長度：${Utils.formatPreciseSec(e - s)}（${Utils.formatPreciseSec(s)} → ${Utils.formatPreciseSec(e)}）`;
+          info.textContent = '裁切長度：' + Utils.formatPreciseSec(e - s) + '（' + Utils.formatPreciseSec(s) + ' → ' + Utils.formatPreciseSec(e) + '）';
         } else {
           info.textContent = '請確認結束秒數大於開始秒數';
         }
@@ -3381,7 +3214,7 @@
           return;
         }
         if (totalSec > 0 && endSec > totalSec + 0.5) {
-          this.showToast(`結束秒數不可超過錄音總長（約 ${Utils.formatPreciseSec(totalSec)}）`, 'warning');
+          this.showToast('結束秒數不可超過錄音總長（約 ' + Utils.formatPreciseSec(totalSec) + '）', 'warning');
           return;
         }
 
@@ -3400,7 +3233,7 @@
           const durationMs = Math.round(sliced.durationSec * 1000);
           const newRecord = {
             id: now,
-            title: `${rec.title}（裁切 ${Utils.formatPreciseSec(safeStart)}-${Utils.formatPreciseSec(safeEnd)}）`,
+            title: rec.title + '（裁切 ' + Utils.formatPreciseSec(safeStart) + '-' + Utils.formatPreciseSec(safeEnd) + '）',
             category: rec.category || '備忘錄',
             blob: sliced.blob,
             mimeType: 'audio/wav',
@@ -3418,3 +3251,587 @@
           try { await StorageManager.add(newRecord); } catch (_) {}
           AppState.patchLibrary({ recordings: [newRecord, ...AppState.library.recordings] });
           this.showToast('已裁切並另存為新錄音檔！', 'success');
+        } catch (err) {
+          this.showToast('片段裁切失敗：' + (err.message || '不支援解碼此音訊格式'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      },
+
+      attachLyricSync(card, audio, rec) {
+        const lines = Array.from(card.querySelectorAll('.lyric-line'));
+        const panel = card.querySelector('.sync-lyrics-panel');
+        if (!lines.length || !panel) return null;
+
+        const syncFn = () => {
+          const cur = audio.currentTime || 0;
+          let activeIdx = -1;
+          const segments = rec.transcript || [];
+
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            const nextStart = (i + 1 < segments.length) ? segments[i + 1].startSec : Infinity;
+            if (cur >= seg.startSec && cur <= Math.max(seg.endSec + 0.5, nextStart - 0.05)) {
+              activeIdx = i;
+              break;
+            }
+          }
+
+          lines.forEach((el, idx) => {
+            const isMatch = idx === activeIdx;
+            el.classList.toggle('active', isMatch);
+            if (isMatch) {
+              const targetTop = el.offsetTop - panel.offsetTop - 24;
+              panel.scrollTop = Math.max(0, targetTop);
+            }
+          });
+        };
+
+        audio.addEventListener('timeupdate', syncFn);
+        return syncFn;
+      },
+
+      attachAbLoopSync(audio, id) {
+        const loopFn = () => {
+          const ab = this.getAbState(id);
+          if (!ab.enabled || ab.pointA === null || ab.pointB === null || ab.pointB <= ab.pointA) return;
+          if (audio.currentTime >= ab.pointB) {
+            audio.currentTime = ab.pointA;
+            if (audio.paused) audio.play().catch(() => {});
+          }
+        };
+        audio.addEventListener('timeupdate', loopFn);
+        return loopFn;
+      },
+
+      async togglePlayRecording(card, btn, id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const audio = card.querySelector('audio');
+        if (!audio) return;
+
+        if (this.activeAudio === audio && !audio.paused) {
+          audio.pause();
+          btn.classList.remove('playing');
+          btn.textContent = '▶ 播放';
+          AppState.runtime.playbackId = null;
+          return;
+        }
+
+        this.stopActivePlayback();
+        this.suspendMicForPlayback();
+        if (!audio.src) { audio.src = this.getObjectUrl(rec); audio.load(); }
+
+        const ab = this.getAbState(id);
+        if (ab.enabled && ab.pointA !== null && ab.pointB !== null && ab.pointB > ab.pointA) {
+          if (audio.currentTime < ab.pointA || audio.currentTime >= ab.pointB) {
+            audio.currentTime = ab.pointA;
+          }
+        }
+
+        try {
+          audio.volume = 1.0;
+          await audio.play();
+          this.activeAudio = audio;
+          this.activePlayBtn = btn;
+          this.activeLyricSyncHandler = this.attachLyricSync(card, audio, rec);
+          this.activeAbLoopHandler = this.attachAbLoopSync(audio, id);
+          AppState.runtime.playbackId = id;
+          btn.classList.add('playing');
+          btn.textContent = '⏸ 暫停';
+        } catch (_) {
+          this.showToast('播放失敗：請確認手機未靜音，或點「下載」開啟', 'error');
+        }
+      },
+
+      async jumpToTimestamp(card, id, sec) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const audio = card.querySelector('audio');
+        const playBtn = card.querySelector('.player-play-btn');
+        if (!audio || !playBtn) return;
+
+        if (this.activeAudio !== audio) {
+          await this.togglePlayRecording(card, playBtn, id);
+        }
+        if (isFinite(sec)) {
+          audio.currentTime = Math.max(0, sec);
+          if (audio.paused) await audio.play().catch(() => {});
+          this.showToast('跳轉至 ' + Utils.formatDuration(sec * 1000), 'info');
+        }
+      },
+
+      renderStatsDashboard() {
+        const list = AppState.library.recordings;
+        const totalCount = list.length;
+        let totalMs = 0;
+        let totalBytes = 0;
+
+        list.forEach((r) => {
+          totalBytes += r.sizeBytes || 0;
+          if (r.durationMs) {
+            totalMs += r.durationMs;
+          } else if (r.durationStr) {
+            const parts = r.durationStr.split(':').map(Number);
+            if (parts.length === 3) totalMs += (parts[0] * 3600 + parts[1] * 60 + parts[2]) * 1000;
+          }
+        });
+
+        const totalHours = totalMs / (1000 * 3600);
+        const avgMs = totalCount > 0 ? totalMs / totalCount : 0;
+
+        this.el.statTotalCount.textContent = totalCount + ' 筆';
+        this.el.statTotalHours.textContent = totalHours.toFixed(1) + ' 時';
+        this.el.statTotalSize.textContent = Utils.formatBytes(totalBytes);
+        this.el.statAvgDuration.textContent = Utils.formatShortTime(avgMs / 1000);
+      },
+
+      drawWaveformThumbnail(canvas, peaks, progressRatio = 0) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.offsetWidth || 300;
+        const h = canvas.height = 36;
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = (peaks && peaks.length > 0)
+          ? peaks
+          : Array.from({ length: 48 }, (_, i) => 0.18 + 0.35 * Math.abs(Math.sin(i * 0.45)));
+
+        const barCount = Math.min(bars.length, Math.floor(w / 4));
+        const step = bars.length / barCount;
+        const barW = Math.max(2, (w / barCount) - 1.5);
+
+        for (let i = 0; i < barCount; i++) {
+          const amp = bars[Math.floor(i * step)] || 0.12;
+          const barH = Math.max(4, amp * (h - 4));
+          const x = i * (w / barCount);
+          const y = (h - barH) / 2;
+          const ratio = i / barCount;
+
+          ctx.fillStyle = ratio <= progressRatio ? '#38bdf8' : 'rgba(148, 163, 184, 0.35)';
+          ctx.fillRect(x, y, barW, barH);
+        }
+      },
+
+      getFilteredAndSortedRecordings() {
+        const { recordings, searchQuery, filterCategory, sortBy } = AppState.library;
+        let result = recordings.filter((rec) => {
+          const catMatch = filterCategory === 'ALL' || (rec.category || '備忘錄') === filterCategory;
+          if (!catMatch) return false;
+          if (!searchQuery) return true;
+          const inTitle = (rec.title || '').toLowerCase().includes(searchQuery);
+          const inBm = (rec.bookmarks || []).some((b) => (b.label || '').toLowerCase().includes(searchQuery));
+          const inText = (rec.transcript || []).some((t) => (t.text || '').toLowerCase().includes(searchQuery));
+          const inTrans = rec.translations && Object.values(rec.translations).some(
+            (arr) => Array.isArray(arr) && arr.some((t) => (t.text || '').toLowerCase().includes(searchQuery))
+          );
+          return inTitle || inBm || inText || inTrans;
+        });
+
+        result = [...result].sort((a, b) => {
+          if (sortBy === 'date-asc') return a.createdAt - b.createdAt;
+          if (sortBy === 'size-desc') return (b.sizeBytes || 0) - (a.sizeBytes || 0);
+          if (sortBy === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'zh-Hant');
+          return b.createdAt - a.createdAt;
+        });
+
+        return result;
+      },
+
+      renderRecordingList() {
+        const container = this.el.recordingList;
+        const filtered = this.getFilteredAndSortedRecordings();
+        this.el.recordingCountBadge.textContent = filtered.length + ' / ' + AppState.library.recordings.length + ' 筆';
+        container.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = AppState.library.recordings.length === 0
+            ? '尚未有錄音檔，點下方紅色「開始錄音」即可建立。'
+            : '找不到符合搜尋或分類條件的錄音。';
+          container.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((rec) => {
+          const item = document.createElement('div');
+          item.className = 'record-item';
+          item.dataset.id = rec.id;
+
+          const topRow = document.createElement('div');
+          topRow.className = 'record-top-row';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'record-title';
+          titleEl.textContent = rec.title;
+
+          const catBadge = document.createElement('span');
+          catBadge.className = 'record-cat-badge';
+          catBadge.textContent = rec.category || '備忘錄';
+
+          topRow.appendChild(titleEl);
+          topRow.appendChild(catBadge);
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'record-meta';
+          metaEl.innerHTML = '<span>⏱ ' + rec.durationStr + '</span><span>💾 ' + Utils.formatBytes(rec.sizeBytes) + '</span><span>📅 ' + Utils.formatDateTime(rec.createdAt) + '</span>';
+
+          const thumbBox = document.createElement('div');
+          thumbBox.className = 'wave-thumb-box';
+          thumbBox.title = '點擊波形可快轉至該位置';
+          const thumbCanvas = document.createElement('canvas');
+          thumbCanvas.className = 'wave-thumb-canvas';
+          thumbBox.appendChild(thumbCanvas);
+
+          const playerWrap = document.createElement('div');
+          playerWrap.className = 'custom-player';
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'player-play-btn';
+          playBtn.dataset.action = 'toggle-play';
+          playBtn.textContent = '▶ 播放';
+
+          const progressWrap = document.createElement('div');
+          progressWrap.className = 'player-progress-wrap';
+          const seekSlider = document.createElement('input');
+          seekSlider.type = 'range';
+          seekSlider.className = 'player-seek';
+          seekSlider.min = 0;
+          seekSlider.max = 100;
+          seekSlider.value = 0;
+          seekSlider.step = 0.1;
+
+          const timeRow = document.createElement('div');
+          timeRow.className = 'player-time-row';
+          const curTimeSpan = document.createElement('span');
+          curTimeSpan.textContent = '00:00';
+          const totTimeSpan = document.createElement('span');
+          totTimeSpan.textContent = rec.durationStr.replace(/^00:/, '');
+          timeRow.appendChild(curTimeSpan);
+          timeRow.appendChild(totTimeSpan);
+          progressWrap.appendChild(seekSlider);
+          progressWrap.appendChild(timeRow);
+
+          const audio = document.createElement('audio');
+          audio.preload = 'metadata';
+          audio.setAttribute('playsinline', '');
+          audio.src = this.getObjectUrl(rec);
+
+          audio.addEventListener('loadedmetadata', () => {
+            if (isFinite(audio.duration) && audio.duration > 0) {
+              totTimeSpan.textContent = Utils.formatShortTime(audio.duration);
+            }
+          });
+
+          audio.addEventListener('timeupdate', () => {
+            curTimeSpan.textContent = Utils.formatShortTime(audio.currentTime);
+            if (isFinite(audio.duration) && audio.duration > 0) {
+              const ratio = audio.currentTime / audio.duration;
+              seekSlider.value = ratio * 100;
+              this.drawWaveformThumbnail(thumbCanvas, rec.waveformPeaks, ratio);
+            }
+          });
+
+          audio.addEventListener('ended', () => {
+            playBtn.classList.remove('playing');
+            playBtn.textContent = '▶ 播放';
+            seekSlider.value = 0;
+            curTimeSpan.textContent = '00:00';
+            this.drawWaveformThumbnail(thumbCanvas, rec.waveformPeaks, 0);
+            item.querySelectorAll('.lyric-line.active').forEach((el) => el.classList.remove('active'));
+            if (this.activeAudio === audio) {
+              this.activeAudio = null;
+              this.activePlayBtn = null;
+              this.activeLyricSyncHandler = null;
+              this.activeAbLoopHandler = null;
+            }
+          });
+
+          seekSlider.addEventListener('input', () => {
+            if (isFinite(audio.duration) && audio.duration > 0) {
+              const ratio = Number(seekSlider.value) / 100;
+              audio.currentTime = ratio * audio.duration;
+              this.drawWaveformThumbnail(thumbCanvas, rec.waveformPeaks, ratio);
+            }
+          });
+
+          thumbBox.addEventListener('click', (e) => {
+            const rect = thumbBox.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            if (isFinite(audio.duration) && audio.duration > 0) {
+              this.jumpToTimestamp(item, rec.id, ratio * audio.duration);
+            }
+          });
+
+          playerWrap.appendChild(playBtn);
+          playerWrap.appendChild(progressWrap);
+          playerWrap.appendChild(audio);
+
+          const ab = this.getAbState(rec.id);
+          const abBar = document.createElement('div');
+          abBar.className = 'ab-loop-bar';
+          abBar.innerHTML =
+            '<div class="ab-point-group">' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-action="set-a">設 A</button>' +
+              '<span class="ab-badge">A: <span class="ab-val-a">' + (ab.pointA !== null ? Utils.formatPreciseSec(ab.pointA) : '--') + '</span></span>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-action="set-b">設 B</button>' +
+              '<span class="ab-badge">B: <span class="ab-val-b">' + (ab.pointB !== null ? Utils.formatPreciseSec(ab.pointB) : '--') + '</span></span>' +
+            '</div>' +
+            '<div class="ab-point-group">' +
+              '<button type="button" class="btn btn-purple btn-sm ab-loop-btn ' + (ab.enabled ? 'active' : '') + '" data-action="toggle-ab">' + (ab.enabled ? '🔁 循環中' : '🔁 A-B 循環') + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-action="clear-ab">清除</button>' +
+            '</div>';
+
+          const trimPanel = document.createElement('div');
+          trimPanel.className = 'trim-panel';
+          trimPanel.innerHTML =
+            '<div class="trim-header"><span>✂ 錄音片段裁切（去頭去尾另存新檔）</span></div>' +
+            '<div class="trim-inputs-grid">' +
+              '<div class="trim-field"><label>開始秒數（起點）</label><div class="trim-field-row"><input type="number" class="trim-start-input" min="0" step="0.5" value="0" /><button type="button" class="btn btn-ghost btn-sm" data-action="grab-trim-start">抓當下</button></div></div>' +
+              '<div class="trim-field"><label>結束秒數（終點）</label><div class="trim-field-row"><input type="number" class="trim-end-input" min="0" step="0.5" value="0" /><button type="button" class="btn btn-ghost btn-sm" data-action="grab-trim-end">抓當下</button></div></div>' +
+            '</div>' +
+            '<div class="trim-actions-row"><span class="trim-preview-info">裁切長度：--</span><button type="button" class="btn btn-green btn-sm" data-action="apply-trim">💾 裁切另存新檔</button></div>';
+
+          item.appendChild(topRow);
+          item.appendChild(metaEl);
+          item.appendChild(thumbBox);
+          item.appendChild(playerWrap);
+          item.appendChild(abBar);
+          item.appendChild(trimPanel);
+
+          if (rec.transcript && rec.transcript.length > 0) {
+            const transcriptSection = document.createElement('div');
+            transcriptSection.className = 'transcript-section';
+
+            const activeLang = this.getActiveLang(rec.id);
+            const translateBar = document.createElement('div');
+            translateBar.className = 'translate-bar';
+
+            const tLabel = document.createElement('span');
+            tLabel.className = 'translate-label';
+            tLabel.textContent = '🌐 逐字稿語言';
+
+            const langGroup = document.createElement('div');
+            langGroup.className = 'lang-btn-group';
+
+            TranscriptTranslator.supportedLangs.forEach((langObj) => {
+              const lBtn = document.createElement('button');
+              lBtn.type = 'button';
+              lBtn.className = 'lang-chip ' + (activeLang === langObj.key ? 'active' : '');
+              lBtn.dataset.translateLang = langObj.key;
+
+              const isTranslating = this.translatingSet.has(rec.id + '_' + langObj.key);
+              const hasCached = langObj.key === 'zh-TW' || (rec.translations && Array.isArray(rec.translations[langObj.key]));
+              lBtn.disabled = isTranslating;
+              lBtn.textContent = isTranslating ? (langObj.label + '...') : (hasCached && langObj.key !== 'zh-TW' ? (langObj.label + ' ✓') : langObj.label);
+
+              langGroup.appendChild(lBtn);
+            });
+
+            translateBar.appendChild(tLabel);
+            translateBar.appendChild(langGroup);
+            transcriptSection.appendChild(translateBar);
+
+            const lyricsPanel = document.createElement('div');
+            lyricsPanel.className = 'sync-lyrics-panel';
+            const displaySegments = this.getDisplayedSegments(rec, activeLang);
+
+            displaySegments.forEach((seg) => {
+              const line = document.createElement('div');
+              line.className = 'lyric-line';
+              line.dataset.jumpSec = seg.startSec;
+              line.title = '點擊跳轉到此句開頭';
+
+              const timeTag = document.createElement('span');
+              timeTag.className = 'lyric-time';
+              timeTag.textContent = Utils.formatShortTime(seg.startSec);
+
+              const textSpan = document.createElement('span');
+              textSpan.textContent = seg.text;
+
+              line.appendChild(timeTag);
+              line.appendChild(textSpan);
+              lyricsPanel.appendChild(line);
+            });
+
+            transcriptSection.appendChild(lyricsPanel);
+            item.appendChild(transcriptSection);
+          }
+
+          if (rec.bookmarks && rec.bookmarks.length > 0) {
+            const bmRow = document.createElement('div');
+            bmRow.className = 'record-bookmarks';
+            rec.bookmarks.forEach((bm) => {
+              const bBtn = document.createElement('button');
+              bBtn.type = 'button';
+              bBtn.className = 'bm-tag';
+              bBtn.dataset.jumpSec = bm.timeSec;
+              bBtn.textContent = '⭐ ' + bm.timeStr + ' ' + bm.label;
+              bmRow.appendChild(bBtn);
+            });
+            item.appendChild(bmRow);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'record-actions';
+          actions.innerHTML =
+            '<button type="button" class="btn btn-ghost" data-action="toggle-trim">✂ 裁切另存</button>' +
+            '<button type="button" class="btn btn-ghost" data-action="rename">✏ 改名/文稿</button>' +
+            '<button type="button" class="btn btn-primary" data-action="download">📥 下載</button>' +
+            '<button type="button" class="btn btn-red" data-action="delete">🗑 刪除</button>';
+          item.appendChild(actions);
+
+          frag.appendChild(item);
+          requestAnimationFrame(() => this.drawWaveformThumbnail(thumbCanvas, rec.waveformPeaks, 0));
+        });
+
+        container.appendChild(frag);
+      },
+
+      enterRenameMode(card, id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const topRow = card.querySelector('.record-top-row');
+        if (card.querySelector('.rename-row')) return;
+        topRow.style.display = 'none';
+
+        const row = document.createElement('div');
+        row.className = 'rename-row';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'rename-input';
+        input.value = rec.title;
+        input.maxLength = 80;
+
+        const catSel = document.createElement('select');
+        catSel.className = 'rename-cat-select';
+        ['會議', '課程', '講座', '備忘錄', '訪談', '自訂'].forEach((c) => {
+          const opt = new Option(c, c);
+          if ((rec.category || '備忘錄') === c) opt.selected = true;
+          catSel.add(opt);
+        });
+
+        const textArea = document.createElement('textarea');
+        textArea.className = 'edit-transcript-area';
+        textArea.placeholder = '逐字稿內容（每行一段，可手動修正錯字）';
+        textArea.value = (rec.transcript || []).map((s) => '[' + Utils.formatShortTime(s.startSec) + '] ' + s.text).join('\n');
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'btn btn-green btn-sm';
+        saveBtn.dataset.action = 'save-rename';
+        saveBtn.textContent = '儲存';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn btn-ghost btn-sm';
+        cancelBtn.dataset.action = 'cancel-rename';
+        cancelBtn.textContent = '取消';
+
+        row.appendChild(input);
+        row.appendChild(catSel);
+        row.appendChild(textArea);
+        row.appendChild(saveBtn);
+        row.appendChild(cancelBtn);
+        card.insertBefore(row, topRow);
+        input.focus();
+        input.select();
+      },
+
+      parseEditedTranscript(rawText, existingTranscript) {
+        const lines = String(rawText || '')
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        return lines.map((line, idx) => {
+          const match = line.match(/^\[(\d{1,2}):(\d{2})\]\s*(.*)$/);
+          if (match) {
+            const sec = Number(match[1]) * 60 + Number(match[2]);
+            return { startSec: sec, endSec: sec + 3, text: match[3].trim() };
+          }
+          const fallbackSec = (existingTranscript && existingTranscript[idx]) ? existingTranscript[idx].startSec : idx * 4;
+          return { startSec: fallbackSec, endSec: fallbackSec + 3, text: line };
+        });
+      },
+
+      async commitRename(card, id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        const input = card.querySelector('.rename-input');
+        const catSel = card.querySelector('.rename-cat-select');
+        const textArea = card.querySelector('.edit-transcript-area');
+        if (!rec || !input) return;
+
+        const newTitle = input.value.trim();
+        if (!newTitle) { this.showToast('檔案名稱不可空白', 'warning'); input.focus(); return; }
+
+        const newCat = catSel ? catSel.value : (rec.category || '備忘錄');
+        const newTranscript = textArea ? this.parseEditedTranscript(textArea.value, rec.transcript) : (rec.transcript || []);
+
+        rec.title = newTitle;
+        rec.category = newCat;
+        rec.transcript = newTranscript;
+        rec.translations = {};
+        this.activeLangMap.set(id, 'zh-TW');
+
+        try { await StorageManager.updateMeta(id, newTitle, newCat, newTranscript); } catch (_) {}
+
+        AppState.notify('library');
+        this.showToast('已更新名稱、分類與逐字稿', 'success');
+      },
+
+      cancelRename(card) {
+        const row = card.querySelector('.rename-row');
+        const topRow = card.querySelector('.record-top-row');
+        if (row) row.remove();
+        if (topRow) topRow.style.display = '';
+      },
+
+      downloadRecording(id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec) return;
+        const a = document.createElement('a');
+        a.href = this.getObjectUrl(rec);
+        a.download = Utils.sanitizeFilename(rec.title) + '.' + (rec.ext || 'm4a');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        this.showToast('開始下載「' + rec.title + '」', 'success');
+      },
+
+      async deleteRecording(id) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec || !confirm('確定要刪除「' + rec.title + '」嗎？')) return;
+        this.stopActivePlayback();
+        this.abLoopStateMap.delete(id);
+        this.activeLangMap.delete(id);
+        if (this.objectUrlMap.has(id)) { URL.revokeObjectURL(this.objectUrlMap.get(id)); this.objectUrlMap.delete(id); }
+        const remaining = AppState.library.recordings.filter((r) => r.id !== id);
+        try { await StorageManager.delete(id); } catch (_) {}
+        AppState.patchLibrary({ recordings: remaining });
+        this.showToast('已刪除該筆錄音', 'info');
+      }
+    };
+
+    async function bootstrap() {
+      AppState.loadSettings();
+      UIManager.init();
+      try {
+        await StorageManager.init();
+        const saved = await StorageManager.getAll();
+        AppState.patchLibrary({ recordings: saved });
+      } catch (_) {}
+      try { await UIManager.refreshDeviceLists(); } catch (_) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrap);
+    } else {
+      bootstrap();
+    }
+  </script>
+</body>
+</html>
