@@ -545,7 +545,7 @@
       color: var(--text-fixed-label);
     }
 
-    select, input[type="text"], input[type="search"], input[type="number"], textarea.edit-transcript-area {
+    select, input[type="text"], input[type="password"], input[type="search"], input[type="number"], textarea.edit-transcript-area {
       width: 100%;
       min-height: 42px;
       padding: 6px 9px;
@@ -568,12 +568,12 @@
       resize: vertical;
     }
 
-    input[type="search"]::placeholder, input[type="text"]::placeholder {
+    input[type="search"]::placeholder, input[type="text"]::placeholder, input[type="password"]::placeholder {
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    select:focus, input[type="text"]:focus, input[type="search"]:focus, input[type="number"]:focus, textarea.edit-transcript-area:focus {
+    select:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="number"]:focus, textarea.edit-transcript-area:focus {
       border-color: var(--accent-blue);
     }
     select:disabled { opacity: 0.55; }
@@ -887,7 +887,6 @@
     .trim-actions-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .trim-preview-info { font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 800; color: var(--text-dynamic-val); }
 
-    /* 逐字稿語言列：固定 4 欄不跳行、改用顏色標記快取與選中狀態 */
     .transcript-section {
       display: flex;
       flex-direction: column;
@@ -910,12 +909,79 @@
       align-items: center;
       gap: 6px;
       padding: 0 2px;
+      flex-wrap: wrap;
     }
 
     .translate-label {
       font-size: 0.82rem;
       font-weight: 800;
       color: var(--text-fixed-label);
+    }
+
+    .ai-action-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ai-mode-select {
+      min-height: 36px;
+      padding: 4px 6px;
+      font-size: 0.86rem;
+      border-radius: 7px;
+    }
+
+    .btn-ai-summary {
+      min-height: 36px;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #ffffff;
+    }
+
+    .ai-summary-card {
+      background: #091224;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-summary-card.open { display: flex; }
+
+    .ai-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ai-summary-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ddd6fe;
+    }
+
+    .ai-summary-tools {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .ai-summary-body {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(17, 26, 46, 0.72);
+      border-radius: 7px;
+      padding: 8px 9px;
     }
 
     .lang-grid-4 {
@@ -939,14 +1005,12 @@
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    /* 已翻譯快取狀態：改用琥珀/青綠邊框與文字色區分，不加打勾符號 */
     .lang-chip.cached {
       background: #172a45;
       border-color: #38bdf8;
       color: #7dd3fc;
     }
 
-    /* 目前選中語言：高對比實心藍底白字 */
     .lang-chip.active {
       background: var(--accent-blue);
       border-color: #93c5fd;
@@ -1239,10 +1303,16 @@
 
     <details class="collapsible-card">
       <summary>
-        <span>🎛️ 麥克風、轉字、AGC、降噪與聲控設定</span>
+        <span>🎛️ 麥克風、轉字、AI 摘要、AGC、降噪與聲控設定</span>
         <span class="summary-arrow">▼</span>
       </summary>
       <div class="collapsible-body">
+        <div class="form-group">
+          <label class="field-label" for="geminiApiKeyInput">✨ Gemini API Key（AI 重點摘要與行動清單用）</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIza... 金鑰（僅存於本機瀏覽器）" autocomplete="off" />
+          <div class="helper-text">若未預先填寫，點選錄音卡片內的「✨ 重點與行動」時也會跳出輸入提示並自動記憶。</div>
+        </div>
+
         <div class="toggle-row">
           <div class="toggle-info">
             <span class="toggle-title">📝 錄音時同步語音轉字（中文 zh-TW）</span>
@@ -1459,6 +1529,154 @@
       }
     };
 
+    /* ==================== AI 重點摘要與行動清單（Gemini API + 長稿分段） ==================== */
+    const AiSummarizer = {
+      model: 'gemini-3.5-flash-lite',
+      maxChunkChars: 2800,
+
+      modeLabelMap: {
+        meeting: '通用會議/對話',
+        memo: '靈感隨手記',
+        lecture: '教學/講座筆記'
+      },
+
+      getApiKey(interactive = true) {
+        let key = (AppState.settings.geminiApiKey || '').trim();
+        if (!key && interactive) {
+          const input = prompt('請輸入 Google Gemini API Key（將存於本機瀏覽器，用於產出重點摘要與行動清單）：', '');
+          if (input && input.trim()) {
+            key = input.trim();
+            AppState.updateSetting('geminiApiKey', key);
+            const keyInputEl = document.getElementById('geminiApiKeyInput');
+            if (keyInputEl) keyInputEl.value = key;
+          }
+        }
+        return key;
+      },
+
+      buildTranscriptText(segments) {
+        return (Array.isArray(segments) ? segments : [])
+          .map((seg) => '[' + Utils.formatShortTime(seg.startSec) + '] ' + String(seg.text || '').trim())
+          .filter(Boolean)
+          .join('\n');
+      },
+
+      splitTextIntoChunks(fullText, maxChars = 2800) {
+        const lines = String(fullText || '').split('\n');
+        const chunks = [];
+        let current = '';
+
+        for (const line of lines) {
+          if ((current + '\n' + line).length > maxChars && current.trim()) {
+            chunks.push(current.trim());
+            current = line;
+          } else {
+            current = current ? (current + '\n' + line) : line;
+          }
+        }
+        if (current.trim()) chunks.push(current.trim());
+        return chunks;
+      },
+
+      getModeInstruction(modeKey) {
+        if (modeKey === 'memo') {
+          return '這是一段「靈感隨手記／個人備忘」，請特別凸顯核心點子、關鍵背景與後續可執行的下一步。';
+        }
+        if (modeKey === 'lecture') {
+          return '這是一段「教學／講座筆記」，請整理出核心觀念、重要名詞或步驟，以及需要複習或實作的行動清單。';
+        }
+        return '這是一段「會議或日常對話紀錄」，請客觀萃取決議結論、討論重點與明確的行動清單。';
+      },
+
+      async callGemini(apiKey, promptText) {
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+          encodeURIComponent(this.model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                temperature: 0.25
+              }
+            }),
+            signal: controller.signal
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const errMsg = (data && data.error && data.error.message) || ('HTTP ' + res.status);
+            throw new Error(errMsg);
+          }
+
+          const out = data &&
+            data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts.map((p) => p.text || '').join('').trim();
+
+          if (!out) throw new Error('模型未回傳有效內容');
+          return out;
+        } finally {
+          clearTimeout(timer);
+        }
+      },
+
+      async summarizeTranscript(segments, modeKey = 'meeting', onStatus = null) {
+        const apiKey = this.getApiKey(true);
+        if (!apiKey) {
+          throw new Error('未設定 Gemini API Key，已取消整理');
+        }
+
+        const fullText = this.buildTranscriptText(segments);
+        if (!fullText) {
+          throw new Error('沒有可用的逐字稿內容');
+        }
+
+        const modeHint = this.getModeInstruction(modeKey);
+        const chunks = this.splitTextIntoChunks(fullText, this.maxChunkChars);
+
+        let materialForFinal = fullText;
+        if (chunks.length > 1) {
+          const partialNotes = [];
+          for (let i = 0; i < chunks.length; i++) {
+            if (onStatus) onStatus('分段分析中 (' + (i + 1) + '/' + chunks.length + ')...');
+            const chunkPrompt =
+              '你是精準的逐字稿整理助手。' + modeHint + '\n' +
+              '以下是第 ' + (i + 1) + ' / ' + chunks.length + ' 段逐字稿，請用繁體中文條列擷取重點與待辦事項（保留時間戳記若有助釐清）：\n\n' +
+              chunks[i];
+            const partText = await this.callGemini(apiKey, chunkPrompt);
+            partialNotes.push('【第 ' + (i + 1) + ' 段重點】\n' + partText);
+          }
+          materialForFinal = partialNotes.join('\n\n');
+        }
+
+        if (onStatus) onStatus('彙整重點與行動清單...');
+        const finalPrompt =
+          '請根據以下逐字稿內容，以繁體中文輸出結構清楚的整理結果（不要使用過多冗言，條列簡潔易讀）：\n' +
+          modeHint + '\n\n' +
+          '請嚴格依照以下兩個區塊格式輸出：\n' +
+          '【核心重點摘要】\n' +
+          '• （3～6 點精簡重點，涵蓋結論、關鍵事實或核心概念）\n\n' +
+          '【行動清單】\n' +
+          '☐ （列出明確待辦事項；若對話中有提到負責人或時間期限請一併標註；若無明確待辦事項，請寫「☐ 目前無明確待辦事項」）\n\n' +
+          '逐字稿內容：\n' + materialForFinal;
+
+        const summaryText = await this.callGemini(apiKey, finalPrompt);
+        return {
+          mode: modeKey,
+          modeLabel: this.modeLabelMap[modeKey] || this.modeLabelMap.meeting,
+          content: summaryText,
+          updatedAt: Date.now()
+        };
+      }
+    };
+
     /* ==================== 逐字稿翻譯與語音朗讀（繁體中文 / 英文 / 日文 / 德文） ==================== */
     const TranscriptTranslator = {
       supportedLangs: [
@@ -1575,8 +1793,8 @@
 
         utter.onend = () => {
           if (this.currentBtn === btnEl) {
-            btnEl.classList.remove('speaking');
-            btnEl.textContent = '🔊';
+            this.currentBtn.classList.remove('speaking');
+            this.currentBtn.textContent = '🔊';
             this.currentBtn = null;
           }
         };
@@ -1607,7 +1825,8 @@
         agcEnabled: false,
         voxEnabled: false,
         liveSttEnabled: true,
-        defaultCategory: '備忘錄'
+        defaultCategory: '備忘錄',
+        geminiApiKey: ''
       },
       runtime: {
         streamReady: false,
@@ -1691,7 +1910,7 @@
           const tx = this.db.transaction(this.storeName, 'readwrite');
           tx.objectStore(this.storeName).put(record);
           tx.oncomplete = () => resolve(record);
-          tx.onerror = () => reject(tx.error);
+          req.onerror = () => reject(tx.error);
         });
       },
 
@@ -1718,6 +1937,7 @@
               if (Array.isArray(newTranscript)) {
                 req.result.transcript = newTranscript;
                 req.result.translations = {};
+                req.result.aiSummary = null;
               }
               store.put(req.result);
             }
@@ -2435,6 +2655,9 @@
       objectUrlMap: new Map(),
       abLoopStateMap: new Map(),
       activeLangMap: new Map(),
+      aiModeMap: new Map(),
+      aiPanelOpenSet: new Set(),
+      summarizingSet: new Set(),
       translatingSet: new Set(),
       activeAudio: null,
       activePlayBtn: null,
@@ -2474,6 +2697,7 @@
           statTotalHours: document.getElementById('statTotalHours'),
           statTotalSize: document.getElementById('statTotalSize'),
           statAvgDuration: document.getElementById('statAvgDuration'),
+          geminiApiKeyInput: document.getElementById('geminiApiKeyInput'),
           liveSttToggle: document.getElementById('liveSttToggle'),
           micSensitivitySelect: document.getElementById('micSensitivitySelect'),
           noiseModeSelect: document.getElementById('noiseModeSelect'),
@@ -2534,11 +2758,19 @@
         return this.abLoopStateMap.get(id);
       },
 
+      getAiMode(id, rec) {
+        if (this.aiModeMap.has(id)) return this.aiModeMap.get(id);
+        if (rec && rec.aiSummary && rec.aiSummary.mode) return rec.aiSummary.mode;
+        const cat = rec && rec.category;
+        if (cat === '課程' || cat === '講座') return 'lecture';
+        if (cat === '備忘錄') return 'memo';
+        return 'meeting';
+      },
+
       getActiveLang(id, rec) {
         if (this.activeLangMap.has(id)) return this.activeLangMap.get(id);
         const firstText = rec && Array.isArray(rec.transcript) && rec.transcript[0] ? rec.transcript[0].text : '';
-        const detected = TranscriptTranslator.detectLikelyLang(firstText);
-        return detected;
+        return TranscriptTranslator.detectLikelyLang(firstText);
       },
 
       getDisplayedSegments(rec, langKey) {
@@ -2554,6 +2786,64 @@
           }));
         }
         return base;
+      },
+
+      async runAiSummary(id, forceRegenerate = false) {
+        const rec = AppState.library.recordings.find((r) => r.id === id);
+        if (!rec || !Array.isArray(rec.transcript) || rec.transcript.length === 0) {
+          this.showToast('這筆錄音尚無逐字稿內容，無法整理摘要', 'warning');
+          return;
+        }
+
+        const modeKey = this.getAiMode(id, rec);
+        this.aiPanelOpenSet.add(id);
+
+        if (!forceRegenerate && rec.aiSummary && rec.aiSummary.content && rec.aiSummary.mode === modeKey) {
+          this.renderRecordingList();
+          return;
+        }
+
+        if (this.summarizingSet.has(id)) return;
+        this.summarizingSet.add(id);
+        this.renderRecordingList();
+
+        try {
+          const summaryObj = await AiSummarizer.summarizeTranscript(
+            rec.transcript,
+            modeKey,
+            (statusText) => this.showToast(statusText, 'info')
+          );
+          rec.aiSummary = summaryObj;
+          try { await StorageManager.updateRecord(rec); } catch (_) {}
+          this.showToast('已完成重點摘要與行動清單！', 'success');
+        } catch (err) {
+          this.showToast('AI 整理失敗：' + (err.message || '請檢查網路或 API Key'), 'error');
+        } finally {
+          this.summarizingSet.delete(id);
+          this.renderRecordingList();
+        }
+      },
+
+      async copyTextToClipboard(text, successMsg = '已複製到剪貼簿') {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(clean);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = clean;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          this.showToast(successMsg, 'success');
+        } catch (_) {
+          this.showToast('複製失敗，請手動選取文字複製', 'warning');
+        }
       },
 
       async selectTranscriptLang(card, id, langKey) {
@@ -2595,6 +2885,7 @@
 
       applySavedSettingsToUI() {
         const s = AppState.settings;
+        this.el.geminiApiKeyInput.value = s.geminiApiKey || '';
         this.el.gainSlider.value = s.gainPercent;
         this.el.gainValueLabel.textContent = s.gainPercent + '%';
         this.el.liveSttToggle.checked = s.liveSttEnabled !== false;
@@ -2836,6 +3127,11 @@
       },
 
       bindEvents() {
+        this.el.geminiApiKeyInput.addEventListener('change', (e) => {
+          AppState.updateSetting('geminiApiKey', e.target.value.trim());
+          this.showToast(e.target.value.trim() ? '已儲存 Gemini API Key' : '已清除 Gemini API Key', 'info');
+        });
+
         this.el.btnPreviewMic.addEventListener('click', async () => {
           if (await this.ensureAudioReadyAndRefreshDevices()) {
             this.showToast(AppState.settings.voxEnabled ? '聲控待機中：說話超過 -35dB 自動開錄' : '麥克風已啟動', 'success');
@@ -2988,13 +3284,23 @@
             bookmarks: result.bookmarks || [],
             waveformPeaks: result.waveformPeaks || [],
             transcript: result.transcript || [],
-            translations: {}
+            translations: {},
+            aiSummary: null
           };
 
           try { await StorageManager.add(record); } catch (_) {}
           AppState.patchLibrary({ recordings: [record, ...AppState.library.recordings] });
           this.showToast('錄音與逐字稿已完成儲存！', 'success');
         };
+
+        this.el.recordingList.addEventListener('change', (e) => {
+          if (e.target.classList.contains('ai-mode-select')) {
+            const card = e.target.closest('.record-item');
+            if (!card) return;
+            const id = Number(card.dataset.id);
+            this.aiModeMap.set(id, e.target.value);
+          }
+        });
 
         this.el.recordingList.addEventListener('click', (e) => {
           const speakBtn = e.target.closest('button[data-speak-text]');
@@ -3044,7 +3350,17 @@
           const action = btn.dataset.action;
 
           if (action === 'toggle-play') this.togglePlayRecording(card, btn, id);
-          else if (action === 'set-a') this.setLoopPoint(card, id, 'A');
+          else if (action === 'ai-summarize') this.runAiSummary(id, false);
+          else if (action === 'ai-regenerate') this.runAiSummary(id, true);
+          else if (action === 'copy-summary') {
+            const rec = AppState.library.recordings.find((r) => r.id === id);
+            if (rec && rec.aiSummary && rec.aiSummary.content) {
+              this.copyTextToClipboard(rec.title + '\n\n' + rec.aiSummary.content, '已複製重點摘要與行動清單');
+            }
+          } else if (action === 'close-summary') {
+            this.aiPanelOpenSet.delete(id);
+            this.renderRecordingList();
+          } else if (action === 'set-a') this.setLoopPoint(card, id, 'A');
           else if (action === 'set-b') this.setLoopPoint(card, id, 'B');
           else if (action === 'toggle-ab') this.toggleAbLoop(card, id);
           else if (action === 'clear-ab') this.clearAbLoop(card, id);
@@ -3248,7 +3564,8 @@
             bookmarks: AudioTrimmer.sliceBookmarks(rec.bookmarks, safeStart, safeEnd),
             waveformPeaks: sliced.peaks,
             transcript: AudioTrimmer.sliceTranscript(rec.transcript, safeStart, safeEnd),
-            translations: {}
+            translations: {},
+            aiSummary: null
           };
 
           try { await StorageManager.add(newRecord); } catch (_) {}
@@ -3428,7 +3745,8 @@
           const inTrans = rec.translations && Object.values(rec.translations).some(
             (arr) => Array.isArray(arr) && arr.some((t) => (t.text || '').toLowerCase().includes(searchQuery))
           );
-          return inTitle || inBm || inText || inTrans;
+          const inSummary = rec.aiSummary && (rec.aiSummary.content || '').toLowerCase().includes(searchQuery);
+          return inTitle || inBm || inText || inTrans || inSummary;
         });
 
         result = [...result].sort((a, b) => {
@@ -3649,9 +3967,102 @@
               langGroup.appendChild(lBtn);
             });
 
+            /* AI 重點摘要與行動清單操作列 */
+            const isSummarizing = this.summarizingSet.has(rec.id);
+            const currentAiMode = this.getAiMode(rec.id, rec);
+
+            const aiActionRow = document.createElement('div');
+            aiActionRow.className = 'ai-action-row';
+
+            const modeSel = document.createElement('select');
+            modeSel.className = 'ai-mode-select';
+            modeSel.setAttribute('aria-label', 'AI 摘要情境模式');
+            [
+              { val: 'meeting', text: '通用會議' },
+              { val: 'memo', text: '靈感隨手記' },
+              { val: 'lecture', text: '教學講座' }
+            ].forEach((optItem) => {
+              const opt = new Option(optItem.text, optItem.val);
+              if (optItem.val === currentAiMode) opt.selected = true;
+              modeSel.add(opt);
+            });
+            modeSel.disabled = isSummarizing;
+
+            const aiBtn = document.createElement('button');
+            aiBtn.type = 'button';
+            aiBtn.className = 'btn btn-ai-summary';
+            aiBtn.dataset.action = 'ai-summarize';
+            aiBtn.disabled = isSummarizing;
+            aiBtn.textContent = isSummarizing
+              ? '✨ 正在整理重點與行動...'
+              : (rec.aiSummary && rec.aiSummary.content ? '✨ 查看／整理重點與行動' : '✨ AI 重點摘要與行動清單');
+
+            aiActionRow.appendChild(modeSel);
+            aiActionRow.appendChild(aiBtn);
+
             translateBar.appendChild(topInfoRow);
             translateBar.appendChild(langGroup);
+            translateBar.appendChild(aiActionRow);
             transcriptSection.appendChild(translateBar);
+
+            /* AI 重點摘要與行動清單結果區塊 */
+            const isSummaryOpen = this.aiPanelOpenSet.has(rec.id) || isSummarizing;
+            const summaryCard = document.createElement('div');
+            summaryCard.className = 'ai-summary-card' + (isSummaryOpen ? ' open' : '');
+
+            if (isSummaryOpen) {
+              const sumHeader = document.createElement('div');
+              sumHeader.className = 'ai-summary-header';
+
+              const sumTitle = document.createElement('span');
+              sumTitle.className = 'ai-summary-title';
+              sumTitle.textContent = '✨ AI 重點摘要與行動清單' + (rec.aiSummary && rec.aiSummary.modeLabel ? '（' + rec.aiSummary.modeLabel + '）' : '');
+
+              const sumTools = document.createElement('div');
+              sumTools.className = 'ai-summary-tools';
+
+              if (rec.aiSummary && rec.aiSummary.content && !isSummarizing) {
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'btn btn-ghost btn-sm';
+                copyBtn.dataset.action = 'copy-summary';
+                copyBtn.textContent = '📋 複製';
+
+                const regenBtn = document.createElement('button');
+                regenBtn.type = 'button';
+                regenBtn.className = 'btn btn-ghost btn-sm';
+                regenBtn.dataset.action = 'ai-regenerate';
+                regenBtn.textContent = '🔄 重整';
+
+                sumTools.appendChild(copyBtn);
+                sumTools.appendChild(regenBtn);
+              }
+
+              const closeSumBtn = document.createElement('button');
+              closeSumBtn.type = 'button';
+              closeSumBtn.className = 'btn btn-ghost btn-sm';
+              closeSumBtn.dataset.action = 'close-summary';
+              closeSumBtn.textContent = '收合';
+
+              sumTools.appendChild(closeSumBtn);
+              sumHeader.appendChild(sumTitle);
+              sumHeader.appendChild(sumTools);
+
+              const sumBody = document.createElement('div');
+              sumBody.className = 'ai-summary-body';
+              if (isSummarizing) {
+                sumBody.textContent = '正在分析逐字稿並萃取核心重點與行動清單，請稍候...';
+              } else if (rec.aiSummary && rec.aiSummary.content) {
+                sumBody.textContent = rec.aiSummary.content;
+              } else {
+                sumBody.textContent = '尚未產生摘要，請點選上方「✨ AI 重點摘要與行動清單」開始分析。';
+              }
+
+              summaryCard.appendChild(sumHeader);
+              summaryCard.appendChild(sumBody);
+            }
+
+            transcriptSection.appendChild(summaryCard);
 
             const lyricsPanel = document.createElement('div');
             lyricsPanel.className = 'sync-lyrics-panel';
@@ -3807,6 +4218,7 @@
         rec.category = newCat;
         rec.transcript = newTranscript;
         rec.translations = {};
+        rec.aiSummary = null;
         this.activeLangMap.delete(id);
 
         try { await StorageManager.updateMeta(id, newTitle, newCat, newTranscript); } catch (_) {}
@@ -3840,6 +4252,8 @@
         this.stopActivePlayback();
         this.abLoopStateMap.delete(id);
         this.activeLangMap.delete(id);
+        this.aiModeMap.delete(id);
+        this.aiPanelOpenSet.delete(id);
         if (this.objectUrlMap.has(id)) { URL.revokeObjectURL(this.objectUrlMap.get(id)); this.objectUrlMap.delete(id); }
         const remaining = AppState.library.recordings.filter((r) => r.id !== id);
         try { await StorageManager.delete(id); } catch (_) {}
